@@ -146,8 +146,8 @@ export const TEMPLATES: ArchitectureTemplate[] = [
     description: 'CloudFront, an ALB and one auto-scaling group per availability zone, reading from Aurora with replicas.',
     watch: [
       'Each zone runs at about 75% CPU, which feels comfortable.',
-      'At 40 s zone A goes down. The ALB sends everything to zone B, which is now far over capacity and queues while new instances take a minute to boot.',
-      'Once the new instances are ready, latency falls back; zone A returns at 120 s and the group later scales back in.',
+      'At 40 s zone A goes down. The ALB sends everything to zone B, which is far over capacity: p95 climbs to seconds, then the queue fills and about 11% of requests are rejected while new instances take a minute to boot.',
+      'The new instance is ready at about 100 s and the rejections stop, but the backlog keeps p95 above 10 s. Zone A returns at 120 s; p95 is still seconds at 125 s and only falls back to about 90 ms at around 140 s, once the backlog has drained. Latency recovers well after capacity does.',
     ],
     tryNext: ['Lower the scale-out threshold or raise min instances so one zone can carry the full load (N+1).', 'Shorten instance start time with smaller images or warm pools.'],
     durationSec: 180,

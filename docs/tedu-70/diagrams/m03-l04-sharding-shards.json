@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 2,
+  "nodes": [
+    {
+      "id": "users",
+      "kind": "trafficSource",
+      "componentId": "web-browser",
+      "label": "Users",
+      "params": {
+        "users": 3000,
+        "requestsPerSecond": 2500,
+        "timeoutMs": 30000
+      },
+      "position": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "db",
+      "kind": "documentDb",
+      "componentId": "mongodb",
+      "label": "Orders DB",
+      "params": {
+        "vcpu": 4,
+        "ramGb": 16,
+        "queryMs": 4,
+        "maxConnections": 500,
+        "shards": 1
+      },
+      "position": {
+        "x": 320,
+        "y": 0
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_users__db",
+      "source": "users",
+      "target": "db",
+      "latencyMs": 20
+    }
+  ]
+}

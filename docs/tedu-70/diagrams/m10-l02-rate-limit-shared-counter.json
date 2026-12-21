@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 2,
+  "nodes": [
+    {
+      "id": "users",
+      "kind": "trafficSource",
+      "componentId": "users",
+      "label": "Users",
+      "params": {
+        "users": 3000,
+        "requestsPerSecond": 20,
+        "timeoutMs": 30000
+      },
+      "position": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "gw",
+      "kind": "apiGateway",
+      "componentId": "aws-api-gateway",
+      "label": "API gateway",
+      "params": {
+        "rateLimitPerSecond": 5,
+        "overheadMs": 10,
+        "burst": 10
+      },
+      "position": {
+        "x": 320,
+        "y": 0
+      }
+    },
+    {
+      "id": "nginx",
+      "kind": "loadBalancer",
+      "componentId": "nginx",
+      "label": "Nginx",
+      "params": {
+        "maxConnections": 20000,
+        "overheadMs": 0.5,
+        "algorithm": 0
+      },
+      "position": {
+        "x": 640,
+        "y": 0
+      }
+    },
+    {
+      "id": "api",
+      "kind": "server",
+      "componentId": "dotnet-kestrel",
+      "label": "TeduShop.Api",
+      "params": {
+        "vcpu": 2,
+        "cpuMsPerRequest": 5,
+        "ramGb": 8,
+        "baseMemoryMb": 512,
+        "memoryMbPerRequest": 2,
+        "maxQueued": 2000,
+        "autoRestartSec": 0
+      },
+      "position": {
+        "x": 960,
+        "y": 0
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_users__gw",
+      "source": "users",
+      "target": "gw",
+      "latencyMs": 20
+    },
+    {
+      "id": "edge_gw__nginx",
+      "source": "gw",
+      "target": "nginx"
+    },
+    {
+      "id": "edge_nginx__api",
+      "source": "nginx",
+      "target": "api"
+    }
+  ]
+}

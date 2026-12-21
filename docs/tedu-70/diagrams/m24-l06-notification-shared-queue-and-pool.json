@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 2,
+  "nodes": [
+    {
+      "id": "push_src",
+      "kind": "trafficSource",
+      "componentId": "users",
+      "label": "Push requests",
+      "params": {
+        "users": 100000,
+        "requestsPerSecond": 3600,
+        "timeoutMs": 30000
+      },
+      "position": {
+        "x": 0,
+        "y": -200
+      }
+    },
+    {
+      "id": "email_src",
+      "kind": "trafficSource",
+      "componentId": "users",
+      "label": "Email requests",
+      "params": {
+        "users": 100000,
+        "requestsPerSecond": 1800,
+        "timeoutMs": 30000
+      },
+      "position": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "sms_src",
+      "kind": "trafficSource",
+      "componentId": "users",
+      "label": "SMS requests",
+      "params": {
+        "users": 100000,
+        "requestsPerSecond": 300,
+        "timeoutMs": 30000
+      },
+      "position": {
+        "x": 0,
+        "y": 200
+      }
+    },
+    {
+      "id": "q_all",
+      "kind": "queue",
+      "componentId": "rabbitmq",
+      "label": "q.all",
+      "params": {
+        "maxDepth": 10000000,
+        "deliveryMs": 5,
+        "maxReceivesPerSecond": 20000,
+        "visibilityTimeoutSec": 30,
+        "maxReceiveCount": 0
+      },
+      "position": {
+        "x": 320,
+        "y": 0
+      }
+    },
+    {
+      "id": "w_all",
+      "kind": "worker",
+      "componentId": "worker",
+      "label": "Shared workers",
+      "params": {
+        "vcpu": 8,
+        "cpuMsPerRequest": 0.5,
+        "ramGb": 16,
+        "baseMemoryMb": 512,
+        "memoryMbPerRequest": 0.1,
+        "concurrency": 1950
+      },
+      "position": {
+        "x": 640,
+        "y": 0
+      }
+    },
+    {
+      "id": "router",
+      "kind": "loadBalancer",
+      "componentId": "nginx",
+      "label": "Channel router",
+      "params": {
+        "maxConnections": 20000,
+        "overheadMs": 0.5,
+        "algorithm": 0
+      },
+      "position": {
+        "x": 960,
+        "y": 0
+      }
+    },
+    {
+      "id": "p_push",
+      "kind": "externalApi",
+      "componentId": "apple-push-notifications",
+      "label": "Push provider",
+      "params": {
+        "latencyMs": 200,
+        "rateLimitPerSecond": 5000,
+        "failureRate": 0
+      },
+      "position": {
+        "x": 1280,
+        "y": -200
+      }
+    },
+    {
+      "id": "p_email",
+      "kind": "externalApi",
+      "componentId": "sendgrid",
+      "label": "Email provider",
+      "params": {
+        "latencyMs": 300,
+        "rateLimitPerSecond": 3000,
+        "failureRate": 0
+      },
+      "position": {
+        "x": 1280,
+        "y": 0
+      }
+    },
+    {
+      "id": "p_sms",
+      "kind": "externalApi",
+      "componentId": "twilio",
+      "label": "SMS provider",
+      "params": {
+        "latencyMs": 250,
+        "rateLimitPerSecond": 500,
+        "failureRate": 0
+      },
+      "position": {
+        "x": 1280,
+        "y": 200
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_push_src__q_all",
+      "source": "push_src",
+      "target": "q_all",
+      "latencyMs": 1
+    },
+    {
+      "id": "edge_email_src__q_all",
+      "source": "email_src",
+      "target": "q_all",
+      "latencyMs": 1
+    },
+    {
+      "id": "edge_sms_src__q_all",
+      "source": "sms_src",
+      "target": "q_all",
+      "latencyMs": 1
+    },
+    {
+      "id": "edge_q_all__w_all",
+      "source": "q_all",
+      "target": "w_all"
+    },
+    {
+      "id": "edge_w_all__router",
+      "source": "w_all",
+      "target": "router",
+      "latencyMs": 5
+    },
+    {
+      "id": "edge_router__p_push",
+      "source": "router",
+      "target": "p_push",
+      "weight": 12
+    },
+    {
+      "id": "edge_router__p_email",
+      "source": "router",
+      "target": "p_email",
+      "weight": 6
+    },
+    {
+      "id": "edge_router__p_sms",
+      "source": "router",
+      "target": "p_sms"
+    }
+  ]
+}

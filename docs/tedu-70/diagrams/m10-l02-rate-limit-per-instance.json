@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 2,
+  "nodes": [
+    {
+      "id": "users",
+      "kind": "trafficSource",
+      "componentId": "users",
+      "label": "Users",
+      "params": {
+        "users": 3000,
+        "requestsPerSecond": 20,
+        "timeoutMs": 30000
+      },
+      "position": {
+        "x": 0,
+        "y": 280
+      }
+    },
+    {
+      "id": "nginx",
+      "kind": "loadBalancer",
+      "componentId": "nginx",
+      "label": "Nginx",
+      "params": {
+        "maxConnections": 20000,
+        "overheadMs": 0.5,
+        "algorithm": 0
+      },
+      "position": {
+        "x": 320,
+        "y": 280
+      }
+    },
+    {
+      "id": "i1",
+      "kind": "apiGateway",
+      "componentId": "aws-api-gateway",
+      "label": "Instance 1",
+      "params": {
+        "rateLimitPerSecond": 5,
+        "overheadMs": 10,
+        "burst": 10
+      },
+      "position": {
+        "x": 640,
+        "y": 0
+      }
+    },
+    {
+      "id": "i2",
+      "kind": "apiGateway",
+      "componentId": "aws-api-gateway",
+      "label": "Instance 2",
+      "params": {
+        "rateLimitPerSecond": 5,
+        "overheadMs": 10,
+        "burst": 10
+      },
+      "position": {
+        "x": 640,
+        "y": 280
+      }
+    },
+    {
+      "id": "i3",
+      "kind": "apiGateway",
+      "componentId": "aws-api-gateway",
+      "label": "Instance 3",
+      "params": {
+        "rateLimitPerSecond": 5,
+        "overheadMs": 10,
+        "burst": 10
+      },
+      "position": {
+        "x": 640,
+        "y": 560
+      }
+    },
+    {
+      "id": "api",
+      "kind": "server",
+      "componentId": "dotnet-kestrel",
+      "label": "TeduShop.Api",
+      "params": {
+        "vcpu": 2,
+        "cpuMsPerRequest": 5,
+        "ramGb": 8,
+        "baseMemoryMb": 512,
+        "memoryMbPerRequest": 2,
+        "maxQueued": 2000,
+        "autoRestartSec": 0
+      },
+      "position": {
+        "x": 960,
+        "y": 280
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_users__nginx",
+      "source": "users",
+      "target": "nginx",
+      "latencyMs": 20
+    },
+    {
+      "id": "edge_nginx__i1",
+      "source": "nginx",
+      "target": "i1"
+    },
+    {
+      "id": "edge_nginx__i2",
+      "source": "nginx",
+      "target": "i2"
+    },
+    {
+      "id": "edge_nginx__i3",
+      "source": "nginx",
+      "target": "i3"
+    },
+    {
+      "id": "edge_i1__api",
+      "source": "i1",
+      "target": "api"
+    },
+    {
+      "id": "edge_i2__api",
+      "source": "i2",
+      "target": "api"
+    },
+    {
+      "id": "edge_i3__api",
+      "source": "i3",
+      "target": "api"
+    }
+  ]
+}

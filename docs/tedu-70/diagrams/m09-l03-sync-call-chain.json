@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 2,
+  "nodes": [
+    {
+      "id": "users",
+      "kind": "trafficSource",
+      "componentId": "users",
+      "label": "Users",
+      "params": {
+        "users": 3000,
+        "requestsPerSecond": 100,
+        "timeoutMs": 30000
+      },
+      "position": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "order",
+      "kind": "server",
+      "componentId": "dotnet-kestrel",
+      "label": "Order",
+      "params": {
+        "vcpu": 2,
+        "cpuMsPerRequest": 10,
+        "ramGb": 8,
+        "baseMemoryMb": 512,
+        "memoryMbPerRequest": 2,
+        "maxQueued": 2000,
+        "autoRestartSec": 0
+      },
+      "position": {
+        "x": 320,
+        "y": 0
+      }
+    },
+    {
+      "id": "payment",
+      "kind": "server",
+      "componentId": "dotnet-kestrel",
+      "label": "Payment",
+      "params": {
+        "vcpu": 2,
+        "cpuMsPerRequest": 10,
+        "ramGb": 8,
+        "baseMemoryMb": 512,
+        "memoryMbPerRequest": 2,
+        "maxQueued": 2000,
+        "autoRestartSec": 0
+      },
+      "position": {
+        "x": 640,
+        "y": 0
+      }
+    },
+    {
+      "id": "inventory",
+      "kind": "server",
+      "componentId": "dotnet-kestrel",
+      "label": "Inventory",
+      "params": {
+        "vcpu": 2,
+        "cpuMsPerRequest": 10,
+        "ramGb": 8,
+        "baseMemoryMb": 512,
+        "memoryMbPerRequest": 2,
+        "maxQueued": 2000,
+        "autoRestartSec": 0
+      },
+      "position": {
+        "x": 960,
+        "y": 0
+      }
+    },
+    {
+      "id": "pg",
+      "kind": "relationalDb",
+      "componentId": "postgresql",
+      "label": "PostgreSQL",
+      "params": {
+        "vcpu": 4,
+        "ramGb": 16,
+        "queryMs": 5,
+        "maxConnections": 100,
+        "readReplicas": 0,
+        "storageGb": 100,
+        "replicaLagMs": 20,
+        "readAfterWriteMs": 1000
+      },
+      "position": {
+        "x": 1280,
+        "y": 0
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_users__order",
+      "source": "users",
+      "target": "order",
+      "latencyMs": 5
+    },
+    {
+      "id": "edge_order__payment",
+      "source": "order",
+      "target": "payment",
+      "latencyMs": 5
+    },
+    {
+      "id": "edge_payment__inventory",
+      "source": "payment",
+      "target": "inventory",
+      "latencyMs": 5
+    },
+    {
+      "id": "edge_inventory__pg",
+      "source": "inventory",
+      "target": "pg",
+      "latencyMs": 5
+    }
+  ]
+}

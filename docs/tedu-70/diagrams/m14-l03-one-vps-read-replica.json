@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 2,
+  "nodes": [
+    {
+      "id": "shoppers",
+      "kind": "trafficSource",
+      "componentId": "web-browser",
+      "label": "Shoppers",
+      "params": {
+        "users": 2000,
+        "requestsPerSecond": 10,
+        "timeoutMs": 30000
+      },
+      "position": {
+        "x": 0,
+        "y": 140
+      }
+    },
+    {
+      "id": "api",
+      "kind": "server",
+      "componentId": "dotnet-kestrel",
+      "label": "TeduShop.Api",
+      "params": {
+        "vcpu": 2,
+        "cpuMsPerRequest": 8,
+        "ramGb": 3,
+        "baseMemoryMb": 512,
+        "memoryMbPerRequest": 2,
+        "maxQueued": 2000,
+        "autoRestartSec": 0
+      },
+      "position": {
+        "x": 320,
+        "y": 140
+      }
+    },
+    {
+      "id": "redis",
+      "kind": "cache",
+      "componentId": "redis",
+      "label": "Redis",
+      "params": {
+        "memoryGb": 0.25,
+        "hitRatio": 0.8,
+        "opMs": 1,
+        "maxOpsPerSecond": 50000,
+        "ttlSec": 300
+      },
+      "position": {
+        "x": 640,
+        "y": 0
+      }
+    },
+    {
+      "id": "pg",
+      "kind": "relationalDb",
+      "componentId": "postgresql",
+      "label": "PostgreSQL",
+      "params": {
+        "vcpu": 2,
+        "ramGb": 4,
+        "queryMs": 4,
+        "maxConnections": 100,
+        "readReplicas": 1,
+        "storageGb": 20,
+        "replicaLagMs": 20,
+        "readAfterWriteMs": 1000
+      },
+      "position": {
+        "x": 640,
+        "y": 280
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_shoppers__api",
+      "source": "shoppers",
+      "target": "api",
+      "latencyMs": 30
+    },
+    {
+      "id": "edge_api__redis",
+      "source": "api",
+      "target": "redis",
+      "latencyMs": 1
+    },
+    {
+      "id": "edge_api__pg",
+      "source": "api",
+      "target": "pg",
+      "latencyMs": 1
+    }
+  ]
+}

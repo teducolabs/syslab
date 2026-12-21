@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 2,
+  "nodes": [
+    {
+      "id": "players",
+      "kind": "trafficSource",
+      "componentId": "android-app",
+      "label": "Người chơi gửi điểm",
+      "params": {
+        "users": 100000,
+        "requestsPerSecond": 5800,
+        "timeoutMs": 30000
+      },
+      "position": {
+        "x": 0,
+        "y": -200
+      }
+    },
+    {
+      "id": "score",
+      "kind": "serverGroup",
+      "componentId": "kubernetes",
+      "label": "Score API",
+      "params": {
+        "instances": 4,
+        "minInstances": 4,
+        "maxInstances": 4,
+        "scaleOutCpuPct": 70,
+        "instanceStartSec": 60,
+        "vcpu": 4,
+        "cpuMsPerRequest": 2,
+        "ramGb": 4,
+        "baseMemoryMb": 512,
+        "memoryMbPerRequest": 4,
+        "maxQueued": 500
+      },
+      "position": {
+        "x": 320,
+        "y": -200
+      }
+    },
+    {
+      "id": "db",
+      "kind": "relationalDb",
+      "componentId": "postgresql",
+      "label": "PostgreSQL",
+      "params": {
+        "vcpu": 8,
+        "ramGb": 16,
+        "queryMs": 1,
+        "maxConnections": 300,
+        "readReplicas": 0,
+        "storageGb": 100,
+        "replicaLagMs": 20,
+        "readAfterWriteMs": 1000
+      },
+      "position": {
+        "x": 640,
+        "y": -400
+      }
+    },
+    {
+      "id": "queue",
+      "kind": "queue",
+      "componentId": "rabbitmq",
+      "label": "Hàng đợi (thay outbox)",
+      "params": {
+        "maxDepth": 1000000,
+        "deliveryMs": 5,
+        "maxReceivesPerSecond": 20000,
+        "visibilityTimeoutSec": 30,
+        "maxReceiveCount": 0
+      },
+      "position": {
+        "x": 640,
+        "y": -100
+      }
+    },
+    {
+      "id": "worker",
+      "kind": "worker",
+      "componentId": "worker",
+      "label": "Worker",
+      "params": {
+        "vcpu": 4,
+        "cpuMsPerRequest": 0.5,
+        "ramGb": 4,
+        "baseMemoryMb": 512,
+        "memoryMbPerRequest": 16,
+        "concurrency": 50
+      },
+      "position": {
+        "x": 960,
+        "y": -100
+      }
+    },
+    {
+      "id": "redis",
+      "kind": "cache",
+      "componentId": "redis",
+      "label": "Redis sorted set",
+      "params": {
+        "memoryGb": 4,
+        "hitRatio": 1,
+        "opMs": 1,
+        "maxOpsPerSecond": 50000,
+        "ttlSec": 300
+      },
+      "position": {
+        "x": 1280,
+        "y": 0
+      }
+    },
+    {
+      "id": "viewers",
+      "kind": "trafficSource",
+      "componentId": "web-browser",
+      "label": "Người xem bảng",
+      "params": {
+        "users": 100000,
+        "requestsPerSecond": 580,
+        "timeoutMs": 30000
+      },
+      "position": {
+        "x": 0,
+        "y": 200
+      }
+    },
+    {
+      "id": "lb_api",
+      "kind": "serverGroup",
+      "componentId": "kubernetes",
+      "label": "Leaderboard API",
+      "params": {
+        "instances": 2,
+        "minInstances": 2,
+        "maxInstances": 2,
+        "scaleOutCpuPct": 70,
+        "instanceStartSec": 60,
+        "vcpu": 2,
+        "cpuMsPerRequest": 2,
+        "ramGb": 4,
+        "baseMemoryMb": 512,
+        "memoryMbPerRequest": 4,
+        "maxQueued": 500
+      },
+      "position": {
+        "x": 960,
+        "y": 200
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_players__score",
+      "source": "players",
+      "target": "score",
+      "latencyMs": 40
+    },
+    {
+      "id": "edge_score__db",
+      "source": "score",
+      "target": "db",
+      "latencyMs": 1
+    },
+    {
+      "id": "edge_score__queue",
+      "source": "score",
+      "target": "queue",
+      "latencyMs": 1
+    },
+    {
+      "id": "edge_queue__worker",
+      "source": "queue",
+      "target": "worker"
+    },
+    {
+      "id": "edge_worker__redis",
+      "source": "worker",
+      "target": "redis",
+      "latencyMs": 1
+    },
+    {
+      "id": "edge_viewers__lb_api",
+      "source": "viewers",
+      "target": "lb_api",
+      "latencyMs": 40
+    },
+    {
+      "id": "edge_lb_api__redis",
+      "source": "lb_api",
+      "target": "redis",
+      "latencyMs": 1
+    }
+  ]
+}

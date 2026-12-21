@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 2,
+  "nodes": [
+    {
+      "id": "gw",
+      "kind": "trafficSource",
+      "componentId": "users",
+      "label": "Gateway enforcers",
+      "params": {
+        "users": 100000,
+        "requestsPerSecond": 26000,
+        "timeoutMs": 30000
+      },
+      "position": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "rls",
+      "kind": "serverGroup",
+      "componentId": "kubernetes",
+      "label": "Rate Limit Service",
+      "params": {
+        "instances": 6,
+        "minInstances": 6,
+        "maxInstances": 6,
+        "scaleOutCpuPct": 70,
+        "instanceStartSec": 60,
+        "vcpu": 4,
+        "cpuMsPerRequest": 0.2,
+        "ramGb": 4,
+        "baseMemoryMb": 512,
+        "memoryMbPerRequest": 4,
+        "maxQueued": 1000
+      },
+      "position": {
+        "x": 320,
+        "y": 0
+      }
+    },
+    {
+      "id": "router",
+      "kind": "loadBalancer",
+      "componentId": "load-balancer",
+      "label": "Shard router",
+      "params": {
+        "maxConnections": 1000000,
+        "overheadMs": 0.1,
+        "algorithm": 0
+      },
+      "position": {
+        "x": 640,
+        "y": 0
+      }
+    },
+    {
+      "id": "redis1",
+      "kind": "cache",
+      "componentId": "redis",
+      "label": "Redis primary 1",
+      "params": {
+        "memoryGb": 4,
+        "hitRatio": 0.9,
+        "opMs": 0.3,
+        "maxOpsPerSecond": 50000,
+        "ttlSec": 300
+      },
+      "position": {
+        "x": 960,
+        "y": -300
+      }
+    },
+    {
+      "id": "redis2",
+      "kind": "cache",
+      "componentId": "redis",
+      "label": "Redis primary 2",
+      "params": {
+        "memoryGb": 4,
+        "hitRatio": 0.9,
+        "opMs": 0.3,
+        "maxOpsPerSecond": 50000,
+        "ttlSec": 300
+      },
+      "position": {
+        "x": 960,
+        "y": -100
+      }
+    },
+    {
+      "id": "redis3",
+      "kind": "cache",
+      "componentId": "redis",
+      "label": "Redis primary 3",
+      "params": {
+        "memoryGb": 4,
+        "hitRatio": 0.9,
+        "opMs": 0.3,
+        "maxOpsPerSecond": 50000,
+        "ttlSec": 300
+      },
+      "position": {
+        "x": 960,
+        "y": 100
+      }
+    },
+    {
+      "id": "redis4",
+      "kind": "cache",
+      "componentId": "redis",
+      "label": "Redis primary 4",
+      "params": {
+        "memoryGb": 4,
+        "hitRatio": 0.9,
+        "opMs": 0.3,
+        "maxOpsPerSecond": 50000,
+        "ttlSec": 300
+      },
+      "position": {
+        "x": 960,
+        "y": 300
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_gw__rls",
+      "source": "gw",
+      "target": "rls",
+      "latencyMs": 0.5
+    },
+    {
+      "id": "edge_rls__router",
+      "source": "rls",
+      "target": "router",
+      "latencyMs": 0.2
+    },
+    {
+      "id": "edge_router__redis1",
+      "source": "router",
+      "target": "redis1",
+      "latencyMs": 0.2
+    },
+    {
+      "id": "edge_router__redis2",
+      "source": "router",
+      "target": "redis2",
+      "latencyMs": 0.2
+    },
+    {
+      "id": "edge_router__redis3",
+      "source": "router",
+      "target": "redis3",
+      "latencyMs": 0.2
+    },
+    {
+      "id": "edge_router__redis4",
+      "source": "router",
+      "target": "redis4",
+      "latencyMs": 0.2
+    }
+  ]
+}

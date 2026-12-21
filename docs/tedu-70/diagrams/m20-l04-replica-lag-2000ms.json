@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 2,
+  "nodes": [
+    {
+      "id": "shoppers",
+      "kind": "trafficSource",
+      "componentId": "web-browser",
+      "label": "Shoppers",
+      "params": {
+        "users": 3000,
+        "requestsPerSecond": 500,
+        "timeoutMs": 30000
+      },
+      "position": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "api",
+      "kind": "server",
+      "componentId": "dotnet-kestrel",
+      "label": "TeduShop.Api",
+      "params": {
+        "vcpu": 16,
+        "cpuMsPerRequest": 4,
+        "ramGb": 16,
+        "baseMemoryMb": 512,
+        "memoryMbPerRequest": 2,
+        "maxQueued": 2000,
+        "autoRestartSec": 0
+      },
+      "position": {
+        "x": 320,
+        "y": 0
+      }
+    },
+    {
+      "id": "db",
+      "kind": "relationalDb",
+      "componentId": "postgresql",
+      "label": "PostgreSQL",
+      "params": {
+        "vcpu": 2,
+        "ramGb": 16,
+        "queryMs": 4,
+        "maxConnections": 200,
+        "readReplicas": 1,
+        "storageGb": 100,
+        "replicaLagMs": 2000,
+        "readAfterWriteMs": 1000
+      },
+      "position": {
+        "x": 640,
+        "y": 0
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_shoppers__api",
+      "source": "shoppers",
+      "target": "api",
+      "latencyMs": 30
+    },
+    {
+      "id": "edge_api__db",
+      "source": "api",
+      "target": "db",
+      "latencyMs": 1
+    }
+  ]
+}

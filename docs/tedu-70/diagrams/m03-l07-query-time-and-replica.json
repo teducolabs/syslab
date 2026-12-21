@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 2,
+  "nodes": [
+    {
+      "id": "users",
+      "kind": "trafficSource",
+      "componentId": "web-browser",
+      "label": "Users",
+      "params": {
+        "users": 3000,
+        "requestsPerSecond": 5,
+        "timeoutMs": 30000
+      },
+      "position": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "pg",
+      "kind": "relationalDb",
+      "componentId": "postgresql",
+      "label": "PostgreSQL",
+      "params": {
+        "vcpu": 2,
+        "ramGb": 16,
+        "queryMs": 250,
+        "maxConnections": 100,
+        "readReplicas": 0,
+        "storageGb": 100,
+        "replicaLagMs": 20,
+        "readAfterWriteMs": 1000
+      },
+      "position": {
+        "x": 320,
+        "y": 0
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_users__pg",
+      "source": "users",
+      "target": "pg",
+      "latencyMs": 20
+    }
+  ]
+}

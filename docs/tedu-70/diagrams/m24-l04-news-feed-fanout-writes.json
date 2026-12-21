@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 2,
+  "nodes": [
+    {
+      "id": "writes",
+      "kind": "trafficSource",
+      "componentId": "users",
+      "label": "Fan-out writes",
+      "params": {
+        "users": 100000,
+        "requestsPerSecond": 4600,
+        "timeoutMs": 30000
+      },
+      "position": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "queue",
+      "kind": "queue",
+      "componentId": "rabbitmq",
+      "label": "Fan-out queue",
+      "params": {
+        "maxDepth": 10000000,
+        "deliveryMs": 5,
+        "maxReceivesPerSecond": 40000,
+        "visibilityTimeoutSec": 30,
+        "maxReceiveCount": 0
+      },
+      "position": {
+        "x": 320,
+        "y": 0
+      }
+    },
+    {
+      "id": "workers",
+      "kind": "worker",
+      "componentId": "worker",
+      "label": "Fan-out workers",
+      "params": {
+        "vcpu": 8,
+        "cpuMsPerRequest": 0.5,
+        "ramGb": 8,
+        "baseMemoryMb": 512,
+        "memoryMbPerRequest": 0.1,
+        "concurrency": 200
+      },
+      "position": {
+        "x": 640,
+        "y": 0
+      }
+    },
+    {
+      "id": "feed",
+      "kind": "cache",
+      "componentId": "redis",
+      "label": "Redis feed",
+      "params": {
+        "memoryGb": 4,
+        "hitRatio": 0.9,
+        "opMs": 1,
+        "maxOpsPerSecond": 50000,
+        "ttlSec": 300
+      },
+      "position": {
+        "x": 960,
+        "y": 0
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_writes__queue",
+      "source": "writes",
+      "target": "queue",
+      "latencyMs": 1
+    },
+    {
+      "id": "edge_queue__workers",
+      "source": "queue",
+      "target": "workers"
+    },
+    {
+      "id": "edge_workers__feed",
+      "source": "workers",
+      "target": "feed",
+      "latencyMs": 1
+    }
+  ]
+}

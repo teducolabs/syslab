@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 2,
+  "nodes": [
+    {
+      "id": "users",
+      "kind": "trafficSource",
+      "componentId": "web-browser",
+      "label": "Users typing",
+      "params": {
+        "users": 20000,
+        "requestsPerSecond": 580,
+        "timeoutMs": 30000
+      },
+      "position": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "edge",
+      "kind": "cdn",
+      "componentId": "aws-cloudfront",
+      "label": "Edge cache",
+      "params": {
+        "cacheHitRatio": 0.5,
+        "edgeLatencyMs": 15
+      },
+      "position": {
+        "x": 320,
+        "y": 0
+      }
+    },
+    {
+      "id": "nginx",
+      "kind": "loadBalancer",
+      "componentId": "nginx",
+      "label": "Nginx",
+      "params": {
+        "maxConnections": 20000,
+        "overheadMs": 0.5,
+        "algorithm": 0
+      },
+      "position": {
+        "x": 640,
+        "y": 0
+      }
+    },
+    {
+      "id": "api1",
+      "kind": "server",
+      "componentId": "dotnet-kestrel",
+      "label": "Suggest API 1",
+      "params": {
+        "vcpu": 2,
+        "cpuMsPerRequest": 1,
+        "ramGb": 4,
+        "baseMemoryMb": 512,
+        "memoryMbPerRequest": 2,
+        "maxQueued": 2000,
+        "autoRestartSec": 0
+      },
+      "position": {
+        "x": 960,
+        "y": -100
+      }
+    },
+    {
+      "id": "api2",
+      "kind": "server",
+      "componentId": "dotnet-kestrel",
+      "label": "Suggest API 2",
+      "params": {
+        "vcpu": 2,
+        "cpuMsPerRequest": 1,
+        "ramGb": 4,
+        "baseMemoryMb": 512,
+        "memoryMbPerRequest": 2,
+        "maxQueued": 2000,
+        "autoRestartSec": 0
+      },
+      "position": {
+        "x": 960,
+        "y": 100
+      }
+    },
+    {
+      "id": "es",
+      "kind": "searchEngine",
+      "componentId": "elasticsearch",
+      "label": "Elasticsearch",
+      "params": {
+        "nodes": 3,
+        "queryMs": 30,
+        "indexMs": 15,
+        "maxQueriesPerSecondPerNode": 500
+      },
+      "position": {
+        "x": 1280,
+        "y": 0
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_users__edge",
+      "source": "users",
+      "target": "edge",
+      "latencyMs": 30
+    },
+    {
+      "id": "edge_edge__nginx",
+      "source": "edge",
+      "target": "nginx"
+    },
+    {
+      "id": "edge_nginx__api1",
+      "source": "nginx",
+      "target": "api1"
+    },
+    {
+      "id": "edge_nginx__api2",
+      "source": "nginx",
+      "target": "api2"
+    },
+    {
+      "id": "edge_api1__es",
+      "source": "api1",
+      "target": "es",
+      "latencyMs": 1
+    },
+    {
+      "id": "edge_api2__es",
+      "source": "api2",
+      "target": "es",
+      "latencyMs": 1
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 2,
+  "nodes": [
+    {
+      "id": "users",
+      "kind": "trafficSource",
+      "componentId": "web-browser",
+      "label": "Users",
+      "params": {
+        "users": 3000,
+        "requestsPerSecond": 400,
+        "timeoutMs": 30000
+      },
+      "position": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "cdn",
+      "kind": "cdn",
+      "componentId": "aws-cloudfront",
+      "label": "CDN",
+      "params": {
+        "cacheHitRatio": 0.9,
+        "edgeLatencyMs": 15
+      },
+      "position": {
+        "x": 320,
+        "y": 0
+      }
+    },
+    {
+      "id": "origin",
+      "kind": "server",
+      "componentId": "dotnet-kestrel",
+      "label": "Origin",
+      "params": {
+        "vcpu": 2,
+        "cpuMsPerRequest": 8,
+        "ramGb": 2,
+        "baseMemoryMb": 512,
+        "memoryMbPerRequest": 2,
+        "maxQueued": 500,
+        "autoRestartSec": 0
+      },
+      "position": {
+        "x": 640,
+        "y": 0
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_users__cdn",
+      "source": "users",
+      "target": "cdn",
+      "latencyMs": 20
+    },
+    {
+      "id": "edge_cdn__origin",
+      "source": "cdn",
+      "target": "origin",
+      "latencyMs": 20
+    }
+  ]
+}

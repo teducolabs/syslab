@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 2,
+  "nodes": [
+    {
+      "id": "users",
+      "kind": "trafficSource",
+      "componentId": "users",
+      "label": "Users",
+      "params": {
+        "users": 3000,
+        "requestsPerSecond": 270,
+        "timeoutMs": 30000
+      },
+      "position": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "api",
+      "kind": "server",
+      "componentId": "dotnet-kestrel",
+      "label": "TeduShop.Api",
+      "params": {
+        "vcpu": 4,
+        "cpuMsPerRequest": 6,
+        "ramGb": 8,
+        "baseMemoryMb": 512,
+        "memoryMbPerRequest": 2,
+        "maxQueued": 2000,
+        "autoRestartSec": 0
+      },
+      "position": {
+        "x": 320,
+        "y": 0
+      }
+    },
+    {
+      "id": "pg",
+      "kind": "relationalDb",
+      "componentId": "postgresql",
+      "label": "PostgreSQL",
+      "params": {
+        "vcpu": 10,
+        "ramGb": 16,
+        "queryMs": 20,
+        "maxConnections": 100,
+        "readReplicas": 0,
+        "storageGb": 100,
+        "replicaLagMs": 20,
+        "readAfterWriteMs": 1000
+      },
+      "position": {
+        "x": 640,
+        "y": 0
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_users__api",
+      "source": "users",
+      "target": "api",
+      "latencyMs": 30
+    },
+    {
+      "id": "edge_api__pg",
+      "source": "api",
+      "target": "pg",
+      "latencyMs": 1
+    }
+  ]
+}

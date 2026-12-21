@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 2,
+  "nodes": [
+    {
+      "id": "viewers",
+      "kind": "trafficSource",
+      "componentId": "web-browser",
+      "label": "Viewers",
+      "params": {
+        "users": 62500,
+        "requestsPerSecond": 10400,
+        "timeoutMs": 30000
+      },
+      "position": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "edge",
+      "kind": "cdn",
+      "componentId": "aws-cloudfront",
+      "label": "CDN edge",
+      "params": {
+        "cacheHitRatio": 0.95,
+        "edgeLatencyMs": 15
+      },
+      "position": {
+        "x": 320,
+        "y": 0
+      }
+    },
+    {
+      "id": "shield",
+      "kind": "cdn",
+      "componentId": "aws-cloudfront",
+      "label": "Origin shield",
+      "params": {
+        "cacheHitRatio": 0.8,
+        "edgeLatencyMs": 15
+      },
+      "position": {
+        "x": 640,
+        "y": 0
+      }
+    },
+    {
+      "id": "origin",
+      "kind": "objectStorage",
+      "componentId": "minio",
+      "label": "Origin Store",
+      "params": {
+        "readMs": 20,
+        "writeMs": 40,
+        "maxRequestsPerSecond": 500
+      },
+      "position": {
+        "x": 960,
+        "y": 0
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_viewers__edge",
+      "source": "viewers",
+      "target": "edge"
+    },
+    {
+      "id": "edge_edge__shield",
+      "source": "edge",
+      "target": "shield"
+    },
+    {
+      "id": "edge_shield__origin",
+      "source": "shield",
+      "target": "origin"
+    }
+  ]
+}

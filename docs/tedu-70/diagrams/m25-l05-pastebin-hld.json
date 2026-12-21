@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 2,
+  "nodes": [
+    {
+      "id": "users",
+      "kind": "trafficSource",
+      "componentId": "users",
+      "label": "Users",
+      "params": {
+        "users": 100000,
+        "requestsPerSecond": 120,
+        "timeoutMs": 30000
+      },
+      "position": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "nginx",
+      "kind": "loadBalancer",
+      "componentId": "nginx",
+      "label": "Nginx",
+      "params": {
+        "maxConnections": 20000,
+        "overheadMs": 0.5,
+        "algorithm": 0
+      },
+      "position": {
+        "x": 320,
+        "y": 0
+      }
+    },
+    {
+      "id": "api",
+      "kind": "serverGroup",
+      "componentId": "kubernetes",
+      "label": "Paste API",
+      "params": {
+        "instances": 3,
+        "minInstances": 3,
+        "maxInstances": 3,
+        "scaleOutCpuPct": 70,
+        "instanceStartSec": 60,
+        "vcpu": 2,
+        "cpuMsPerRequest": 8,
+        "ramGb": 4,
+        "baseMemoryMb": 512,
+        "memoryMbPerRequest": 4,
+        "maxQueued": 200
+      },
+      "position": {
+        "x": 640,
+        "y": 0
+      }
+    },
+    {
+      "id": "redis",
+      "kind": "cache",
+      "componentId": "redis",
+      "label": "Redis",
+      "params": {
+        "memoryGb": 4,
+        "hitRatio": 0.9,
+        "opMs": 1,
+        "maxOpsPerSecond": 50000,
+        "ttlSec": 300
+      },
+      "position": {
+        "x": 960,
+        "y": -200
+      }
+    },
+    {
+      "id": "db",
+      "kind": "relationalDb",
+      "componentId": "postgresql",
+      "label": "PostgreSQL",
+      "params": {
+        "vcpu": 4,
+        "ramGb": 16,
+        "queryMs": 5,
+        "maxConnections": 100,
+        "readReplicas": 0,
+        "storageGb": 100,
+        "replicaLagMs": 20,
+        "readAfterWriteMs": 1000
+      },
+      "position": {
+        "x": 960,
+        "y": 0
+      }
+    },
+    {
+      "id": "s3",
+      "kind": "objectStorage",
+      "componentId": "aws-s3",
+      "label": "S3",
+      "params": {
+        "readMs": 40,
+        "writeMs": 80,
+        "maxRequestsPerSecond": 3500
+      },
+      "position": {
+        "x": 960,
+        "y": 200
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_users__nginx",
+      "source": "users",
+      "target": "nginx",
+      "latencyMs": 30
+    },
+    {
+      "id": "edge_nginx__api",
+      "source": "nginx",
+      "target": "api"
+    },
+    {
+      "id": "edge_api__redis",
+      "source": "api",
+      "target": "redis",
+      "latencyMs": 1
+    },
+    {
+      "id": "edge_api__db",
+      "source": "api",
+      "target": "db",
+      "latencyMs": 1
+    },
+    {
+      "id": "edge_api__s3",
+      "source": "api",
+      "target": "s3",
+      "latencyMs": 1
+    }
+  ]
+}

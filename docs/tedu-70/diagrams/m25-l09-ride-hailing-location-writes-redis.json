@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 2,
+  "nodes": [
+    {
+      "id": "drivers",
+      "kind": "trafficSource",
+      "componentId": "android-app",
+      "label": "Tài xế gửi vị trí",
+      "params": {
+        "users": 100000,
+        "requestsPerSecond": 40000,
+        "timeoutMs": 30000
+      },
+      "position": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "loc",
+      "kind": "serverGroup",
+      "componentId": "kubernetes",
+      "label": "Location Service",
+      "params": {
+        "instances": 10,
+        "minInstances": 10,
+        "maxInstances": 10,
+        "scaleOutCpuPct": 70,
+        "instanceStartSec": 60,
+        "vcpu": 4,
+        "cpuMsPerRequest": 0.5,
+        "ramGb": 4,
+        "baseMemoryMb": 512,
+        "memoryMbPerRequest": 4,
+        "maxQueued": 1000
+      },
+      "position": {
+        "x": 320,
+        "y": 0
+      }
+    },
+    {
+      "id": "redis",
+      "kind": "cache",
+      "componentId": "redis",
+      "label": "Redis GEO",
+      "params": {
+        "memoryGb": 4,
+        "hitRatio": 1,
+        "opMs": 1,
+        "maxOpsPerSecond": 50000,
+        "ttlSec": 300
+      },
+      "position": {
+        "x": 640,
+        "y": 0
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_drivers__loc",
+      "source": "drivers",
+      "target": "loc",
+      "latencyMs": 40
+    },
+    {
+      "id": "edge_loc__redis",
+      "source": "loc",
+      "target": "redis",
+      "latencyMs": 1
+    }
+  ]
+}

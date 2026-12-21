@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 2,
+  "nodes": [
+    {
+      "id": "urls",
+      "kind": "trafficSource",
+      "componentId": "users",
+      "label": "URL tới lượt",
+      "params": {
+        "users": 100000,
+        "requestsPerSecond": 386,
+        "timeoutMs": 30000
+      },
+      "position": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "frontier",
+      "kind": "queue",
+      "componentId": "rabbitmq",
+      "label": "Frontier",
+      "params": {
+        "maxDepth": 1000000,
+        "deliveryMs": 5,
+        "maxReceivesPerSecond": 20000,
+        "visibilityTimeoutSec": 30,
+        "maxReceiveCount": 0
+      },
+      "position": {
+        "x": 320,
+        "y": 0
+      }
+    },
+    {
+      "id": "fetcher",
+      "kind": "worker",
+      "componentId": "worker",
+      "label": "Fetcher",
+      "params": {
+        "vcpu": 4,
+        "cpuMsPerRequest": 5,
+        "ramGb": 8,
+        "baseMemoryMb": 512,
+        "memoryMbPerRequest": 4,
+        "concurrency": 450
+      },
+      "position": {
+        "x": 640,
+        "y": 0
+      }
+    },
+    {
+      "id": "internet",
+      "kind": "externalApi",
+      "componentId": "stripe",
+      "label": "Internet (site người khác)",
+      "params": {
+        "latencyMs": 1000,
+        "rateLimitPerSecond": 100000,
+        "failureRate": 0
+      },
+      "position": {
+        "x": 960,
+        "y": -100
+      }
+    },
+    {
+      "id": "store",
+      "kind": "objectStorage",
+      "componentId": "aws-s3",
+      "label": "Content store",
+      "params": {
+        "readMs": 40,
+        "writeMs": 80,
+        "maxRequestsPerSecond": 3500
+      },
+      "position": {
+        "x": 960,
+        "y": 100
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_urls__frontier",
+      "source": "urls",
+      "target": "frontier",
+      "latencyMs": 1
+    },
+    {
+      "id": "edge_frontier__fetcher",
+      "source": "frontier",
+      "target": "fetcher"
+    },
+    {
+      "id": "edge_fetcher__internet",
+      "source": "fetcher",
+      "target": "internet",
+      "latencyMs": 1
+    },
+    {
+      "id": "edge_fetcher__store",
+      "source": "fetcher",
+      "target": "store",
+      "latencyMs": 1
+    }
+  ]
+}
