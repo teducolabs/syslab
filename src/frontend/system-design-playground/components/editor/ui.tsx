@@ -2,6 +2,8 @@ import React, { useEffect, useRef } from 'react';
 import type { KindRole } from '../../catalog';
 import { getKind, type ComponentKindId } from '../../catalog';
 import { getIcon } from '../../catalog/iconRegistry';
+import { BrandGlyph, getBrandIcon } from '../../catalog/brandIcons';
+import { getCloudIcon } from '../../catalog/cloudIcons';
 
 /** Rounded white floating frame used for all panels on the canvas */
 export const FloatingPanel: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({ className = '', ...props }) => (
@@ -60,13 +62,36 @@ export function handleColor(kind: ComponentKindId): string {
   return ROLE_HANDLE[roleOf(kind)];
 }
 
-export const KindIcon: React.FC<{ kind: ComponentKindId; icon?: string; size?: 'sm' | 'md' | 'lg' }> = ({ kind, icon, size = 'md' }) => {
-  const Icon = getIcon(icon ?? getKind(kind).icon);
+/** Tile border by kind role, used with brand logos (white tile so the brand color reads) */
+const ROLE_BRAND_TILE: Record<KindRole, string> = {
+  source: 'bg-white text-violet-600 border-violet-200',
+  router: 'bg-white text-amber-600 border-amber-200',
+  compute: 'bg-white text-sky-600 border-sky-200',
+  data: 'bg-white text-emerald-600 border-emerald-200',
+  messaging: 'bg-white text-fuchsia-600 border-fuchsia-200',
+  external: 'bg-white text-slate-600 border-slate-300',
+};
+
+/** Icon tile of a node: the official AWS/Azure icon, else the product's brand logo, else the generic icon of its kind */
+export const KindIcon: React.FC<{ kind: ComponentKindId; icon?: string; componentId?: string; size?: 'sm' | 'md' | 'lg' }> = ({
+  kind,
+  icon,
+  componentId,
+  size = 'md',
+}) => {
   const box = size === 'lg' ? 'w-10 h-10 rounded-xl' : size === 'md' ? 'w-8 h-8 rounded-lg' : 'w-7 h-7 rounded-lg';
+  const cloud = getCloudIcon(componentId);
+  if (cloud) {
+    // Official AWS/Azure icon: shown whole and unaltered, it fills the tile
+    return <img src={cloud} alt="" draggable={false} className={`${box} shrink-0 object-contain`} />;
+  }
+  const brand = getBrandIcon(componentId);
+  const Icon = getIcon(icon ?? getKind(kind).icon);
   const glyph = size === 'lg' ? 'w-5 h-5' : 'w-4 h-4';
+  const tile = brand ? ROLE_BRAND_TILE[roleOf(kind)] : ROLE_TILE[roleOf(kind)];
   return (
-    <div className={`${box} border flex items-center justify-center shrink-0 ${ROLE_TILE[roleOf(kind)]}`}>
-      <Icon className={glyph} />
+    <div className={`${box} border flex items-center justify-center shrink-0 ${tile}`}>
+      {brand ? <BrandGlyph icon={brand} className={glyph} /> : <Icon className={glyph} />}
     </div>
   );
 };

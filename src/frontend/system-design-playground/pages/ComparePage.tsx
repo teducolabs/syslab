@@ -31,7 +31,7 @@ const PreviewNode: React.FC<NodeProps<PreviewData>> = ({ data }) => {
     <div className={`w-[200px] rounded-2xl bg-white border p-3 shadow-float ${mark ? MARK_STYLE[mark] : 'border-border'}`}>
       <Handle type="target" position={Position.Left} isConnectable={false} style={{ opacity: 0 }} />
       <div className="flex items-center gap-2.5">
-        <KindIcon kind={node.kind} icon={componentOf(node).icon} />
+        <KindIcon kind={node.kind} icon={componentOf(node).icon} componentId={componentOf(node).id} />
         <div className="min-w-0">
           <div className="text-[13px] font-semibold text-ink truncate">{node.label}</div>
           <div className="text-[11px] text-muted truncate">{kindLabel(node.kind)}</div>

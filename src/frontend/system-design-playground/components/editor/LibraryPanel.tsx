@@ -236,7 +236,7 @@ export const LibraryPanel: React.FC<{ mode: SidebarMode }> = ({ mode }) => {
                       title={`Drag onto the canvas (or double-click) to add ${component.label}`}
                       className="mx-2 flex items-center gap-2.5 px-2 py-1.5 rounded-lg cursor-grab active:cursor-grabbing hover:bg-gray-50"
                     >
-                      <KindIcon kind={component.kind} icon={component.icon} size="sm" />
+                      <KindIcon kind={component.kind} icon={component.icon} componentId={component.id} size="sm" />
                       <div className="min-w-0">
                         <div className="text-[13px] font-medium text-ink truncate">{component.label}</div>
                         <div className="text-[11px] text-muted truncate">

@@ -113,7 +113,7 @@ export const PropertiesPanel: React.FC<{ node: FlowNode }> = ({ node }) => {
     <div className="h-full flex flex-col overflow-hidden">
       <div className="px-4 pt-4 pb-3 border-b border-border">
         <div className="flex items-start gap-3">
-          <KindIcon kind={kind} icon={component.icon} size="lg" />
+          <KindIcon kind={kind} icon={component.icon} componentId={component.id} size="lg" />
           <div className="min-w-0 flex-1">
             <input
               value={labelDraft}

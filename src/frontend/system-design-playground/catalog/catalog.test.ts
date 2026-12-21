@@ -62,3 +62,25 @@ describe('catalog', () => {
     }
   }, 20_000); // runs all 224 components through the engine: slow when other test files run in parallel
 });
+
+describe('brand icons', () => {
+  it('every brand icon maps a real catalog entry', async () => {
+    const { BRAND_ICONS } = await import('./brandIcons');
+    const ids = new Set(COMPONENTS.map((c) => c.id));
+    for (const [id, icon] of Object.entries(BRAND_ICONS)) {
+      expect(ids.has(id), id).toBe(true);
+      expect(icon.path.length, id).toBeGreaterThan(0);
+    }
+  });
+});
+
+describe('cloud icons', () => {
+  it('every official AWS/Azure icon file is named after a real catalog entry', async () => {
+    const { CLOUD_ICONS } = await import('./cloudIcons');
+    const ids = new Set(COMPONENTS.map((c) => c.id));
+    expect(Object.keys(CLOUD_ICONS).length).toBeGreaterThan(0);
+    for (const id of Object.keys(CLOUD_ICONS)) {
+      expect(ids.has(id), id).toBe(true);
+    }
+  });
+});

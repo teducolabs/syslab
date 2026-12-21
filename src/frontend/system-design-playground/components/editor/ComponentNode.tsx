@@ -129,7 +129,7 @@ export const ComponentNode = memo(({ id, data, selected }: NodeProps<NodeData>) 
 
       <div className="flex items-center gap-2.5 pl-4 pr-3 py-2.5">
         <LoadRing ratio={showLoad ? live!.utilization : null}>
-          <KindIcon kind={data.kind} icon={component.icon} size="md" />
+          <KindIcon kind={data.kind} icon={component.icon} componentId={component.id} size="md" />
         </LoadRing>
         <div className="min-w-0 flex-1">
           <Title nodeId={id} label={data.label} />
