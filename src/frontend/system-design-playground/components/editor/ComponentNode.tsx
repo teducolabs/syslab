@@ -21,8 +21,8 @@ function loadColor(ratio: number): string {
   return ratio >= 0.9 ? '#dc2626' : ratio >= 0.75 ? '#d97706' : '#059669';
 }
 
-const RING_SIZE = 46;
-const RING_STROKE = 3;
+const RING_SIZE = 60;
+const RING_STROKE = 3.5;
 
 /** Icon with a load ring around it; just the icon when the simulation is not running */
 const LoadRing: React.FC<{ ratio: number | null; children: React.ReactNode }> = ({ ratio, children }) => {
@@ -83,7 +83,7 @@ const Title: React.FC<{ nodeId: string; label: string }> = ({ nodeId, label }) =
 
   if (!editing) {
     return (
-      <div className="text-[14px] font-semibold text-ink truncate leading-tight" onDoubleClick={() => { setDraft(label); setEditing(true); }} title="Double-click to rename">
+      <div className="text-[16px] font-semibold text-ink truncate leading-tight" onDoubleClick={() => { setDraft(label); setEditing(true); }} title="Double-click to rename">
         {label}
       </div>
     );
@@ -96,7 +96,7 @@ const Title: React.FC<{ nodeId: string; label: string }> = ({ nodeId, label }) =
   return (
     <input
       ref={inputRef}
-      className="nodrag w-full text-[14px] font-semibold text-ink leading-tight bg-white border border-primary rounded px-1 -mx-1 outline-none"
+      className="nodrag w-full text-[16px] font-semibold text-ink leading-tight bg-white border border-primary rounded px-1 -mx-1 outline-none"
       value={draft}
       onChange={(e) => setDraft(e.target.value)}
       onBlur={commit}
@@ -123,31 +123,31 @@ export const ComponentNode = memo(({ id, data, selected }: NodeProps<NodeData>) 
   const alertTone = status === 'down' || status === 'critical' ? 'bg-red-50 text-red-700' : 'bg-amber-50 text-amber-800';
 
   return (
-    <div className={`relative w-[228px] rounded-lg bg-white border shadow-sm transition-colors ${border}`}>
+    <div className={`relative w-[272px] rounded-lg bg-white border shadow-sm transition-colors ${border}`}>
       <span className="absolute left-0 top-0 bottom-0 w-1.5 rounded-l-[7px]" style={{ backgroundColor: color }} aria-hidden />
       {!isSource && <Handle type="target" position={Position.Left} style={{ borderColor: color, left: -6 }} />}
 
-      <div className="flex items-center gap-2.5 pl-4 pr-3 py-2.5">
+      <div className="flex items-center gap-3 pl-4 pr-3 py-3">
         <LoadRing ratio={showLoad ? live!.utilization : null}>
-          <KindIcon kind={data.kind} icon={component.icon} componentId={component.id} size="md" />
+          <KindIcon kind={data.kind} icon={component.icon} componentId={component.id} size="xl" />
         </LoadRing>
         <div className="min-w-0 flex-1">
           <Title nodeId={id} label={data.label} />
-          <div className="text-[11px] text-muted truncate">{subtitle}</div>
+          <div className="text-[12.5px] text-muted truncate mt-0.5">{subtitle}</div>
         </div>
         {showLoad && (
           <div className="text-right shrink-0">
-            <div className="text-[15px] font-bold tabular-nums leading-none" style={{ color: loadColor(live!.utilization) }}>
+            <div className="text-[17px] font-bold tabular-nums leading-none" style={{ color: loadColor(live!.utilization) }}>
               {Math.round(live!.utilization * 100)}%
             </div>
-            <div className="text-[9px] uppercase tracking-wide text-gray-400 mt-0.5">{live!.utilizationLabel}</div>
+            <div className="text-[10px] uppercase tracking-wide text-gray-400 mt-0.5">{live!.utilizationLabel}</div>
           </div>
         )}
       </div>
 
       {(isSource || live) && (
         <div
-          className={`flex flex-wrap items-center gap-x-3 gap-y-0.5 pl-4 pr-3 py-1.5 border-t border-gray-100 bg-gray-50/70 font-mono text-[11px] tabular-nums ${
+          className={`flex flex-wrap items-center gap-x-3 gap-y-0.5 pl-4 pr-3 py-1.5 border-t border-gray-100 bg-gray-50/70 font-mono text-[12px] tabular-nums ${
             live?.alert ? '' : 'rounded-b-lg'
           }`}
         >
@@ -185,7 +185,7 @@ export const ComponentNode = memo(({ id, data, selected }: NodeProps<NodeData>) 
         </div>
       )}
 
-      {live?.alert && <div className={`px-4 py-1 text-[11px] font-medium rounded-b-lg ${alertTone}`}>{live.alert}</div>}
+      {live?.alert && <div className={`px-4 py-1 text-[12px] font-medium rounded-b-lg ${alertTone}`}>{live.alert}</div>}
 
       <Handle type="source" position={Position.Right} style={{ borderColor: color, right: -6 }} />
     </div>

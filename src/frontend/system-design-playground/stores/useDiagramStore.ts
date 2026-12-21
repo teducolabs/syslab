@@ -48,7 +48,7 @@ interface DiagramState {
 
 /** Vertical gap between the original node and its copy; roughly the node card height plus margin */
 const CLONE_STEP_Y = 120;
-const NODE_FOOTPRINT = { width: 228, height: 96 };
+const NODE_FOOTPRINT = { width: 272, height: 112 };
 
 /** "App Server" -> "App Server 2"; "App Server 2" -> the next unused number */
 function cloneLabel(label: string, taken: Set<string>): string {

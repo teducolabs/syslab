@@ -73,13 +73,13 @@ const ROLE_BRAND_TILE: Record<KindRole, string> = {
 };
 
 /** Icon tile of a node: the official AWS/Azure icon, else the product's brand logo, else the generic icon of its kind */
-export const KindIcon: React.FC<{ kind: ComponentKindId; icon?: string; componentId?: string; size?: 'sm' | 'md' | 'lg' }> = ({
+export const KindIcon: React.FC<{ kind: ComponentKindId; icon?: string; componentId?: string; size?: 'sm' | 'md' | 'lg' | 'xl' }> = ({
   kind,
   icon,
   componentId,
   size = 'md',
 }) => {
-  const box = size === 'lg' ? 'w-10 h-10 rounded-xl' : size === 'md' ? 'w-8 h-8 rounded-lg' : 'w-7 h-7 rounded-lg';
+  const box = size === 'xl' ? 'w-12 h-12 rounded-xl' : size === 'lg' ? 'w-10 h-10 rounded-xl' : size === 'md' ? 'w-8 h-8 rounded-lg' : 'w-7 h-7 rounded-lg';
   const cloud = getCloudIcon(componentId);
   if (cloud) {
     // Official AWS/Azure icon: shown whole and unaltered, it fills the tile
@@ -87,7 +87,7 @@ export const KindIcon: React.FC<{ kind: ComponentKindId; icon?: string; componen
   }
   const brand = getBrandIcon(componentId);
   const Icon = getIcon(icon ?? getKind(kind).icon);
-  const glyph = size === 'lg' ? 'w-5 h-5' : 'w-4 h-4';
+  const glyph = size === 'xl' ? 'w-6 h-6' : size === 'lg' ? 'w-5 h-5' : 'w-4 h-4';
   const tile = brand ? ROLE_BRAND_TILE[roleOf(kind)] : ROLE_TILE[roleOf(kind)];
   return (
     <div className={`${box} border flex items-center justify-center shrink-0 ${tile}`}>
