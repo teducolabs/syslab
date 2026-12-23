@@ -29,7 +29,7 @@ primary blue and the navy entry screens rather than across the canvas.
 ## Logo assets
 
 All derived from the supplied SysLab logo artwork (flask + `</>` mark, cyan→purple ring, wordmark, tagline), with the
-background flattened to brand navy. Paths are relative to `src/frontend/system-design-playground/public/`.
+background flattened to brand navy. Paths are relative to `src/frontend/public/`.
 
 | File | Size | Variant | Used by |
 |---|---|---|---|
@@ -67,5 +67,5 @@ user-visible effect. Domains, server app names, paths, services, workflows, the 
 
 | Identifier | Why it stays |
 |---|---|
-| Repository, `src/frontend/system-design-playground/` folder, npm package name | Paths used by CI, deploy workflows and docs |
+| npm package name | Package metadata only, never shown to users |
 | `SystemDesignPlayground.sln`, `SystemDesign.*` projects and namespaces | Code churn with no user-visible effect |

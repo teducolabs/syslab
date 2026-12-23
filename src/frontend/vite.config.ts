@@ -11,7 +11,7 @@ export default defineConfig(({ mode }) => {
         host: '0.0.0.0',
         fs: {
           // The catalog shared with the backend lives in src/shared, outside the frontend folder
-          allow: [searchForWorkspaceRoot(process.cwd()), path.resolve(__dirname, '../../shared')],
+          allow: [searchForWorkspaceRoot(process.cwd()), path.resolve(__dirname, '../shared')],
         },
       },
       plugins: [react()],

@@ -1,7 +1,7 @@
 # SysLab – Frontend
 
 Light-themed architecture diagram editor + load simulation running in the browser.
-Brand name, tagline, URL and logo paths live in `config/brand.ts`; see [docs/BRANDING.md](../../../docs/BRANDING.md).
+Brand name, tagline, URL and logo paths live in `config/brand.ts`; see [docs/BRANDING.md](../../docs/BRANDING.md).
 
 ```bash
 npm install

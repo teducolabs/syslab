@@ -8,7 +8,7 @@ p50/p95/p99, errors, crashes, and auto-restarts. It includes load scenarios, fau
 
 **The simulation runs entirely in the browser** (Web Worker). The backend only handles accounts, and saving diagrams/versions.
 
-## Frontend (`src/frontend/system-design-playground`)
+## Frontend (`src/frontend`)
 
 | Folder | Contents |
 |---|---|

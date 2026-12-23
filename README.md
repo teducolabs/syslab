@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="src/frontend/system-design-playground/public/brand/syslab-logo.png" alt="SysLab – Explore. Experiment. Engineer." width="480" />
+  <img src="src/frontend/public/brand/syslab-logo.png" alt="SysLab – Explore. Experiment. Engineer." width="480" />
 </p>
 
 # SysLab by TEDU
@@ -16,7 +16,7 @@ latency, errors, crashes and auto-restarts.
 
 **Live:** https://syslab.tedu.com.vn
 
-> SysLab was previously called *System Design Playground*. The repository, the frontend folder and the .NET
+> SysLab was previously called *System Design Playground*. The npm package and the .NET
 > solution / namespaces still carry the old name; see [docs/BRANDING.md](docs/BRANDING.md).
 
 ## Features
@@ -48,7 +48,7 @@ latency, errors, crashes and auto-restarts.
 
 ```
 src/
-  frontend/system-design-playground/   React app (editor, simulation engine, templates)
+  frontend/                            React app (editor, simulation engine, templates)
   backend/                             .NET solution (Api, Application, Domain, Infrastructure, Tests)
   shared/catalog/                      Component kinds + catalog JSON shared by frontend and backend
 docs/                                  Architecture, API, data format, guest access
@@ -73,7 +73,7 @@ API reference: `https://localhost:7074/scalar/v1`.
 ### 2. Frontend
 
 ```bash
-cd src/frontend/system-design-playground
+cd src/frontend
 npm install
 npm run dev          # http://localhost:3000
 ```
@@ -87,7 +87,7 @@ There is no sign-in. The home page is public; opening the playground gives the b
 
 ```bash
 cd src/backend && dotnet test
-cd src/frontend/system-design-playground && npm test && npx tsc --noEmit
+cd src/frontend && npm test && npx tsc --noEmit
 ```
 
 ## Deployment
@@ -123,4 +123,4 @@ cd src/frontend/system-design-playground && npm test && npx tsc --noEmit
 | [docs/DATA_STRUCTURE.md](docs/DATA_STRUCTURE.md) | Database tables and the schema v2 diagram format |
 | [docs/GUEST_ACCESS.md](docs/GUEST_ACCESS.md) | Anonymous guest ids, ownership, rate limits, privacy |
 | [src/backend/README.md](src/backend/README.md) | Backend projects, configuration, local setup |
-| [src/frontend/system-design-playground/README.md](src/frontend/system-design-playground/README.md) | Frontend folder guide |
+| [src/frontend/README.md](src/frontend/README.md) | Frontend folder guide |

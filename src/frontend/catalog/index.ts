@@ -1,5 +1,5 @@
-import kindsFile from '../../../shared/catalog/component-kinds.json';
-import componentsFile from '../../../shared/catalog/components.json';
+import kindsFile from '../../shared/catalog/component-kinds.json';
+import componentsFile from '../../shared/catalog/components.json';
 import {
   COMPONENT_KIND_IDS,
   type CatalogComponent,
