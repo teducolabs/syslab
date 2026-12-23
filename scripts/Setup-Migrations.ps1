@@ -1,5 +1,5 @@
-# Quick Migration Scripts
-# Run these from the backend root directory
+﻿# Quick Migration Scripts
+# Can be run from any directory
 
 Write-Host "╔════════════════════════════════════════════════════════════════╗" -ForegroundColor Cyan
 Write-Host "║                 SysLab - Migration Scripts                     ║" -ForegroundColor Cyan

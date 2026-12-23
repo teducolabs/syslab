@@ -1,0 +1,14 @@
+# Build context for both images (see ../docker-compose.yml)
+**/bin
+**/obj
+**/node_modules
+**/dist
+**/.vs
+**/.vscode
+**/*.user
+**/*.log
+
+# Local settings and secrets must never end up in a published image
+**/appsettings.Development.json
+**/*.local
+**/*.local.*

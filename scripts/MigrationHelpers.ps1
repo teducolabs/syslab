@@ -1,4 +1,4 @@
-# Database Migration Helper Scripts
+﻿# Database Migration Helper Scripts
 
 # Create a new migration
 function New-Migration {
@@ -8,7 +8,7 @@ function New-Migration {
     )
     
     Write-Host "🔄 Creating migration: $Name" -ForegroundColor Cyan
-    Set-Location "$PSScriptRoot\..\SystemDesign.Infrastructure"
+    Set-Location "$PSScriptRoot\..\src\backend\SystemDesign.Infrastructure"
     dotnet ef migrations add $Name --output-dir Persistence/Migrations
     Write-Host "✅ Migration created!" -ForegroundColor Green
 }
@@ -16,7 +16,7 @@ function New-Migration {
 # Apply migrations
 function Update-Database {
     Write-Host "🔄 Applying migrations to database..." -ForegroundColor Cyan
-    Set-Location "$PSScriptRoot\..\SystemDesign.Infrastructure"
+    Set-Location "$PSScriptRoot\..\src\backend\SystemDesign.Infrastructure"
     dotnet ef database update
     Write-Host "✅ Database updated!" -ForegroundColor Green
 }
@@ -29,7 +29,7 @@ function Rollback-Migration {
     )
     
     Write-Host "⚠️  Rolling back to: $TargetMigration" -ForegroundColor Yellow
-    Set-Location "$PSScriptRoot\..\SystemDesign.Infrastructure"
+    Set-Location "$PSScriptRoot\..\src\backend\SystemDesign.Infrastructure"
     dotnet ef database update $TargetMigration
     Write-Host "✅ Rollback complete!" -ForegroundColor Green
 }
@@ -37,7 +37,7 @@ function Rollback-Migration {
 # Remove last migration
 function Remove-LastMigration {
     Write-Host "⚠️  Removing last migration..." -ForegroundColor Yellow
-    Set-Location "$PSScriptRoot\..\SystemDesign.Infrastructure"
+    Set-Location "$PSScriptRoot\..\src\backend\SystemDesign.Infrastructure"
     dotnet ef migrations remove
     Write-Host "✅ Migration removed!" -ForegroundColor Green
 }
@@ -45,7 +45,7 @@ function Remove-LastMigration {
 # List all migrations
 function Get-Migrations {
     Write-Host "📋 Listing all migrations..." -ForegroundColor Cyan
-    Set-Location "$PSScriptRoot\..\SystemDesign.Infrastructure"
+    Set-Location "$PSScriptRoot\..\src\backend\SystemDesign.Infrastructure"
     dotnet ef migrations list
 }
 
@@ -56,7 +56,7 @@ function Export-MigrationScript {
     )
     
     Write-Host "📝 Generating SQL script to: $OutputFile" -ForegroundColor Cyan
-    Set-Location "$PSScriptRoot\..\SystemDesign.Infrastructure"
+    Set-Location "$PSScriptRoot\..\src\backend\SystemDesign.Infrastructure"
     dotnet ef migrations script --idempotent --output $OutputFile
     Write-Host "✅ Script generated!" -ForegroundColor Green
 }
@@ -66,7 +66,7 @@ function Remove-Database {
     $confirmation = Read-Host "⚠️  WARNING: This will DROP the entire database! Type 'YES' to confirm"
     if ($confirmation -eq 'YES') {
         Write-Host "🗑️  Dropping database..." -ForegroundColor Red
-        Set-Location "$PSScriptRoot\..\SystemDesign.Infrastructure"
+        Set-Location "$PSScriptRoot\..\src\backend\SystemDesign.Infrastructure"
         dotnet ef database drop --force
         Write-Host "✅ Database dropped!" -ForegroundColor Green
     } else {
@@ -79,7 +79,7 @@ function Reset-Database {
     $confirmation = Read-Host "⚠️  WARNING: This will DROP and RECREATE the database! Type 'YES' to confirm"
     if ($confirmation -eq 'YES') {
         Write-Host "🔄 Resetting database..." -ForegroundColor Cyan
-        Set-Location "$PSScriptRoot\..\SystemDesign.Infrastructure"
+        Set-Location "$PSScriptRoot\..\src\backend\SystemDesign.Infrastructure"
         dotnet ef database drop --force
         dotnet ef database update
         Write-Host "✅ Database reset complete!" -ForegroundColor Green
@@ -121,19 +121,6 @@ function Show-MigrationHelp {
 
 "@ -ForegroundColor Cyan
 }
-
-# Export functions
-Export-ModuleMember -Function @(
-    'New-Migration',
-    'Update-Database',
-    'Rollback-Migration',
-    'Remove-LastMigration',
-    'Get-Migrations',
-    'Export-MigrationScript',
-    'Remove-Database',
-    'Reset-Database',
-    'Show-MigrationHelp'
-)
 
 # Show help on import
 Write-Host "🚀 Migration helpers loaded! Type 'Show-MigrationHelp' for usage." -ForegroundColor Green

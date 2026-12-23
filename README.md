@@ -51,9 +51,33 @@ src/
   frontend/                            React app (editor, simulation engine, templates)
   backend/                             .NET solution (Api, Application, Domain, Infrastructure, Tests)
   shared/catalog/                      Component kinds + catalog JSON shared by frontend and backend
+scripts/                               Developer scripts (database migrations)
 docs/                                  Architecture, API, data format, guest access
 .github/workflows/                     Deploy pipelines (approval required)
 ```
+
+## Quick start with Docker
+
+Only [Docker](https://docs.docker.com/get-docker/) is needed (Docker Desktop on Windows and macOS).
+
+```bash
+git clone https://github.com/teducolabs/syslab && cd syslab
+docker compose up -d
+```
+
+Open http://localhost:3000. The API is on `http://localhost:5209` (reference: `/scalar/v1`), PostgreSQL on
+`localhost:5433` (user and password `postgres`, database `syslab`). Migrations run on startup.
+
+| Task | Command |
+|---|---|
+| Update to the latest published images | `git pull && docker compose pull && docker compose up -d` |
+| Run the code in your checkout | `docker compose up -d --build` |
+| Frontend development with hot reload | `docker compose up -d db api`, then `npm install && npm run dev` in `src/frontend` |
+| Logs | `docker compose logs -f api` |
+| Stop (add `-v` to also delete the database) | `docker compose down` |
+
+Images are published by running the **Publish dev images** workflow (manual). To use another registry, set
+`SYSLAB_IMAGE_PREFIX` (for example `yourname/syslab` for Docker Hub).
 
 ## Getting started
 

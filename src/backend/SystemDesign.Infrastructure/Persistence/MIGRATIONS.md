@@ -15,7 +15,7 @@ Storage conventions:
 
 ## Quick Commands
 
-Run all commands from `src/backend/`. The helper functions in `src/backend/scripts/MigrationHelpers.ps1`
+Run all commands from `src/backend/`. The helper functions in `scripts/MigrationHelpers.ps1` (repository root)
 wrap the same commands.
 
 ### Create a Migration

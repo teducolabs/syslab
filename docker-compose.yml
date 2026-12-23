@@ -1,0 +1,62 @@
+# Local development stack: PostgreSQL + API + web.
+#
+#   docker compose up -d            use the published images (built from source if they cannot be pulled)
+#   docker compose up -d --build    build from the code in this checkout
+#   docker compose up -d db api     backend only, run the frontend with `npm run dev`
+#
+# Everything is bound to 127.0.0.1. The credentials below are for local development only.
+name: syslab
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: syslab
+    ports:
+      # 5433 on the host, so it does not clash with a PostgreSQL already installed there
+      - "127.0.0.1:${SYSLAB_DB_PORT:-5433}:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      # -h 127.0.0.1: ignore the temporary socket-only server that runs while the database is first created
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d syslab"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  api:
+    image: ${SYSLAB_IMAGE_PREFIX:-ghcr.io/teducolabs/syslab}-api:${SYSLAB_TAG:-latest}
+    build:
+      context: ./src
+      dockerfile: backend/Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: "5209"
+      ConnectionStrings__DefaultConnection: Host=db;Port=5432;Database=syslab;Username=postgres;Password=postgres
+      # Empty: rate-limit counters stay in memory, no Redis needed
+      ConnectionStrings__Redis: ""
+      Cors__AllowedOrigins: http://localhost:3000,http://127.0.0.1:3000
+    ports:
+      - "127.0.0.1:5209:5209"
+    depends_on:
+      # The API applies migrations on startup, so the database has to be ready first
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  web:
+    image: ${SYSLAB_IMAGE_PREFIX:-ghcr.io/teducolabs/syslab}-web:${SYSLAB_TAG:-latest}
+    build:
+      context: ./src
+      dockerfile: frontend/Dockerfile
+    ports:
+      - "127.0.0.1:3000:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  db-data:
