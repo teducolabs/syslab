@@ -5,10 +5,15 @@ SysLab has no accounts, sign-in or user table. Visitors are anonymous guests.
 ## Guest identity and storage consent
 
 - The browser asks for consent before keeping anything (banner on every page until answered, `ConsentBanner.tsx`).
-  SysLab sets no cookies; the question is about `localStorage`. Before an answer only the answer itself
+  SysLab itself sets no cookies; the storage question is about `localStorage`. Before an answer only the answer itself
   (`syslab.consent`) is ever written. **Accept** saves the guest id, draft and last-opened project; **This session
   only** keeps them in memory until the tab closes. Settings shows the choice and can change or withdraw it
   (withdrawing deletes every `syslab.*` key).
+
+- Analytics is a separate choice (`analytics` in `syslab.consent`). Google Tag Manager is injected by
+  `services/analytics.ts` only after the visitor allows it; turning it off denies Consent Mode storage and deletes the
+  Google cookies. Visitors who answered before this choice existed are asked about analytics only. The GTM container
+  must not contain tags that ignore this choice, and the privacy text on the home page lists what is collected.
 
 - When the playground is opened, the browser checks `localStorage` for `syslab.guestId`. If it is missing, it creates
   `guest-<random v4 UUID>` (`services/localStore.ts`). The home page only reads it and never creates one.
@@ -90,7 +95,7 @@ responses never contain exception text, SQL or stack traces.
 |---|---|
 | Diagrams and versions (names, descriptions, content) with `OwnerId` = guest id | Names, emails, passwords, accounts |
 | Created / updated timestamps | Raw IP addresses (Redis keys hold a hash and expire within 48 hours) |
-| | Cookies, analytics, tracking |
+| Google Analytics data, held by Google, only for visitors who allowed it | Analytics cookies without consent |
 
 nginx logs for both SysLab sites are anonymized (configured in the infrastructure repository): access logs keep only
 the /24 (IPv4) or /48 (IPv6) network, the path without query string and no referrer, and are kept 14 days. Error

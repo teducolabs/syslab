@@ -89,4 +89,20 @@ describe('localStore consent', () => {
     expect(store.ensureGuest().isNew).toBe(true);
     expect(storage.getItem('syslab.guestId')).toMatch(/^guest-/);
   });
+
+  it('keeps an earlier storage answer and still has to ask about analytics', async () => {
+    storage.setItem('syslab.consent', JSON.stringify({ v: 1, choice: 'accepted', at: '' }));
+    let store = await load();
+    expect(store.getConsent()).toBe('accepted');
+    expect(store.getAnalyticsConsent()).toBeNull();
+
+    store.setAnalyticsConsent(true);
+    vi.resetModules();
+    store = await load();
+    expect(store.getConsent()).toBe('accepted');
+    expect(store.getAnalyticsConsent()).toBe(true);
+
+    store.withdrawConsent();
+    expect(store.getAnalyticsConsent()).toBeNull();
+  });
 });

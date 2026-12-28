@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { diagramApi, getGuestId } from '../services/api';
-import { clearDraft, readDraft, setConsent, withdrawConsent } from '../services/localStore';
-import { useConsent } from '../components/ConsentBanner';
+import { clearDraft, readDraft, setAnalyticsConsent, setConsent, withdrawConsent } from '../services/localStore';
+import { useAnalyticsConsent, useConsent } from '../components/ConsentBanner';
 import { toast } from '../components/Toast';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
@@ -21,6 +21,7 @@ const CONSENT_LABEL = {
 export const SettingsPage: React.FC = () => {
   useDocumentTitle('Settings');
   const consent = useConsent();
+  const analytics = useAnalyticsConsent();
   const [hasDraft, setHasDraft] = useState(() => readDraft() !== null);
   const [projectCount, setProjectCount] = useState<number | null>(null);
 
@@ -57,7 +58,7 @@ export const SettingsPage: React.FC = () => {
         <section className="bg-white border border-border rounded-2xl p-5">
           <h2 className="text-[15px] font-semibold text-ink">Browser storage</h2>
           <p className="text-[13px] text-muted mt-1 mb-2">
-            SysLab sets no cookies. With your consent, the workspace id and your unsaved draft are kept in this
+            With your consent, the workspace id and your unsaved draft are kept in this
             browser&apos;s local storage so they are still here next time. Without it they last until you close the tab.
           </p>
           <Row label="Your choice" value={consent ? CONSENT_LABEL[consent] : 'Not answered yet'} />
@@ -105,6 +106,27 @@ export const SettingsPage: React.FC = () => {
               keep first.
             </p>
           )}
+        </section>
+
+        <section className="bg-white border border-border rounded-2xl p-5">
+          <h2 className="text-[15px] font-semibold text-ink">Analytics</h2>
+          <p className="text-[13px] text-muted mt-1 mb-2">
+            If you allow it, Google Analytics (loaded through Google Tag Manager) sets cookies and sends Google data about
+            your visit. Turning it off removes those cookies.
+          </p>
+          <Row label="Google Analytics" value={analytics ? 'Allowed' : 'Off'} />
+          <button
+            type="button"
+            onClick={() => {
+              setAnalyticsConsent(!analytics);
+              // The banner asks about storage until that is answered too
+              if (consent === null) setConsent('session');
+              toast.success(analytics ? 'Analytics turned off' : 'Analytics allowed');
+            }}
+            className="mt-3 h-9 px-4 rounded-lg border border-border text-[13px] font-medium text-ink hover:bg-gray-50"
+          >
+            {analytics ? 'Turn off analytics' : 'Allow analytics'}
+          </button>
         </section>
 
         <section className="bg-white border border-border rounded-2xl p-5">

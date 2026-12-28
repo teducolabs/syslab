@@ -29,7 +29,7 @@ export const AppHeader: React.FC = () => (
     </nav>
     <span
       className="ml-auto hidden sm:inline-flex items-center gap-1.5 text-[12px] text-muted"
-      title="No account and no personal data: projects are linked to an anonymous id kept in this browser"
+      title="No account: projects are linked to an anonymous id kept in this browser"
     >
       <ShieldCheck className="w-3.5 h-3.5" />
       Anonymous · no sign-up

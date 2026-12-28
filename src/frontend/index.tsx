@@ -15,9 +15,11 @@ import 'reactflow/dist/style.css';
 import './index.css';
 import App from './App';
 import { validateCatalog } from './catalog';
+import { initAnalytics } from './services/analytics';
 import { cleanupLegacyStorage } from './services/localStore';
 
 cleanupLegacyStorage();
+initAnalytics();
 
 if (import.meta.env.DEV) {
   const catalogErrors = validateCatalog();

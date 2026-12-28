@@ -1,8 +1,8 @@
 /**
- * Anonymous guest identity, storage consent and small per-browser state. There are no accounts, no cookies and
- * nothing personal is stored.
+ * Anonymous guest identity, consent and small per-browser state. There are no accounts; SysLab itself sets no
+ * cookies (Google Analytics does, but only after the visitor agrees: see services/analytics.ts).
  *
- *   syslab.consent                  → the visitor's storage choice (strictly necessary: remembers the answer)
+ *   syslab.consent                  → the visitor's storage and analytics choices (strictly necessary: remembers the answer)
  *   syslab.guestId                  → "guest-<random uuid>": owns this browser's projects on the server
  *                                     (sent as the X-Guest-Id header)
  *   syslab.<guestId>.draft          → Diagram JSON of the unsaved local draft (never sent to the server)
@@ -41,27 +41,51 @@ export type ConsentChoice = 'accepted' | 'session';
 interface StoredConsent {
   v: number;
   choice: ConsentChoice;
+  /** Whether Google Analytics may run; missing in answers given before it was asked */
+  analytics?: boolean;
   /** ISO date of the choice */
   at: string;
 }
 
 const listeners = new Set<() => void>();
 
-function readConsent(): ConsentChoice | null {
+function readStored(): StoredConsent | null {
   try {
     const raw = localStorage.getItem(CONSENT_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as StoredConsent;
-    return parsed?.v === CONSENT_VERSION && (parsed.choice === 'accepted' || parsed.choice === 'session') ? parsed.choice : null;
+    return parsed?.v === CONSENT_VERSION && (parsed.choice === 'accepted' || parsed.choice === 'session') ? parsed : null;
   } catch {
     return null;
   }
 }
 
-let consent: ConsentChoice | null = readConsent();
+const stored = readStored();
+let consent: ConsentChoice | null = stored?.choice ?? null;
+let analytics: boolean | null = typeof stored?.analytics === 'boolean' ? stored.analytics : null;
 
 /** The visitor's storage choice, or null if they have not answered yet */
 export const getConsent = (): ConsentChoice | null => consent;
+
+/** Whether Google Analytics may run, or null if the visitor has not been asked yet */
+export const getAnalyticsConsent = (): boolean | null => analytics;
+
+function saveConsent(): void {
+  if (!consent) return;
+  try {
+    const record: StoredConsent = { v: CONSENT_VERSION, choice: consent, analytics: analytics ?? undefined, at: new Date().toISOString() };
+    localStorage.setItem(CONSENT_KEY, JSON.stringify(record));
+  } catch {
+    // storage blocked: the choice holds for this page session
+  }
+}
+
+/** Record the analytics choice; the storage choice is left as it is */
+export function setAnalyticsConsent(allowed: boolean): void {
+  analytics = allowed;
+  saveConsent();
+  listeners.forEach((listener) => listener());
+}
 
 /** Whether the guest id and editor state may be kept in localStorage */
 const canPersist = () => consent === 'accepted';
@@ -78,11 +102,7 @@ export function subscribeConsent(listener: () => void): () => void {
  */
 export function setConsent(choice: ConsentChoice): void {
   consent = choice;
-  try {
-    localStorage.setItem(CONSENT_KEY, JSON.stringify({ v: CONSENT_VERSION, choice, at: new Date().toISOString() } satisfies StoredConsent));
-  } catch {
-    // storage blocked: the choice holds for this page session
-  }
+  saveConsent();
   if (choice === 'accepted') {
     const id = getGuestId();
     trySet(GUEST_ID_KEY, id);
@@ -102,6 +122,7 @@ export function withdrawConsent(): void {
     // ignore
   }
   consent = null;
+  analytics = null;
   cachedGuestId = null;
   memory.clear();
   listeners.forEach((listener) => listener());

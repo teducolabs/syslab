@@ -106,5 +106,5 @@ Run once. `OWNER/REPO` is this repository; the reviewer is your GitHub user.
   real visitor.
 - **Logs:** nginx access logs for both sites keep only an anonymized IP (/24, IPv6 /48), no query string, and are
   kept 14 days.
-- **Not applicable:** the app has no accounts, OAuth providers, auth callback URLs, cookies, JWT keys, outgoing
+- **Not applicable:** the app has no accounts, OAuth providers, auth callback URLs, JWT keys, outgoing
   email or webhooks.
