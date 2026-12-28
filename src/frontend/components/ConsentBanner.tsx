@@ -18,6 +18,7 @@ export const ConsentBanner: React.FC = () => {
     <div
       role="region"
       aria-label="Storage consent"
+      data-nosnippet
       className="fixed inset-x-0 bottom-0 z-[60] p-3 sm:p-4 pointer-events-none"
     >
       <div className="pointer-events-auto mx-auto max-w-3xl bg-white border border-border rounded-2xl shadow-float p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4">

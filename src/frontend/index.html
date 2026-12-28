@@ -13,102 +13,17 @@
     </script>
     <!-- End Google Tag Manager -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Brand values mirror config/brand.ts; %VITE_PUBLIC_SITE_URL% is set per environment in .env.* -->
-    <title>SysLab by TEDU · Explore. Experiment. Engineer.</title>
-    <meta name="description" content="SysLab by TEDU is a free engineering playground for developers to explore, experiment with, and learn system design, software architecture, and engineering concepts." />
     <meta name="application-name" content="SysLab" />
     <meta name="theme-color" content="#07152F" />
-    <link rel="canonical" href="%VITE_PUBLIC_SITE_URL%/" />
+    <!-- seo:start — replaced per page by scripts/prerender.mjs (source: seo/pages.ts) -->
+    <title>SysLab by TEDU · Explore. Experiment. Engineer.</title>
+    <!-- seo:end -->
 
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="SysLab by TEDU" />
-    <meta property="og:title" content="SysLab by TEDU · Explore. Experiment. Engineer." />
-    <meta property="og:description" content="A free engineering playground for developers to explore, experiment with, and learn system design, software architecture, and engineering concepts." />
-    <meta property="og:url" content="%VITE_PUBLIC_SITE_URL%/" />
-    <meta property="og:image" content="%VITE_PUBLIC_SITE_URL%/brand/og-image.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="SysLab logo: Explore. Experiment. Engineer." />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="SysLab by TEDU · Explore. Experiment. Engineer." />
-    <meta name="twitter:description" content="A free engineering playground for developers to explore, experiment with, and learn system design, software architecture, and engineering concepts." />
-    <meta name="twitter:image" content="%VITE_PUBLIC_SITE_URL%/brand/og-image.png" />
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "SysLab by TEDU",
-        "alternateName": "SysLab",
-        "url": "%VITE_PUBLIC_SITE_URL%/",
-        "description": "A free engineering playground for developers to explore, experiment with, and learn system design, software architecture, and engineering concepts.",
-        "applicationCategory": "EducationalApplication",
-        "operatingSystem": "Web browser",
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "publisher": { "@type": "Organization", "name": "TEDU" }
-      }
-    </script>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              canvas: "#f7f8fa",
-              surface: "#ffffff",
-              "surface-hover": "#f3f4f6",
-              border: "#e5e7eb",
-              ink: "#111827",
-              muted: "#6b7280",
-              primary: "#2563eb",
-              "primary-hover": "#1d4ed8",
-              // SysLab brand palette (see docs/BRANDING.md)
-              brand: {
-                navy: "#07152F",
-                blue: "#2563EB",
-                cyan: "#06B6D4",
-                purple: "#8B5CF6",
-              },
-            },
-            fontFamily: {
-              sans: ['Inter', 'system-ui', 'sans-serif'],
-              mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
-            },
-            boxShadow: {
-              float: "0 1px 2px rgba(16,24,40,0.04), 0 8px 24px -6px rgba(16,24,40,0.12)",
-            }
-          }
-        }
-      }
-    </script>
-    <style>
-      html, body, #root { height: 100%; }
-      body {
-        margin: 0;
-        background-color: #f7f8fa;
-        color: #111827;
-        font-family: Inter, system-ui, sans-serif;
-        -webkit-font-smoothing: antialiased;
-      }
-      ::-webkit-scrollbar { width: 6px; height: 6px; }
-      ::-webkit-scrollbar-track { background: transparent; }
-      ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
-      ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
-      input[type=number]::-webkit-inner-spin-button { opacity: 0.4; }
-      /* React Flow: light dotted background, remove the default node selection outline (node cards draw their own) */
-      .react-flow__node-component.selected, .react-flow__node-component:focus { outline: none; box-shadow: none; }
-      .react-flow__edge.selected .flow-edge-path { stroke-width: 2.5; }
-      .react-flow__handle { width: 10px; height: 10px; border-width: 2px; background: #fff; }
-      @keyframes slide-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-      .animate-slideIn { animation: slide-in 160ms ease-out; }
-    </style>
   </head>
   <body>
     <!-- Google Tag Manager (noscript) -->
@@ -116,6 +31,22 @@
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
     <div id="root"></div>
+    <script>
+      // The server answers app routes (/editor, /projects, …) with the prerendered home page: drop it before it shows,
+      // and keep these private screens out of search results. React then renders the real page.
+      (function () {
+        var canonical = document.querySelector('link[rel="canonical"]');
+        if (!canonical) return;
+        var trim = function (p) { return p.replace(/(index\.html)?\/*$/, ''); };
+        if (trim(new URL(canonical.href).pathname) === trim(location.pathname)) return;
+        document.getElementById('root').textContent = '';
+        document.querySelectorAll('link[rel="canonical"], link[rel="alternate"], script[type="application/ld+json"]').forEach(function (el) { el.remove(); });
+        var robots = document.createElement('meta');
+        robots.name = 'robots';
+        robots.content = 'noindex';
+        document.head.appendChild(robots);
+      })();
+    </script>
     <script type="module" src="/index.tsx"></script>
   </body>
 </html>

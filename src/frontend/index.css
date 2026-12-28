@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background-color: #f7f8fa;
+  color: #111827;
+  font-family: Inter, system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+input[type=number]::-webkit-inner-spin-button { opacity: 0.4; }
+/* React Flow: light dotted background, remove the default node selection outline (node cards draw their own) */
+.react-flow__node-component.selected, .react-flow__node-component:focus { outline: none; box-shadow: none; }
+.react-flow__edge.selected .flow-edge-path { stroke-width: 2.5; }
+.react-flow__handle { width: 10px; height: 10px; border-width: 2px; background: #fff; }
+@keyframes slide-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.animate-slideIn { animation: slide-in 160ms ease-out; }

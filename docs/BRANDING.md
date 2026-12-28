@@ -22,7 +22,7 @@ to someone new (home page, metadata, social cards, README).
 | Purple | `#8B5CF6` | `brand-purple` | Wordmark gradient end, accents |
 | White | `#FFFFFF` | `white` | Text on navy, cards |
 
-Tokens are defined in the Tailwind config in `index.html`; the same values are in `config/brand.ts`.
+Tokens are defined in `tailwind.config.js`; the same values are in `config/brand.ts`.
 The editor keeps its light, neutral theme for readability of dense diagrams: the brand appears in the logo, the
 primary blue and the navy entry screens rather than across the canvas.
 
@@ -55,7 +55,9 @@ On light surfaces the wordmark is rendered as text by `BrandWordmark` (`componen
 | `config/brand.ts` | Name, full name, tagline, description, site URL, asset paths, colours | Source of truth for React code |
 | `components/BrandLogo.tsx` | `BrandMark`, `BrandWordmark` | – |
 | `hooks/useDocumentTitle.ts` | Per-page tab titles: `Projects · SysLab` | – |
-| `index.html` | `<title>`, description, canonical, Open Graph, Twitter, JSON-LD, favicons, Tailwind tokens | `config/brand.ts` (HTML cannot import TS) |
+| `seo/pages.ts`, `seo/landingCopy.ts` | Title, description, canonical, hreflang, Open Graph, Twitter and JSON-LD of every public page | `config/brand.ts` |
+| `tailwind.config.js` | Tailwind tokens | `config/brand.ts` |
+| `index.html` | Default `<title>`, favicons, theme colour | `config/brand.ts` (HTML cannot import TS) |
 | `public/site.webmanifest` | Name, short name, colours, icons | `config/brand.ts` |
 | `.env.development` / `.env.production` | `VITE_PUBLIC_SITE_URL` (canonical and Open Graph URLs) | – |
 

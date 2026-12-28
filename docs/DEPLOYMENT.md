@@ -95,6 +95,10 @@ Run once. `OWNER/REPO` is this repository; the reviewer is your GitHub user.
   override with the `Cors__AllowedOrigins` environment variable.
 - **API URL in the frontend build:** `VITE_API_BASE_URL` in `.env.production` or the repository variable.
 - **Canonical / Open Graph URLs:** `VITE_PUBLIC_SITE_URL` in `.env.production` or the repository variable.
+- **SEO:** `npm run build` prerenders the public pages (`/`, `/zh/`, `/templates/<id>/`, `/zh/templates/<id>/`) and
+  writes `sitemap.xml` and `robots.txt`. The web server must serve a folder's `index.html`
+  (`try_files $uri $uri/ /index.html` in nginx). Chinese template text lives in `src/frontend/seo/templates.zh.ts`;
+  a test fails when a template has no translation.
 - **Redis:** `ConnectionStrings__Redis`, StackExchange.Redis syntax (`host:port,password=…,abortConnect=false`, not
   a `redis://` URI). Required in Production: the API refuses to start without it. Limits: `RateLimiting__…`,
   retention: `DataRetention__…` environment variables (see [GUEST_ACCESS.md](GUEST_ACCESS.md)).
