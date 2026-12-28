@@ -15,6 +15,7 @@ export const BRAND = {
   description:
     'A free engineering playground for developers to explore, experiment with, and learn system design, software architecture, and engineering concepts.',
   siteUrl,
+  githubUrl: 'https://github.com/teducolabs/syslab',
   assets: {
     /** Full logo (mark + wordmark + tagline) on brand navy */
     logo: '/brand/syslab-logo.png',

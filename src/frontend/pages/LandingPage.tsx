@@ -7,6 +7,7 @@ import {
   Check,
   FolderOpen,
   GitCompare,
+  Github,
   KeyRound,
   Play,
   ShieldCheck,
@@ -131,6 +132,16 @@ export const LandingPage: React.FC = () => {
             <Link to="/projects" className="h-8 inline-flex items-center px-3 rounded-lg text-[13px] font-medium text-slate-300 hover:text-white hover:bg-white/10">
               My projects
             </Link>
+            <a
+              href={BRAND.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-[13px] font-medium text-slate-300 hover:text-white hover:bg-white/10"
+              aria-label={`${BRAND.name} on GitHub`}
+            >
+              <Github className="w-4 h-4" />
+              <span className="hidden sm:inline">GitHub</span>
+            </a>
           </nav>
         </header>
 
@@ -300,7 +311,10 @@ export const LandingPage: React.FC = () => {
       </section>
 
       <footer className="border-t border-border py-6 text-center text-[12px] text-muted">
-        {BRAND.fullName} · Free and anonymous · Part of the {BRAND.parent} developer education ecosystem
+        {BRAND.fullName} · Free and anonymous · Part of the {BRAND.parent} developer education ecosystem ·{' '}
+        <a href={BRAND.githubUrl} target="_blank" rel="noopener noreferrer" className="underline hover:text-ink">
+          Source on GitHub
+        </a>
       </footer>
     </div>
   );
