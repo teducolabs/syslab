@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { Bug, Clock, Copy, Eraser, Skull, Trash2, X, Zap } from 'lucide-react';
 import { getKind, isSimulatedKind, resolveParams, sanitizeParam, type ParamDefinition, type SimulatedKindId } from '../../catalog';
-import { componentOf, type FlowNode } from '../../diagram/model';
+import { componentOf, NETWORKS, type FlowNode } from '../../diagram/model';
 import { useDiagramStore } from '../../stores/useDiagramStore';
 import { useLiveSimStore, useNodeFaults, useNodeLiveStats } from '../../stores/useLiveSimStore';
 import { nodeCost } from '../../simulation/cost';
 import { formatCost, formatCount, formatMs, formatPercent, formatRate } from '../../simulation/format';
-import { ZONES, type ZoneId } from '../../simulation/types';
+import { ZONES } from '../../simulation/types';
 import { FLUSHABLE_KINDS } from '../../simulation/models';
 import { GROUPS } from '../../catalog';
 import { ComponentLogo } from './ComponentLogo';
@@ -43,6 +43,36 @@ const Row: React.FC<{ label: string; value: string; tone?: 'warn' | 'bad' }> = (
     <span className={`tabular-nums font-medium ${tone === 'bad' ? 'text-red-600' : tone === 'warn' ? 'text-amber-700' : 'text-ink'}`}>{value}</span>
   </div>
 );
+
+/** Labelled dropdown where "Not set" removes the value */
+function PlacementSelect<T extends string>({ id, label, value, options, onChange }: {
+  id: string;
+  label: string;
+  value: T | undefined;
+  options: ReadonlyArray<{ id: T; label: string }>;
+  onChange: (value: T | undefined) => void;
+}) {
+  return (
+    <div className="flex items-center justify-between gap-3 py-1">
+      <label htmlFor={id} className="text-[13px] text-gray-700">
+        {label}
+      </label>
+      <select
+        id={id}
+        value={value ?? ''}
+        onChange={(e) => onChange(options.find((o) => o.id === e.target.value)?.id)}
+        className="w-[132px] h-8 rounded-lg border border-border bg-white px-2 text-[13px] text-ink outline-none focus:border-primary"
+      >
+        <option value="">Not set</option>
+        {options.map((option) => (
+          <option key={option.id} value={option.id}>
+            {option.label}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+}
 
 /** Estimated monthly cost (fixed capacity + usage at the live load) and the live numbers of the newer models */
 const CostAndHealth: React.FC<{
@@ -216,27 +246,26 @@ export const PropertiesPanel: React.FC<{ node: FlowNode }> = ({ node }) => {
           </section>
         ))}
 
-        {isSimulated && !isSource && (
+        {!isSource && (
           <section>
             <SectionTitle>Placement</SectionTitle>
-            <div className="flex items-center justify-between gap-3 py-1">
-              <label htmlFor={`zone-${node.id}`} className="text-[13px] text-gray-700">
-                Availability zone
-              </label>
-              <select
+            {isSimulated && (
+              <PlacementSelect
                 id={`zone-${node.id}`}
-                value={node.data.zone ?? ''}
-                onChange={(e) => updateNode(node.id, { zone: (e.target.value || undefined) as ZoneId | undefined })}
-                className="w-[104px] h-8 rounded-lg border border-border bg-white px-2 text-[13px] text-ink outline-none focus:border-primary"
-              >
-                <option value="">Not set</option>
-                {ZONES.map((zone) => (
-                  <option key={zone} value={zone}>
-                    Zone {zone.toUpperCase()}
-                  </option>
-                ))}
-              </select>
-            </div>
+                label="Availability zone"
+                value={node.data.zone}
+                options={ZONES.map((zone) => ({ id: zone, label: `Zone ${zone.toUpperCase()}` }))}
+                onChange={(zone) => updateNode(node.id, { zone })}
+              />
+            )}
+            <PlacementSelect
+              id={`network-${node.id}`}
+              label="Network"
+              value={node.data.network}
+              options={NETWORKS}
+              onChange={(network) => updateNode(node.id, { network })}
+            />
+            <p className="text-[11px] text-muted">The network is drawn as a frame and does not change the simulation.</p>
           </section>
         )}
       </div>

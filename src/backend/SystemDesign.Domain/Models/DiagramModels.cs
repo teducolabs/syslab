@@ -24,6 +24,7 @@ public record DiagramContent(
 /// <param name="ComponentId">Catalog entry id (e.g. "aws-rds", "redis") - only a product label</param>
 /// <param name="Params">Parameters per the Kind's schema (e.g. vcpu, cpuMsPerRequest, ramGb)</param>
 /// <param name="Zone">Availability zone: "a", "b" or "c"</param>
+/// <param name="Network">"vpc" (no subnet), "public" or "private" subnet - only drawn, not simulated</param>
 public record DiagramNode(
     string Id,
     ComponentKind Kind,
@@ -31,7 +32,8 @@ public record DiagramNode(
     string Label,
     Dictionary<string, double> Params,
     string? Zone = null,
-    Position? Position = null
+    Position? Position = null,
+    string? Network = null
 );
 
 /// <summary>Directed connection: Source sends requests to Target</summary>

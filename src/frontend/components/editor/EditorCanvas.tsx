@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useRef } from 'react';
 import ReactFlow, {
   Controls,
-  getRectOfNodes,
   getTransformForBounds,
   useReactFlow,
   type Connection,
@@ -9,12 +8,13 @@ import ReactFlow, {
   type NodeMouseHandler,
 } from 'reactflow';
 import { LIBRARY_DRAG_MIME } from '../../catalog';
+import { placementFrames, unionOf } from '../../diagram/frames';
 import { EDGE_TYPE, NODE_TYPE } from '../../diagram/model';
 import { useDiagramStore } from '../../stores/useDiagramStore';
 import { useLiveSimStore } from '../../stores/useLiveSimStore';
 import { ComponentNode, LOGO_CENTER } from './ComponentNode';
 import { FlowEdge } from './FlowEdge';
-import { ZoneFrames } from './ZoneFrames';
+import { PlacementFrames, placedBoxes } from './PlacementFrames';
 
 const nodeTypes = { [NODE_TYPE]: ComponentNode };
 const edgeTypes = { [EDGE_TYPE]: FlowEdge };
@@ -45,10 +45,13 @@ export const EditorCanvas: React.FC = () => {
     const timer = setTimeout(() => {
       const nodes = getNodes();
       const box = wrapper.current?.getBoundingClientRect();
-      if (!box || nodes.length === 0) return;
+      const placed = placedBoxes(nodes);
+      if (!box || placed.length === 0) return;
+      const content = unionOf([...placed, ...placementFrames(placed)]);
+      const bounds = { x: content.left, y: content.top, width: content.right - content.left, height: content.bottom - content.top };
       const width = Math.max(200, box.width - INSETS.left - INSETS.right);
       const height = Math.max(200, box.height - INSETS.top - INSETS.bottom);
-      const [x, y, zoom] = getTransformForBounds(getRectOfNodes(nodes), width, height, 0.15, 1, 0.12);
+      const [x, y, zoom] = getTransformForBounds(bounds, width, height, 0.15, 1, 0.12);
       setViewport({ x: x + INSETS.left, y: y + INSETS.top, zoom }, { duration: 300 });
     }, 60);
     return () => clearTimeout(timer);
@@ -113,7 +116,7 @@ export const EditorCanvas: React.FC = () => {
         maxZoom={2}
         proOptions={{ hideAttribution: true }}
       >
-        <ZoneFrames />
+        <PlacementFrames />
         <Controls position="bottom-right" showInteractive={false} className="!shadow-float !rounded-xl overflow-hidden !border !border-border" />
       </ReactFlow>
     </div>

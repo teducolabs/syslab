@@ -2,7 +2,7 @@
 // Diagram data model (schema v2) - the single source for the editor, storage, API and simulation.
 // The backend has a matching C# version: SystemDesign.Domain.Models.DiagramContent
 //
-// A node only holds what determines behavior: kind + componentId + params (+ zone).
+// A node only holds what determines behavior: kind + componentId + params (+ zone), and the network it is drawn in.
 // Everything else (icon, group, description) is looked up from the catalog by componentId.
 // ============================================
 
@@ -22,6 +22,14 @@ import { compactEdgeParams, type EdgeParams } from '../catalog/edgeParams';
 
 export const DIAGRAM_SCHEMA_VERSION = 2;
 
+/** Where a node sits in the network: in the VPC but in no subnet (e.g. an internet gateway), or in a subnet. Drawing only. */
+export const NETWORKS = [
+  { id: 'vpc', label: 'VPC, no subnet' },
+  { id: 'public', label: 'Public subnet' },
+  { id: 'private', label: 'Private subnet' },
+] as const;
+export type NetworkId = (typeof NETWORKS)[number]['id'];
+
 export interface Position {
   x: number;
   y: number;
@@ -36,6 +44,7 @@ export interface DiagramNode {
   /** Every parameter defined by the kind's schema */
   params: ParamValues;
   zone?: ZoneId;
+  network?: NetworkId;
   position: Position;
 }
 
@@ -63,6 +72,7 @@ export interface NodeData {
   label: string;
   params: ParamValues;
   zone?: ZoneId;
+  network?: NetworkId;
 }
 
 export type EdgeData = Partial<EdgeParams>;
@@ -116,6 +126,7 @@ export function toFlowNode(node: DiagramNode): FlowNode {
       label: node.label,
       params: node.params,
       ...(node.zone ? { zone: node.zone } : {}),
+      ...(node.network ? { network: node.network } : {}),
     },
   };
 }
@@ -140,6 +151,7 @@ export function fromFlow(nodes: FlowNode[], edges: FlowEdge[]): Diagram {
       label: node.data.label,
       params: node.data.params,
       ...(node.data.zone ? { zone: node.data.zone } : {}),
+      ...(node.data.network ? { network: node.data.network } : {}),
       position: { x: Math.round(node.position.x), y: Math.round(node.position.y) },
     })),
     edges: edges.map((edge) => ({
@@ -227,6 +239,7 @@ function parseNode(raw: unknown, index: number): DiagramNode | null {
 
   const position = asRecord(source.position);
   const zone = (ZONES as readonly string[]).includes(source.zone) ? (source.zone as ZoneId) : undefined;
+  const network = NETWORKS.find((n) => n.id === source.network)?.id;
   return {
     id: node.id,
     kind,
@@ -234,6 +247,7 @@ function parseNode(raw: unknown, index: number): DiagramNode | null {
     label: typeof source.label === 'string' && source.label.trim() ? source.label : component.label,
     params: resolveParams(kind, component, { ...legacyHints, ...asRecord(source.params) }),
     ...(zone ? { zone } : {}),
+    ...(network ? { network } : {}),
     position: { x: asNumber(position.x) ?? index * 260, y: asNumber(position.y) ?? 0 },
   };
 }

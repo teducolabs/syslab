@@ -1,7 +1,7 @@
 import { getKind, isSimulatedKind } from '../catalog';
 import { SimulationEngine, TICK_SECONDS } from '../simulation/engine';
 import type { LoadProfileId, SimGraph, SimNodeInput } from '../simulation/types';
-import { componentOf, kindLabel, type Diagram, type DiagramNode } from './model';
+import { componentOf, kindLabel, NETWORKS, type Diagram, type DiagramNode } from './model';
 import { resolveEdgeParams } from '../catalog/edgeParams';
 
 // ============================================
@@ -24,7 +24,7 @@ export interface NodeChange {
   /** Short description: "Server group · AWS EC2 Auto Scaling" */
   detail: string;
   params: ParamChange[];
-  /** Kind/product, name or zone changed */
+  /** Kind/product, name, zone or network changed */
   notes: string[];
 }
 
@@ -36,6 +36,7 @@ export interface DiagramDiff {
   removedEdges: string[];
 }
 
+const networkLabel = (node: DiagramNode) => NETWORKS.find((n) => n.id === node.network)?.label ?? 'none';
 const describe = (node: DiagramNode) => `${kindLabel(node.kind)} · ${componentOf(node).label}`;
 const summary = (node: DiagramNode): NodeChange => ({ id: node.id, label: node.label, detail: describe(node), params: [], notes: [] });
 
@@ -61,6 +62,7 @@ export function diffDiagrams(before: Diagram, after: Diagram): DiagramDiff {
     if (previous.kind !== node.kind || previous.componentId !== node.componentId) notes.push(`${describe(previous)} → ${describe(node)}`);
     if (previous.label !== node.label) notes.push(`Renamed from “${previous.label}”`);
     if ((previous.zone ?? '') !== (node.zone ?? '')) notes.push(`Zone ${previous.zone?.toUpperCase() ?? 'none'} → ${node.zone?.toUpperCase() ?? 'none'}`);
+    if (previous.network !== node.network) notes.push(`Network: ${networkLabel(previous)} → ${networkLabel(node)}`);
     const params = previous.kind === node.kind ? paramChanges(previous, node) : [];
     if (notes.length > 0 || params.length > 0) changed.push({ ...summary(node), notes, params });
   }
