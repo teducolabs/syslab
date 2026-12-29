@@ -18,7 +18,7 @@ const sectionLabel = new Map(SECTIONS.map((s) => [s.id, s.label]));
 
 function matchesComponent(component: CatalogComponent, term: string): boolean {
   if (!term) return true;
-  return [component.label, getKind(component.kind).label, groupLabel.get(component.group) ?? '', sectionLabel.get(component.section) ?? ''].some((t) =>
+  return [component.label, component.keywords ?? '', getKind(component.kind).label, groupLabel.get(component.group) ?? '', sectionLabel.get(component.section) ?? ''].some((t) =>
     t.toLowerCase().includes(term),
   );
 }

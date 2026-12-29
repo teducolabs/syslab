@@ -83,7 +83,10 @@ export interface CatalogSection {
 /** A library entry: specific product name + kind + default overrides */
 export interface CatalogComponent {
   id: string;
+  /** Product name only, without brackets: "NestJS", not "Node.js (NestJS)" */
   label: string;
+  /** Extra words the library search matches, e.g. "Node.js" for NestJS */
+  keywords?: string;
   kind: ComponentKindId;
   group: string;
   section: string;

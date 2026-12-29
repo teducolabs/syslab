@@ -15,6 +15,10 @@ describe('catalog', () => {
     }
   });
 
+  it('labels are plain product names without brackets', () => {
+    expect(COMPONENTS.filter((c) => /[()]/.test(c.label)).map((c) => c.label)).toEqual([]);
+  });
+
   it('every kind has a basics entry', () => {
     expect(KINDS.map((k) => k.id).sort()).toEqual([...COMPONENT_KIND_IDS].sort());
     for (const kind of COMPONENT_KIND_IDS) {

@@ -280,7 +280,8 @@
     },
     {
       "id": "dotnet-kestrel",
-      "label": ".NET (Kestrel)",
+      "label": "ASP.NET Core",
+      "keywords": ".NET Kestrel C#",
       "kind": "server",
       "group": "openSource",
       "section": "compute",
@@ -292,7 +293,8 @@
     },
     {
       "id": "spring-boot",
-      "label": "Java (Spring Boot)",
+      "label": "Spring Boot",
+      "keywords": "Java",
       "kind": "server",
       "group": "openSource",
       "section": "compute",
@@ -317,7 +319,8 @@
     },
     {
       "id": "python-gunicorn",
-      "label": "Python (Gunicorn)",
+      "label": "Gunicorn",
+      "keywords": "Python",
       "kind": "server",
       "group": "openSource",
       "section": "compute",
@@ -976,7 +979,8 @@
     },
     {
       "id": "load-test",
-      "label": "Load test (k6)",
+      "label": "k6",
+      "keywords": "Load test",
       "kind": "trafficSource",
       "group": "clients",
       "section": "clients",
@@ -1014,7 +1018,8 @@
     },
     {
       "id": "ruby-puma",
-      "label": "Ruby (Puma)",
+      "label": "Puma",
+      "keywords": "Ruby",
       "kind": "server",
       "group": "openSource",
       "section": "compute",
@@ -1038,7 +1043,8 @@
     },
     {
       "id": "rust-axum",
-      "label": "Rust (Axum)",
+      "label": "Axum",
+      "keywords": "Rust",
       "kind": "server",
       "group": "openSource",
       "section": "compute",
@@ -1092,7 +1098,8 @@
     },
     {
       "id": "istio",
-      "label": "Istio (Envoy sidecar)",
+      "label": "Istio",
+      "keywords": "Envoy sidecar service mesh",
       "kind": "loadBalancer",
       "group": "kubernetes",
       "section": "networking",
@@ -1431,7 +1438,8 @@
     },
     {
       "id": "qdrant",
-      "label": "Qdrant (vector)",
+      "label": "Qdrant",
+      "keywords": "vector",
       "kind": "searchEngine",
       "group": "openSource",
       "section": "search",
@@ -1443,7 +1451,8 @@
     },
     {
       "id": "milvus",
-      "label": "Milvus (vector)",
+      "label": "Milvus",
+      "keywords": "vector",
       "kind": "searchEngine",
       "group": "openSource",
       "section": "search",
@@ -1454,7 +1463,8 @@
     },
     {
       "id": "weaviate",
-      "label": "Weaviate (vector)",
+      "label": "Weaviate",
+      "keywords": "vector",
       "kind": "searchEngine",
       "group": "openSource",
       "section": "search",
@@ -2050,7 +2060,8 @@
     },
     {
       "id": "akamai-linode",
-      "label": "Akamai Cloud (Linode)",
+      "label": "Linode",
+      "keywords": "Akamai Cloud",
       "kind": "server",
       "group": "more",
       "section": "compute",
@@ -2471,7 +2482,8 @@
     },
     {
       "id": "django",
-      "label": "Python (Django)",
+      "label": "Django",
+      "keywords": "Python",
       "kind": "server",
       "group": "openSource",
       "section": "compute",
@@ -2483,7 +2495,8 @@
     },
     {
       "id": "fastapi",
-      "label": "Python (FastAPI)",
+      "label": "FastAPI",
+      "keywords": "Python",
       "kind": "server",
       "group": "openSource",
       "section": "compute",
@@ -2495,7 +2508,8 @@
     },
     {
       "id": "flask",
-      "label": "Python (Flask)",
+      "label": "Flask",
+      "keywords": "Python",
       "kind": "server",
       "group": "openSource",
       "section": "compute",
@@ -2507,7 +2521,8 @@
     },
     {
       "id": "laravel",
-      "label": "PHP (Laravel)",
+      "label": "Laravel",
+      "keywords": "PHP",
       "kind": "server",
       "group": "openSource",
       "section": "compute",
@@ -2519,7 +2534,8 @@
     },
     {
       "id": "nestjs",
-      "label": "Node.js (NestJS)",
+      "label": "NestJS",
+      "keywords": "Node.js",
       "kind": "server",
       "group": "openSource",
       "section": "compute",
@@ -2532,7 +2548,8 @@
     },
     {
       "id": "express",
-      "label": "Node.js (Express)",
+      "label": "Express",
+      "keywords": "Node.js",
       "kind": "server",
       "group": "openSource",
       "section": "compute",
@@ -2665,7 +2682,8 @@
     },
     {
       "id": "hasura",
-      "label": "Hasura (GraphQL)",
+      "label": "Hasura",
+      "keywords": "GraphQL",
       "kind": "apiGateway",
       "group": "openSource",
       "section": "networking",
@@ -2676,7 +2694,8 @@
     },
     {
       "id": "mosquitto",
-      "label": "Eclipse Mosquitto (MQTT)",
+      "label": "Mosquitto",
+      "keywords": "Eclipse MQTT",
       "kind": "pubSub",
       "group": "openSource",
       "section": "messaging",
@@ -2748,7 +2767,8 @@
     },
     {
       "id": "pinecone",
-      "label": "Pinecone (vector)",
+      "label": "Pinecone",
+      "keywords": "vector",
       "kind": "searchEngine",
       "group": "more",
       "section": "search",
@@ -3050,7 +3070,8 @@
     },
     {
       "id": "debezium",
-      "label": "Debezium (CDC)",
+      "label": "Debezium",
+      "keywords": "CDC change data capture",
       "kind": "worker",
       "group": "openSource",
       "section": "compute",
@@ -3201,14 +3222,16 @@
     },
     {
       "id": "k8s-hpa",
-      "label": "HPA (Horizontal Pod Autoscaler)",
+      "label": "HPA",
+      "keywords": "Horizontal Pod Autoscaler",
       "kind": "supportTool",
       "group": "kubernetes",
       "section": "containers"
     },
     {
       "id": "k8s-vpa",
-      "label": "VPA (Vertical Pod Autoscaler)",
+      "label": "VPA",
+      "keywords": "Vertical Pod Autoscaler",
       "kind": "supportTool",
       "group": "kubernetes",
       "section": "containers"
@@ -3236,14 +3259,16 @@
     },
     {
       "id": "k8s-api-server",
-      "label": "API server (kube-apiserver)",
+      "label": "kube-apiserver",
+      "keywords": "API server",
       "kind": "supportTool",
       "group": "kubernetes",
       "section": "containers"
     },
     {
       "id": "k8s-scheduler",
-      "label": "Scheduler (kube-scheduler)",
+      "label": "kube-scheduler",
+      "keywords": "Scheduler",
       "kind": "supportTool",
       "group": "kubernetes",
       "section": "containers"
@@ -3300,7 +3325,8 @@
     },
     {
       "id": "k8s-persistent-volume-claim",
-      "label": "PVC (PersistentVolumeClaim)",
+      "label": "PVC",
+      "keywords": "PersistentVolumeClaim",
       "kind": "objectStorage",
       "group": "kubernetes",
       "section": "storage",
@@ -3312,7 +3338,8 @@
     },
     {
       "id": "k8s-persistent-volume",
-      "label": "PV (PersistentVolume)",
+      "label": "PV",
+      "keywords": "PersistentVolume",
       "kind": "supportTool",
       "group": "kubernetes",
       "section": "storage"
@@ -3453,7 +3480,8 @@
     },
     {
       "id": "strimzi",
-      "label": "Strimzi (Kafka on Kubernetes)",
+      "label": "Strimzi",
+      "keywords": "Kafka on Kubernetes",
       "kind": "eventStream",
       "group": "kubernetes",
       "section": "messaging"
@@ -3472,7 +3500,8 @@
     },
     {
       "id": "rook",
-      "label": "Rook (Ceph)",
+      "label": "Rook",
+      "keywords": "Ceph",
       "kind": "objectStorage",
       "group": "kubernetes",
       "section": "storage",
@@ -3526,7 +3555,8 @@
     },
     {
       "id": "open-policy-agent",
-      "label": "OPA (Open Policy Agent)",
+      "label": "Open Policy Agent",
+      "keywords": "OPA",
       "kind": "supportTool",
       "group": "kubernetes",
       "section": "operations"
