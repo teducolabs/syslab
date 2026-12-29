@@ -2,7 +2,7 @@
 // Diagram data model (schema v2) - the single source for the editor, storage, API and simulation.
 // The backend has a matching C# version: SystemDesign.Domain.Models.DiagramContent
 //
-// A node only holds what determines behavior: kind + componentId + params (+ zone), and the network it is drawn in.
+// A node only holds what determines behavior: kind + componentId + params (+ zone), and the network and cluster it is drawn in.
 // Everything else (icon, group, description) is looked up from the catalog by componentId.
 // ============================================
 
@@ -30,12 +30,30 @@ export const NETWORKS = [
 ] as const;
 export type NetworkId = (typeof NETWORKS)[number]['id'];
 
+/** Where a node sits in the Kubernetes cluster. Drawing only. */
+export interface ClusterPlacement {
+  cluster?: true;
+  /** Only with `cluster`; missing for cluster-wide parts such as an ingress controller */
+  namespace?: string;
+}
+
+/** Namespace names follow the Kubernetes rules (lowercase letters, digits and "-", at most 63), so "Shop" and "shop" are one frame */
+export const toNamespace = (value: unknown): string | undefined =>
+  (typeof value === 'string' && value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-/, '').slice(0, 63).replace(/-$/, '')) || undefined;
+
+/** Only the fields that are set; a namespace outside a cluster is dropped */
+export function clusterPlacement({ cluster, namespace }: { cluster?: unknown; namespace?: unknown }): ClusterPlacement {
+  if (cluster !== true) return {};
+  const name = toNamespace(namespace);
+  return name ? { cluster, namespace: name } : { cluster };
+}
+
 export interface Position {
   x: number;
   y: number;
 }
 
-export interface DiagramNode {
+export interface DiagramNode extends ClusterPlacement {
   id: string;
   kind: ComponentKindId;
   /** Catalog entry, e.g. "aws-rds" */
@@ -66,7 +84,7 @@ export interface Diagram {
 }
 
 /** Data attached to a React Flow node */
-export interface NodeData {
+export interface NodeData extends ClusterPlacement {
   kind: ComponentKindId;
   componentId: string;
   label: string;
@@ -127,6 +145,7 @@ export function toFlowNode(node: DiagramNode): FlowNode {
       params: node.params,
       ...(node.zone ? { zone: node.zone } : {}),
       ...(node.network ? { network: node.network } : {}),
+      ...clusterPlacement(node),
     },
   };
 }
@@ -152,6 +171,7 @@ export function fromFlow(nodes: FlowNode[], edges: FlowEdge[]): Diagram {
       params: node.data.params,
       ...(node.data.zone ? { zone: node.data.zone } : {}),
       ...(node.data.network ? { network: node.data.network } : {}),
+      ...clusterPlacement(node.data),
       position: { x: Math.round(node.position.x), y: Math.round(node.position.y) },
     })),
     edges: edges.map((edge) => ({
@@ -248,6 +268,7 @@ function parseNode(raw: unknown, index: number): DiagramNode | null {
     params: resolveParams(kind, component, { ...legacyHints, ...asRecord(source.params) }),
     ...(zone ? { zone } : {}),
     ...(network ? { network } : {}),
+    ...clusterPlacement(source),
     position: { x: asNumber(position.x) ?? index * 260, y: asNumber(position.y) ?? 0 },
   };
 }

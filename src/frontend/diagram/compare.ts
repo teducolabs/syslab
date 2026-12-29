@@ -24,7 +24,7 @@ export interface NodeChange {
   /** Short description: "Server group · AWS EC2 Auto Scaling" */
   detail: string;
   params: ParamChange[];
-  /** Kind/product, name, zone or network changed */
+  /** Kind/product, name, zone, network or cluster changed */
   notes: string[];
 }
 
@@ -37,6 +37,7 @@ export interface DiagramDiff {
 }
 
 const networkLabel = (node: DiagramNode) => NETWORKS.find((n) => n.id === node.network)?.label ?? 'none';
+const clusterLabel = (node: DiagramNode) => (node.namespace ? `namespace ${node.namespace}` : node.cluster ? 'in the cluster' : 'none');
 const describe = (node: DiagramNode) => `${kindLabel(node.kind)} · ${componentOf(node).label}`;
 const summary = (node: DiagramNode): NodeChange => ({ id: node.id, label: node.label, detail: describe(node), params: [], notes: [] });
 
@@ -63,6 +64,7 @@ export function diffDiagrams(before: Diagram, after: Diagram): DiagramDiff {
     if (previous.label !== node.label) notes.push(`Renamed from “${previous.label}”`);
     if ((previous.zone ?? '') !== (node.zone ?? '')) notes.push(`Zone ${previous.zone?.toUpperCase() ?? 'none'} → ${node.zone?.toUpperCase() ?? 'none'}`);
     if (previous.network !== node.network) notes.push(`Network: ${networkLabel(previous)} → ${networkLabel(node)}`);
+    if (clusterLabel(previous) !== clusterLabel(node)) notes.push(`Kubernetes: ${clusterLabel(previous)} → ${clusterLabel(node)}`);
     const params = previous.kind === node.kind ? paramChanges(previous, node) : [];
     if (notes.length > 0 || params.length > 0) changed.push({ ...summary(node), notes, params });
   }

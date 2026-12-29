@@ -43,6 +43,8 @@ unique node ids, edges pointing to existing nodes, at most 500 nodes.
 | `params` | Numeric parameters per the kind's schema (`vcpu`, `queryMs`, `hitRatio`…). No free-form fields. |
 | `zone` | `a` / `b` / `c` – used for zone outage scenarios. Optional. |
 | `network` | `vpc` (in the VPC, no subnet) / `public` / `private` (subnet) – only drawn as a frame, ignored by the simulation. Optional. |
+| `cluster` | `true` when the node is in the Kubernetes cluster – only drawn as a frame. Optional. |
+| `namespace` | Kubernetes namespace (lowercase letters, digits, `-`, at most 63), only together with `cluster` – only drawn as a frame. Optional. |
 | `edges[].weight` | Load-split weight when a node connects to multiple nodes (default 1). |
 | `edges[].latencyMs` | Extra network latency on the connection (default 0). |
 | `edges[].timeoutMs` | The caller gives up after this many ms (0 or missing = no timeout). |
@@ -60,7 +62,7 @@ those are experiments for a single run, not part of the design.
 
 | Layer | Type |
 |---|---|
-| C# (`SystemDesign.Domain/Models/DiagramModels.cs`) | `DiagramContent(SchemaVersion, Nodes, Edges)`, `DiagramNode(Id, Kind, ComponentId, Label, Params, Zone?, Position?, Network?)`, `DiagramEdge(Id, Source, Target, Weight?, LatencyMs?)`, `Position(X, Y)` |
+| C# (`SystemDesign.Domain/Models/DiagramModels.cs`) | `DiagramContent(SchemaVersion, Nodes, Edges)`, `DiagramNode(Id, Kind, ComponentId, Label, Params, Zone?, Position?, Network?, Cluster?, Namespace?)`, `DiagramEdge(Id, Source, Target, Weight?, LatencyMs?)`, `Position(X, Y)` |
 | TypeScript (`diagram/model.ts`) | `Diagram`, `DiagramNode`, `DiagramEdge` – same field names |
 | React Flow (in the editor) | `FlowNode = Node<NodeData>` with `type: 'component'`, `FlowEdge = Edge<EdgeData>` with `type: 'flow'` |
 

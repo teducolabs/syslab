@@ -25,6 +25,8 @@ public record DiagramContent(
 /// <param name="Params">Parameters per the Kind's schema (e.g. vcpu, cpuMsPerRequest, ramGb)</param>
 /// <param name="Zone">Availability zone: "a", "b" or "c"</param>
 /// <param name="Network">"vpc" (no subnet), "public" or "private" subnet - only drawn, not simulated</param>
+/// <param name="Cluster">true when the node is in the Kubernetes cluster - only drawn, not simulated</param>
+/// <param name="Namespace">Kubernetes namespace, only with Cluster - only drawn, not simulated</param>
 public record DiagramNode(
     string Id,
     ComponentKind Kind,
@@ -33,7 +35,9 @@ public record DiagramNode(
     Dictionary<string, double> Params,
     string? Zone = null,
     Position? Position = null,
-    string? Network = null
+    string? Network = null,
+    bool? Cluster = null,
+    string? Namespace = null
 );
 
 /// <summary>Directed connection: Source sends requests to Target</summary>

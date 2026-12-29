@@ -103,13 +103,15 @@ public class ComponentCatalogTests
     }
 
     [Fact]
-    public void DiagramContent_ShouldReadNodeNetwork()
+    public void DiagramContent_ShouldReadNodeNetworkAndCluster()
     {
-        const string json = """{ "schemaVersion": 2, "nodes": [ { "id": "s", "kind": "server", "componentId": "aws-ec2", "label": "API", "params": {}, "network": "private", "position": { "x": 1, "y": 2 } } ], "edges": [] }""";
+        const string json = """{ "schemaVersion": 2, "nodes": [ { "id": "s", "kind": "server", "componentId": "aws-ec2", "label": "API", "params": {}, "network": "private", "cluster": true, "namespace": "shop", "position": { "x": 1, "y": 2 } } ], "edges": [] }""";
 
         DiagramContentValidator.Validate(json).Should().BeNull();
         var node = JsonSerializer.Deserialize<DiagramContent>(json, JsonSerializerOptions.Web)!.Nodes.Single();
         node.Network.Should().Be("private");
+        node.Cluster.Should().BeTrue();
+        node.Namespace.Should().Be("shop");
         node.Position.Should().Be(new Position(1, 2));
     }
 

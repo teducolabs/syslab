@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Bug, Clock, Copy, Eraser, Skull, Trash2, X, Zap } from 'lucide-react';
 import { getKind, isSimulatedKind, resolveParams, sanitizeParam, type ParamDefinition, type SimulatedKindId } from '../../catalog';
-import { componentOf, NETWORKS, type FlowNode } from '../../diagram/model';
+import { componentOf, NETWORKS, toNamespace, type FlowNode } from '../../diagram/model';
 import { useDiagramStore } from '../../stores/useDiagramStore';
 import { useLiveSimStore, useNodeFaults, useNodeLiveStats } from '../../stores/useLiveSimStore';
 import { nodeCost } from '../../simulation/cost';
@@ -43,6 +43,49 @@ const Row: React.FC<{ label: string; value: string; tone?: 'warn' | 'bad' }> = (
     <span className={`tabular-nums font-medium ${tone === 'bad' ? 'text-red-600' : tone === 'warn' ? 'text-amber-700' : 'text-ink'}`}>{value}</span>
   </div>
 );
+
+const CLUSTER_OPTIONS = [{ id: 'cluster', label: 'In the cluster' }] as const;
+
+/** Free text with the namespaces already on the canvas as suggestions; saved on Enter or when leaving the field */
+const NamespaceField: React.FC<{ id: string; value: string | undefined; onCommit: (value: string | undefined) => void }> = ({ id, value, onCommit }) => {
+  const [text, setText] = useState(value ?? '');
+  useEffect(() => setText(value ?? ''), [value]);
+  const known = useDiagramStore((s) => [...new Set(s.nodes.flatMap((n) => n.data.namespace ?? []))].sort().join(' '));
+  const commit = () => {
+    const name = toNamespace(text);
+    setText(name ?? '');
+    if (name !== value) onCommit(name);
+  };
+  // Clicking another node closes the field without a blur event: save what was typed then too
+  const latestCommit = useRef(commit);
+  useEffect(() => {
+    latestCommit.current = commit;
+  });
+  useEffect(() => () => latestCommit.current(), []);
+  return (
+    <div className="flex items-center justify-between gap-3 py-1">
+      <label htmlFor={id} className="text-[13px] text-gray-700">
+        Namespace
+      </label>
+      <input
+        id={id}
+        value={text}
+        list={`${id}-known`}
+        maxLength={63}
+        placeholder="None"
+        onChange={(e) => setText(e.target.value)}
+        onBlur={commit}
+        onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
+        className="w-[132px] h-8 rounded-lg border border-border bg-white px-2 text-[13px] text-ink placeholder-gray-400 outline-none focus:border-primary"
+      />
+      <datalist id={`${id}-known`}>
+        {known.split(' ').filter(Boolean).map((name) => (
+          <option key={name} value={name} />
+        ))}
+      </datalist>
+    </div>
+  );
+};
 
 /** Labelled dropdown where "Not set" removes the value */
 function PlacementSelect<T extends string>({ id, label, value, options, onChange }: {
@@ -265,7 +308,17 @@ export const PropertiesPanel: React.FC<{ node: FlowNode }> = ({ node }) => {
               options={NETWORKS}
               onChange={(network) => updateNode(node.id, { network })}
             />
-            <p className="text-[11px] text-muted">The network is drawn as a frame and does not change the simulation.</p>
+            <PlacementSelect
+              id={`cluster-${node.id}`}
+              label="Kubernetes"
+              value={node.data.cluster && 'cluster'}
+              options={CLUSTER_OPTIONS}
+              onChange={(cluster) => updateNode(node.id, { cluster: cluster ? true : undefined, namespace: undefined })}
+            />
+            {node.data.cluster && (
+              <NamespaceField key={node.id} id={`namespace-${node.id}`} value={node.data.namespace} onCommit={(namespace) => updateNode(node.id, { namespace })} />
+            )}
+            <p className="text-[11px] text-muted">Network and Kubernetes are drawn as frames and do not change the simulation.</p>
           </section>
         )}
       </div>
