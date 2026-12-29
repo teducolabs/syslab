@@ -1,5 +1,6 @@
 using System.Text.Json;
 using FluentAssertions;
+using SystemDesign.Application.Common;
 using SystemDesign.Domain.Configuration;
 using SystemDesign.Domain.Enums;
 using SystemDesign.Domain.Models;
@@ -91,6 +92,14 @@ public class ComponentCatalogTests
         roundTrip.Should().Contain("\"kind\":\"relationalDb\"");
         roundTrip.Should().Contain("\"kind\":\"trafficSource\"");
         roundTrip.Should().NotContain("\"weight\"");
+    }
+
+    [Fact]
+    public void DiagramContent_ShouldAcceptSupportToolWithoutParams()
+    {
+        const string json = """{ "schemaVersion": 2, "nodes": [ { "id": "g", "kind": "supportTool", "componentId": "grafana", "label": "Grafana", "params": {}, "position": { "x": 0, "y": 0 } } ], "edges": [] }""";
+
+        DiagramContentValidator.Validate(json).Should().BeNull();
     }
 
     [Fact]

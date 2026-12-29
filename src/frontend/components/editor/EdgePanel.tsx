@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight, Trash2, X } from 'lucide-react';
 import { EDGE_PARAMS, resolveEdgeParams, sanitizeEdgeParam, type EdgeParamKey } from '../../catalog/edgeParams';
+import { isSupportWire } from './notation';
 import { MESSAGING_KINDS } from '../../simulation/models';
 import { formatRate } from '../../simulation/format';
 import type { FlowEdge } from '../../diagram/model';
@@ -24,6 +25,8 @@ export const EdgePanel: React.FC<{ edge: FlowEdge }> = ({ edge }) => {
   const values = resolveEdgeParams(edge.data);
   const isAsync = source ? MESSAGING_KINDS.has(source.data.kind) : false;
 
+  const isSupport = source && target ? isSupportWire(source.data.kind, target.data.kind) : false;
+
   const commit = (key: EdgeParamKey, raw: number) => {
     const value = sanitizeEdgeParam(key, raw);
     if (value === undefined) return;
@@ -46,7 +49,7 @@ export const EdgePanel: React.FC<{ edge: FlowEdge }> = ({ edge }) => {
               <ArrowRight className="w-4 h-4 shrink-0 text-muted" />
               <span className="truncate">{target?.data.label ?? edge.target}</span>
             </div>
-            <div className="text-[12px] text-muted">{isAsync ? 'Asynchronous delivery (consumer pulls messages)' : 'Connection: the left side calls the right side'}</div>
+            <div className="text-[12px] text-muted">{isSupport ? 'Not simulated' : isAsync ? 'Asynchronous delivery (consumer pulls messages)' : 'Connection: the left side calls the right side'}</div>
           </div>
           <button type="button" className="p-1 text-gray-400 hover:text-red-600" title="Delete connection" onClick={() => removeEdge(edge.id)}>
             <Trash2 className="w-4 h-4" />
@@ -82,13 +85,17 @@ export const EdgePanel: React.FC<{ edge: FlowEdge }> = ({ edge }) => {
           </section>
         )}
 
-        <section>
-          <SectionTitle>Routing</SectionTitle>
-          {field('weight')}
-          {field('latencyMs')}
-        </section>
+        {!isSupport && (
+          <section>
+            <SectionTitle>Routing</SectionTitle>
+            {field('weight')}
+            {field('latencyMs')}
+          </section>
+        )}
 
-        {isAsync ? (
+        {isSupport ? (
+          <p className="text-[12px] text-muted leading-snug">User requests do not pass through support tools, so this connection has no effect on the simulation.</p>
+        ) : isAsync ? (
           <p className="text-[12px] text-muted leading-snug">
             Consumers pull messages at their own pace, so retries and circuit breakers do not apply here. Failed messages come back after the queue's
             visibility timeout; set <em>Max receives</em> on the queue to move them to a dead-letter queue.
@@ -108,15 +115,17 @@ export const EdgePanel: React.FC<{ edge: FlowEdge }> = ({ edge }) => {
         )}
       </div>
 
-      <div className="px-4 py-2.5 border-t border-border flex justify-end">
-        <button
-          type="button"
-          className="text-[12px] font-medium text-muted hover:text-ink"
-          onClick={() => updateEdge(edge.id, Object.fromEntries(EDGE_PARAMS.map((p) => [p.key, undefined])))}
-        >
-          Reset connection
-        </button>
-      </div>
+      {!isSupport && (
+        <div className="px-4 py-2.5 border-t border-border flex justify-end">
+          <button
+            type="button"
+            className="text-[12px] font-medium text-muted hover:text-ink"
+            onClick={() => updateEdge(edge.id, Object.fromEntries(EDGE_PARAMS.map((p) => [p.key, undefined])))}
+          >
+            Reset connection
+          </button>
+        </div>
+      )}
     </div>
   );
 };

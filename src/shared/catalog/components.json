@@ -70,6 +70,10 @@
     {
       "id": "external",
       "label": "Identity & APIs"
+    },
+    {
+      "id": "operations",
+      "label": "Monitoring & DevOps"
     }
   ],
   "components": [
@@ -2263,6 +2267,794 @@
       "params": {
         "latencyMs": 400,
         "rateLimitPerSecond": 50
+      }
+    },
+    {
+      "id": "support-tool",
+      "label": "Support tool",
+      "kind": "supportTool",
+      "group": "basics",
+      "section": "operations"
+    },
+    {
+      "id": "prometheus",
+      "label": "Prometheus",
+      "kind": "supportTool",
+      "group": "openSource",
+      "section": "operations"
+    },
+    {
+      "id": "grafana",
+      "label": "Grafana",
+      "kind": "supportTool",
+      "group": "openSource",
+      "section": "operations"
+    },
+    {
+      "id": "grafana-loki",
+      "label": "Grafana Loki",
+      "kind": "supportTool",
+      "group": "openSource",
+      "section": "operations"
+    },
+    {
+      "id": "jaeger",
+      "label": "Jaeger",
+      "kind": "supportTool",
+      "group": "openSource",
+      "section": "operations"
+    },
+    {
+      "id": "opentelemetry",
+      "label": "OpenTelemetry",
+      "kind": "supportTool",
+      "group": "openSource",
+      "section": "operations"
+    },
+    {
+      "id": "kibana",
+      "label": "Kibana",
+      "kind": "supportTool",
+      "group": "openSource",
+      "section": "operations"
+    },
+    {
+      "id": "logstash",
+      "label": "Logstash",
+      "kind": "supportTool",
+      "group": "openSource",
+      "section": "operations"
+    },
+    {
+      "id": "fluentd",
+      "label": "Fluentd",
+      "kind": "supportTool",
+      "group": "openSource",
+      "section": "operations"
+    },
+    {
+      "id": "sentry",
+      "label": "Sentry",
+      "kind": "supportTool",
+      "group": "openSource",
+      "section": "operations"
+    },
+    {
+      "id": "vault",
+      "label": "HashiCorp Vault",
+      "kind": "supportTool",
+      "group": "openSource",
+      "section": "operations"
+    },
+    {
+      "id": "jenkins",
+      "label": "Jenkins",
+      "kind": "supportTool",
+      "group": "openSource",
+      "section": "operations"
+    },
+    {
+      "id": "argo-cd",
+      "label": "Argo CD",
+      "kind": "supportTool",
+      "group": "openSource",
+      "section": "operations"
+    },
+    {
+      "id": "terraform",
+      "label": "Terraform",
+      "kind": "supportTool",
+      "group": "openSource",
+      "section": "operations"
+    },
+    {
+      "id": "ansible",
+      "label": "Ansible",
+      "kind": "supportTool",
+      "group": "openSource",
+      "section": "operations"
+    },
+    {
+      "id": "helm",
+      "label": "Helm",
+      "kind": "supportTool",
+      "group": "openSource",
+      "section": "operations"
+    },
+    {
+      "id": "datadog",
+      "label": "Datadog",
+      "kind": "supportTool",
+      "group": "more",
+      "section": "operations"
+    },
+    {
+      "id": "new-relic",
+      "label": "New Relic",
+      "kind": "supportTool",
+      "group": "more",
+      "section": "operations"
+    },
+    {
+      "id": "splunk",
+      "label": "Splunk",
+      "kind": "supportTool",
+      "group": "more",
+      "section": "operations"
+    },
+    {
+      "id": "pagerduty",
+      "label": "PagerDuty",
+      "kind": "supportTool",
+      "group": "more",
+      "section": "operations"
+    },
+    {
+      "id": "github-actions",
+      "label": "GitHub Actions",
+      "kind": "supportTool",
+      "group": "more",
+      "section": "operations"
+    },
+    {
+      "id": "gitlab",
+      "label": "GitLab",
+      "kind": "supportTool",
+      "group": "more",
+      "section": "operations"
+    },
+    {
+      "id": "aws-cloudwatch",
+      "label": "Amazon CloudWatch",
+      "kind": "supportTool",
+      "group": "aws",
+      "section": "operations"
+    },
+    {
+      "id": "aws-kms",
+      "label": "AWS KMS",
+      "kind": "supportTool",
+      "group": "aws",
+      "section": "operations"
+    },
+    {
+      "id": "aws-secrets-manager",
+      "label": "AWS Secrets Manager",
+      "kind": "supportTool",
+      "group": "aws",
+      "section": "operations"
+    },
+    {
+      "id": "azure-monitor",
+      "label": "Azure Monitor",
+      "kind": "supportTool",
+      "group": "azure",
+      "section": "operations"
+    },
+    {
+      "id": "azure-key-vault",
+      "label": "Azure Key Vault",
+      "kind": "supportTool",
+      "group": "azure",
+      "section": "operations"
+    },
+    {
+      "id": "gcp-cloud-monitoring",
+      "label": "Cloud Monitoring",
+      "kind": "supportTool",
+      "group": "gcp",
+      "section": "operations"
+    },
+    {
+      "id": "django",
+      "label": "Python (Django)",
+      "kind": "server",
+      "group": "openSource",
+      "section": "compute",
+      "params": {
+        "cpuMsPerRequest": 40,
+        "baseMemoryMb": 768,
+        "memoryMbPerRequest": 10
+      }
+    },
+    {
+      "id": "fastapi",
+      "label": "Python (FastAPI)",
+      "kind": "server",
+      "group": "openSource",
+      "section": "compute",
+      "params": {
+        "cpuMsPerRequest": 20,
+        "baseMemoryMb": 512,
+        "memoryMbPerRequest": 4
+      }
+    },
+    {
+      "id": "flask",
+      "label": "Python (Flask)",
+      "kind": "server",
+      "group": "openSource",
+      "section": "compute",
+      "params": {
+        "cpuMsPerRequest": 35,
+        "baseMemoryMb": 512,
+        "memoryMbPerRequest": 8
+      }
+    },
+    {
+      "id": "laravel",
+      "label": "PHP (Laravel)",
+      "kind": "server",
+      "group": "openSource",
+      "section": "compute",
+      "params": {
+        "cpuMsPerRequest": 50,
+        "baseMemoryMb": 256,
+        "memoryMbPerRequest": 24
+      }
+    },
+    {
+      "id": "nestjs",
+      "label": "Node.js (NestJS)",
+      "kind": "server",
+      "group": "openSource",
+      "section": "compute",
+      "params": {
+        "vcpu": 2,
+        "cpuMsPerRequest": 14,
+        "baseMemoryMb": 384,
+        "memoryMbPerRequest": 2
+      }
+    },
+    {
+      "id": "express",
+      "label": "Node.js (Express)",
+      "kind": "server",
+      "group": "openSource",
+      "section": "compute",
+      "params": {
+        "vcpu": 2,
+        "cpuMsPerRequest": 12,
+        "baseMemoryMb": 256,
+        "memoryMbPerRequest": 2
+      }
+    },
+    {
+      "id": "rails",
+      "label": "Ruby on Rails",
+      "kind": "server",
+      "group": "openSource",
+      "section": "compute",
+      "params": {
+        "cpuMsPerRequest": 50,
+        "baseMemoryMb": 768,
+        "memoryMbPerRequest": 14
+      }
+    },
+    {
+      "id": "deno",
+      "label": "Deno",
+      "kind": "server",
+      "group": "openSource",
+      "section": "compute",
+      "params": {
+        "vcpu": 2,
+        "cpuMsPerRequest": 10,
+        "baseMemoryMb": 256,
+        "memoryMbPerRequest": 2
+      }
+    },
+    {
+      "id": "bun",
+      "label": "Bun",
+      "kind": "server",
+      "group": "openSource",
+      "section": "compute",
+      "params": {
+        "vcpu": 2,
+        "cpuMsPerRequest": 8,
+        "baseMemoryMb": 256,
+        "memoryMbPerRequest": 2
+      }
+    },
+    {
+      "id": "tomcat",
+      "label": "Apache Tomcat",
+      "kind": "server",
+      "group": "openSource",
+      "section": "compute",
+      "params": {
+        "cpuMsPerRequest": 18,
+        "baseMemoryMb": 1024,
+        "memoryMbPerRequest": 4
+      }
+    },
+    {
+      "id": "socket-io",
+      "label": "Socket.IO",
+      "kind": "server",
+      "group": "openSource",
+      "section": "compute",
+      "params": {
+        "vcpu": 2,
+        "cpuMsPerRequest": 3,
+        "baseMemoryMb": 256,
+        "memoryMbPerRequest": 1
+      }
+    },
+    {
+      "id": "apache-flink",
+      "label": "Apache Flink",
+      "kind": "worker",
+      "group": "openSource",
+      "section": "compute",
+      "params": {
+        "vcpu": 8,
+        "cpuMsPerRequest": 20,
+        "ramGb": 16,
+        "concurrency": 50
+      }
+    },
+    {
+      "id": "apache-spark",
+      "label": "Apache Spark",
+      "kind": "worker",
+      "group": "openSource",
+      "section": "compute",
+      "params": {
+        "vcpu": 16,
+        "cpuMsPerRequest": 200,
+        "ramGb": 64,
+        "concurrency": 50
+      }
+    },
+    {
+      "id": "apache-airflow",
+      "label": "Apache Airflow",
+      "kind": "worker",
+      "group": "openSource",
+      "section": "compute",
+      "params": {
+        "cpuMsPerRequest": 200,
+        "concurrency": 16
+      }
+    },
+    {
+      "id": "temporal",
+      "label": "Temporal workers",
+      "kind": "worker",
+      "group": "openSource",
+      "section": "compute",
+      "params": {
+        "concurrency": 100
+      }
+    },
+    {
+      "id": "sidekiq",
+      "label": "Sidekiq",
+      "kind": "worker",
+      "group": "openSource",
+      "section": "compute",
+      "params": {
+        "concurrency": 10
+      }
+    },
+    {
+      "id": "hasura",
+      "label": "Hasura (GraphQL)",
+      "kind": "apiGateway",
+      "group": "openSource",
+      "section": "networking",
+      "params": {
+        "rateLimitPerSecond": 5000,
+        "overheadMs": 5
+      }
+    },
+    {
+      "id": "mosquitto",
+      "label": "Eclipse Mosquitto (MQTT)",
+      "kind": "pubSub",
+      "group": "openSource",
+      "section": "messaging",
+      "params": {
+        "publishMs": 2,
+        "fanoutDelayMs": 5
+      }
+    },
+    {
+      "id": "surrealdb",
+      "label": "SurrealDB",
+      "kind": "documentDb",
+      "group": "openSource",
+      "section": "databases"
+    },
+    {
+      "id": "arangodb",
+      "label": "ArangoDB",
+      "kind": "documentDb",
+      "group": "openSource",
+      "section": "databases",
+      "params": {
+        "queryMs": 6
+      }
+    },
+    {
+      "id": "dgraph",
+      "label": "Dgraph",
+      "kind": "documentDb",
+      "group": "openSource",
+      "section": "databases",
+      "params": {
+        "queryMs": 10
+      }
+    },
+    {
+      "id": "rethinkdb",
+      "label": "RethinkDB",
+      "kind": "documentDb",
+      "group": "openSource",
+      "section": "databases",
+      "params": {
+        "queryMs": 5
+      }
+    },
+    {
+      "id": "singlestore",
+      "label": "SingleStore",
+      "kind": "relationalDb",
+      "group": "more",
+      "section": "databases",
+      "params": {
+        "vcpu": 16,
+        "ramGb": 64,
+        "queryMs": 3,
+        "maxConnections": 2000
+      }
+    },
+    {
+      "id": "algolia",
+      "label": "Algolia",
+      "kind": "searchEngine",
+      "group": "more",
+      "section": "search",
+      "params": {
+        "queryMs": 10,
+        "maxQueriesPerSecondPerNode": 1000
+      }
+    },
+    {
+      "id": "pinecone",
+      "label": "Pinecone (vector)",
+      "kind": "searchEngine",
+      "group": "more",
+      "section": "search",
+      "params": {
+        "nodes": 1,
+        "queryMs": 30
+      }
+    },
+    {
+      "id": "trino",
+      "label": "Trino",
+      "kind": "analytics",
+      "group": "openSource",
+      "section": "search",
+      "params": {
+        "queryMs": 2000,
+        "maxConcurrentQueries": 50
+      }
+    },
+    {
+      "id": "apache-hive",
+      "label": "Apache Hive",
+      "kind": "analytics",
+      "group": "openSource",
+      "section": "search",
+      "params": {
+        "queryMs": 5000,
+        "maxConcurrentQueries": 20
+      }
+    },
+    {
+      "id": "ceph",
+      "label": "Ceph",
+      "kind": "objectStorage",
+      "group": "openSource",
+      "section": "storage",
+      "params": {
+        "readMs": 20,
+        "writeMs": 40
+      }
+    },
+    {
+      "id": "backblaze-b2",
+      "label": "Backblaze B2",
+      "kind": "objectStorage",
+      "group": "more",
+      "section": "storage"
+    },
+    {
+      "id": "wasabi",
+      "label": "Wasabi",
+      "kind": "objectStorage",
+      "group": "more",
+      "section": "storage"
+    },
+    {
+      "id": "keycloak",
+      "label": "Keycloak",
+      "kind": "externalApi",
+      "group": "openSource",
+      "section": "external",
+      "params": {
+        "latencyMs": 30,
+        "rateLimitPerSecond": 500
+      }
+    },
+    {
+      "id": "okta",
+      "label": "Okta",
+      "kind": "externalApi",
+      "group": "more",
+      "section": "external",
+      "params": {
+        "latencyMs": 120
+      }
+    },
+    {
+      "id": "clerk",
+      "label": "Clerk",
+      "kind": "externalApi",
+      "group": "more",
+      "section": "external",
+      "params": {
+        "latencyMs": 100
+      }
+    },
+    {
+      "id": "google-gemini",
+      "label": "Gemini API",
+      "kind": "externalApi",
+      "group": "more",
+      "section": "external",
+      "params": {
+        "latencyMs": 1200,
+        "rateLimitPerSecond": 50
+      }
+    },
+    {
+      "id": "mistral-ai",
+      "label": "Mistral AI API",
+      "kind": "externalApi",
+      "group": "more",
+      "section": "external",
+      "params": {
+        "latencyMs": 1000,
+        "rateLimitPerSecond": 50
+      }
+    },
+    {
+      "id": "hugging-face",
+      "label": "Hugging Face Inference",
+      "kind": "externalApi",
+      "group": "more",
+      "section": "external",
+      "params": {
+        "latencyMs": 1000,
+        "rateLimitPerSecond": 50
+      }
+    },
+    {
+      "id": "slack",
+      "label": "Slack API",
+      "kind": "externalApi",
+      "group": "more",
+      "section": "external",
+      "params": {
+        "latencyMs": 200,
+        "rateLimitPerSecond": 50
+      }
+    },
+    {
+      "id": "telegram",
+      "label": "Telegram Bot API",
+      "kind": "externalApi",
+      "group": "more",
+      "section": "external",
+      "params": {
+        "latencyMs": 150,
+        "rateLimitPerSecond": 30
+      }
+    },
+    {
+      "id": "whatsapp",
+      "label": "WhatsApp Business API",
+      "kind": "externalApi",
+      "group": "more",
+      "section": "external",
+      "params": {
+        "latencyMs": 300,
+        "rateLimitPerSecond": 80
+      }
+    },
+    {
+      "id": "discord",
+      "label": "Discord API",
+      "kind": "externalApi",
+      "group": "more",
+      "section": "external",
+      "params": {
+        "latencyMs": 150,
+        "rateLimitPerSecond": 50
+      }
+    },
+    {
+      "id": "mailgun",
+      "label": "Mailgun",
+      "kind": "externalApi",
+      "group": "more",
+      "section": "external",
+      "params": {
+        "latencyMs": 200,
+        "rateLimitPerSecond": 300
+      }
+    },
+    {
+      "id": "resend",
+      "label": "Resend",
+      "kind": "externalApi",
+      "group": "more",
+      "section": "external",
+      "params": {
+        "latencyMs": 200,
+        "rateLimitPerSecond": 50
+      }
+    },
+    {
+      "id": "google-maps",
+      "label": "Google Maps Platform",
+      "kind": "externalApi",
+      "group": "more",
+      "section": "external",
+      "params": {
+        "latencyMs": 100,
+        "rateLimitPerSecond": 500
+      }
+    },
+    {
+      "id": "mapbox",
+      "label": "Mapbox",
+      "kind": "externalApi",
+      "group": "more",
+      "section": "external",
+      "params": {
+        "latencyMs": 80,
+        "rateLimitPerSecond": 500
+      }
+    },
+    {
+      "id": "shopify",
+      "label": "Shopify API",
+      "kind": "externalApi",
+      "group": "more",
+      "section": "external",
+      "params": {
+        "latencyMs": 250,
+        "rateLimitPerSecond": 50
+      }
+    },
+    {
+      "id": "aws-efs",
+      "label": "Amazon EFS",
+      "kind": "objectStorage",
+      "group": "aws",
+      "section": "storage",
+      "params": {
+        "readMs": 3,
+        "writeMs": 10,
+        "maxRequestsPerSecond": 20000
+      }
+    },
+    {
+      "id": "aws-ses",
+      "label": "Amazon SES",
+      "kind": "externalApi",
+      "group": "aws",
+      "section": "external",
+      "params": {
+        "latencyMs": 100,
+        "rateLimitPerSecond": 200
+      }
+    },
+    {
+      "id": "aws-appsync",
+      "label": "AWS AppSync",
+      "kind": "apiGateway",
+      "group": "aws",
+      "section": "networking",
+      "params": {
+        "rateLimitPerSecond": 2000,
+        "overheadMs": 10
+      }
+    },
+    {
+      "id": "aws-glue",
+      "label": "AWS Glue",
+      "kind": "worker",
+      "group": "aws",
+      "section": "compute",
+      "params": {
+        "vcpu": 8,
+        "cpuMsPerRequest": 200,
+        "ramGb": 32,
+        "concurrency": 20
+      }
+    },
+    {
+      "id": "azure-signalr",
+      "label": "Azure SignalR Service",
+      "kind": "pubSub",
+      "group": "azure",
+      "section": "messaging",
+      "params": {
+        "publishMs": 5,
+        "fanoutDelayMs": 10
+      }
+    },
+    {
+      "id": "gcp-filestore",
+      "label": "Filestore",
+      "kind": "objectStorage",
+      "group": "gcp",
+      "section": "storage",
+      "params": {
+        "readMs": 3,
+        "writeMs": 5,
+        "maxRequestsPerSecond": 20000
+      }
+    },
+    {
+      "id": "aws-waf",
+      "label": "AWS WAF",
+      "kind": "apiGateway",
+      "group": "aws",
+      "section": "networking",
+      "params": {
+        "rateLimitPerSecond": 25000,
+        "overheadMs": 1
+      }
+    },
+    {
+      "id": "debezium",
+      "label": "Debezium (CDC)",
+      "kind": "worker",
+      "group": "openSource",
+      "section": "compute",
+      "params": {
+        "vcpu": 2,
+        "cpuMsPerRequest": 0.2,
+        "ramGb": 4,
+        "concurrency": 100
       }
     }
   ]

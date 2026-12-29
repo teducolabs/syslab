@@ -1,22 +1,20 @@
 import type { FlowEdge, FlowNode } from '../diagram/model';
-import type { NodeFaults, SimGraph } from './types';
+import type { NodeFaults, SimGraph, SimNodeInput } from './types';
+import { isSimulatedKind } from '../catalog';
 import { resolveEdgeParams } from '../catalog/edgeParams';
 
 /**
  * Convert the diagram in the store into engine input.
- * Keeps only what affects the simulation (kind, params, zone, edges); drops positions and display state.
+ * Keeps only what affects the simulation (kind, params, zone, edges); drops positions, display state,
+ * and support tools with their wires.
  */
 export function buildSimGraph(nodes: FlowNode[], edges: FlowEdge[], faults: Record<string, NodeFaults> = {}): SimGraph {
-  const ids = new Set(nodes.map((node) => node.id));
+  const simNodes = nodes.flatMap<SimNodeInput>(({ id, data: { kind, label, params, zone } }) =>
+    isSimulatedKind(kind) ? [{ id, kind, label, params, ...(faults[id] ? { faults: faults[id] } : {}), ...(zone ? { zone } : {}) }] : [],
+  );
+  const ids = new Set(simNodes.map((node) => node.id));
   return {
-    nodes: nodes.map((node) => ({
-      id: node.id,
-      kind: node.data.kind,
-      label: node.data.label,
-      params: node.data.params,
-      ...(faults[node.id] ? { faults: faults[node.id] } : {}),
-      ...(node.data.zone ? { zone: node.data.zone } : {}),
-    })),
+    nodes: simNodes,
     edges: edges
       .filter((edge) => ids.has(edge.source) && ids.has(edge.target) && edge.source !== edge.target)
       .map((edge) => ({ id: edge.id, source: edge.source, target: edge.target, ...resolveEdgeParams(edge.data) })),

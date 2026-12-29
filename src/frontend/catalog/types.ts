@@ -27,12 +27,16 @@ export const COMPONENT_KIND_IDS = [
   'searchEngine',
   'analytics',
   'externalApi',
+  'supportTool',
 ] as const;
 
 export type ComponentKindId = (typeof COMPONENT_KIND_IDS)[number];
 
+/** Kinds the engine has a model for. Support tools (monitoring, CI, secrets) are drawn but carry no user requests. */
+export type SimulatedKindId = Exclude<ComponentKindId, 'supportTool'>;
+
 /** General role of the kind in the request flow */
-export type KindRole = 'source' | 'router' | 'compute' | 'data' | 'messaging' | 'external';
+export type KindRole = 'source' | 'router' | 'compute' | 'data' | 'messaging' | 'external' | 'support';
 
 /** Legacy category (5 groups) - kept for reading old diagrams */
 export type LegacyCategory = 'Entry Point' | 'Traffic Manager' | 'Compute' | 'Storage' | 'Middleware';

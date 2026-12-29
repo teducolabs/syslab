@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getBasicComponent, resolveParams, type ComponentKindId } from '../catalog';
+import { getBasicComponent, resolveParams, type SimulatedKindId } from '../catalog';
 import { SimulationEngine, TICK_SECONDS } from './engine';
 import type { NodeFaults, SimEdgeInput, SimGraph, SimSnapshot, ZoneId } from './types';
 import { nodeCost, PRICES } from './cost';
@@ -9,7 +9,7 @@ import { loadMultiplier } from './loadProfiles';
 
 interface NodeDef {
   id: string;
-  kind: ComponentKindId;
+  kind: SimulatedKindId;
   params?: Record<string, number>;
   faults?: NodeFaults;
   zone?: ZoneId;

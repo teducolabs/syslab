@@ -3,7 +3,7 @@
 // The engine runs in a Web Worker, so every type here must be serializable (structured clone).
 // ============================================
 
-import type { ComponentKindId, ParamValues } from '../catalog/types';
+import type { ParamValues, SimulatedKindId } from '../catalog/types';
 import type { LoadProfileId } from './loadProfiles';
 
 export type { LoadProfileId } from './loadProfiles';
@@ -25,7 +25,7 @@ export interface NodeFaults {
 
 export interface SimNodeInput {
   id: string;
-  kind: ComponentKindId;
+  kind: SimulatedKindId;
   label: string;
   /** All parameters per the kind's schema (already passed through resolveParams) */
   params: ParamValues;

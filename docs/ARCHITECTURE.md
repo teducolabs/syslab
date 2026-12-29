@@ -2,7 +2,7 @@
 
 ## Overview
 
-Users draw an architecture from 224 components (AWS, GCP, Azure, open source…), press **Run**, and watch the system
+Users draw an architecture from 305 components (AWS, GCP, Azure, open source…), press **Run**, and watch the system
 handle load in real time: requests/responses flowing over each connection, CPU/memory/queue per node,
 p50/p95/p99, errors, crashes, and auto-restarts. It includes load scenarios, fault injection, zone outages, retries and circuit breakers, cost estimates, and 12 templates with lessons.
 
@@ -12,7 +12,7 @@ p50/p95/p99, errors, crashes, and auto-restarts. It includes load scenarios, fau
 
 | Folder | Contents |
 |---|---|
-| `catalog/` | Reads `src/shared/catalog/*.json`: 21 kinds (parameter schemas) and 224 catalog entries |
+| `catalog/` | Reads `src/shared/catalog/*.json`: 22 kinds (parameter schemas) and 305 catalog entries |
 | `diagram/model.ts` | Schema v2, React Flow ↔ Diagram conversion, legacy format parsing, starter diagram |
 | `diagram/compare.ts` | Diffs two versions + runs the engine headless to compare metrics |
 | `simulation/` | 0.1 s time-step engine (`engine.ts`), queueing models (`models.ts`), load scenarios, worker |

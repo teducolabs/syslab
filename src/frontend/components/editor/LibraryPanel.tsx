@@ -257,7 +257,7 @@ export const LibraryPanel: React.FC<{ mode: SidebarMode }> = ({ mode }) => {
       <div className="px-4 py-2.5 border-t border-border text-[11px] text-muted space-y-0.5">
         <div className="flex items-center gap-1.5">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-          Every block runs a live load model
+          Every block except support tools runs a live load model
         </div>
         <div>
           Tip: click a wire, then <Kbd>Delete</Kbd> to cut it.

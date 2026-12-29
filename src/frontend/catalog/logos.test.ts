@@ -6,8 +6,8 @@ import { getLogo } from './logos';
 const WITHOUT_LOGO = new Set([
   // Not the product of one vendor
   'web-browser', 'iot-devices', 'desktop-app', 'smart-tv', 'partner-api-clients', 'web-crawlers',
-  // No usable logo file found yet; the Azure package has no plain Entra ID icon (see assets/cloud-icons/README.md)
-  'proxysql', 'azure-entra-id', 'tencent-cvm', 'confluent-cloud',
+  // No usable logo file found yet
+  'proxysql', 'tencent-cvm',
 ]);
 
 describe('logos', () => {

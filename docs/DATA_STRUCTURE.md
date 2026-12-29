@@ -38,8 +38,8 @@ unique node ids, edges pointing to existing nodes, at most 500 nodes.
 
 | Field | Meaning |
 |---|---|
-| `kind` | Behavior type (21 values, see `src/shared/catalog/component-kinds.json`). **The simulation engine relies only on kind.** |
-| `componentId` | Catalog entry (224 entries: AWS, GCP, Azure, open source…). Only a label + a set of default values. |
+| `kind` | Behavior type (22 values, see `src/shared/catalog/component-kinds.json`). **The simulation engine relies only on kind.** `supportTool` nodes (monitoring, CI, secrets) and their wires are drawn but left out of the simulation. |
+| `componentId` | Catalog entry (305 entries: AWS, GCP, Azure, open source…). Only a label + a set of default values. |
 | `params` | Numeric parameters per the kind's schema (`vcpu`, `queryMs`, `hitRatio`…). No free-form fields. |
 | `zone` | `a` / `b` / `c` – used for zone outage scenarios. Optional. |
 | `edges[].weight` | Load-split weight when a node connects to multiple nodes (default 1). |

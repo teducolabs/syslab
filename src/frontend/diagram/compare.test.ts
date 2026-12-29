@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { diffDiagrams, isEmptyDiff, runHeadless } from './compare';
-import { starterDiagram, type Diagram } from './model';
+import { findComponent } from '../catalog';
+import { buildSimGraph } from '../simulation/graph';
+import { diagramToSimGraph, diffDiagrams, isEmptyDiff, runHeadless } from './compare';
+import { createNode, parseDiagram, starterDiagram, toFlowEdge, toFlowNode, type Diagram } from './model';
 
 function clone(diagram: Diagram): Diagram {
   return JSON.parse(JSON.stringify(diagram)) as Diagram;
@@ -29,6 +31,23 @@ describe('diffDiagrams', () => {
     const change = diff.changed.find((c) => c.id === server.id)!;
     expect(change.params.map((p) => p.key)).toContain('vcpu');
     expect(change.notes.some((n) => n.includes('Renamed'))).toBe(true);
+  });
+});
+
+describe('support tools', () => {
+  const withGrafana = (): Diagram => {
+    const diagram = starterDiagram();
+    diagram.nodes.push(createNode(findComponent('grafana')!, { x: 0, y: 300 }, 'grafana'));
+    diagram.edges.push({ id: 'users->grafana', source: 'users', target: 'grafana' }, { id: 'grafana->server', source: 'grafana', target: 'server' });
+    return diagram;
+  };
+
+  it('stay in the diagram but not in the simulation, so traffic never passes through them', () => {
+    const diagram = withGrafana();
+    expect(parseDiagram(JSON.stringify(diagram))).toEqual(diagram);
+    expect(diagramToSimGraph(diagram)).toEqual(diagramToSimGraph(starterDiagram()));
+    expect(buildSimGraph(diagram.nodes.map(toFlowNode), diagram.edges.map(toFlowEdge))).toEqual(diagramToSimGraph(starterDiagram()));
+    expect(runHeadless(diagram, 20)).toEqual(runHeadless(starterDiagram(), 20));
   });
 });
 

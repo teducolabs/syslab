@@ -9,6 +9,7 @@ import {
   type KindDefinition,
   type ParamDefinition,
   type ParamValues,
+  type SimulatedKindId,
 } from './types';
 
 export * from './types';
@@ -31,6 +32,11 @@ for (const component of COMPONENTS) {
 
 export function isComponentKind(value: unknown): value is ComponentKindId {
   return typeof value === 'string' && (COMPONENT_KIND_IDS as readonly string[]).includes(value);
+}
+
+/** False for support tools: they and their wires are left out of the simulation */
+export function isSimulatedKind(kind: ComponentKindId): kind is SimulatedKindId {
+  return kind !== 'supportTool';
 }
 
 export function getKind(kind: ComponentKindId): KindDefinition {

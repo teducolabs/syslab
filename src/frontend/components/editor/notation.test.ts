@@ -54,6 +54,11 @@ describe('wire label', () => {
     expect(wireLabel({ from: 'trafficSource', to: 'loadBalancer' })).toBe('HTTPS');
   });
 
+  it('is empty for support tools, whichever way the wire runs', () => {
+    expect(wireLabel({ from: 'server', to: 'supportTool', policy: { retries: 3 } })).toBe('');
+    expect(wireLabel({ from: 'supportTool', to: 'relationalDb' })).toBe('');
+  });
+
   it('shows the resilience policy the user set instead', () => {
     expect(wireLabel({ from: 'server', to: 'externalApi', policy: { timeoutMs: 500, retries: 3, breakerErrorPct: 50 } })).toBe('500 ms timeout · 3× retry · breaker 50%');
   });

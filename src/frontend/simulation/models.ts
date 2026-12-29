@@ -4,7 +4,7 @@
 // then applies queueing, limits and routing itself. The input is the node's params.
 // ============================================
 
-import type { ComponentKindId, ParamValues } from '../catalog/types';
+import type { ComponentKindId, ParamValues, SimulatedKindId } from '../catalog/types';
 
 /**
  * How a node handles load beyond its capacity:
@@ -118,7 +118,7 @@ function mixed(readMs: number, writeMs: number): number {
   return READ_FRACTION * readMs + (1 - READ_FRACTION) * writeMs;
 }
 
-export function specFor(kind: ComponentKindId, p: ParamValues, ctx: ModelContext): NodeSpec {
+export function specFor(kind: SimulatedKindId, p: ParamValues, ctx: ModelContext): NodeSpec {
   switch (kind) {
     case 'trafficSource':
       return base({ routing: 'split', utilizationLabel: 'Users' });

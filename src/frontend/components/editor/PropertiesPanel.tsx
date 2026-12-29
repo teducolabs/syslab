@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Bug, Clock, Copy, Eraser, Skull, Trash2, X, Zap } from 'lucide-react';
-import { getKind, resolveParams, sanitizeParam, type ParamDefinition } from '../../catalog';
+import { getKind, isSimulatedKind, resolveParams, sanitizeParam, type ParamDefinition, type SimulatedKindId } from '../../catalog';
 import { componentOf, type FlowNode } from '../../diagram/model';
 import { useDiagramStore } from '../../stores/useDiagramStore';
 import { useLiveSimStore, useNodeFaults, useNodeLiveStats } from '../../stores/useLiveSimStore';
@@ -46,7 +46,7 @@ const Row: React.FC<{ label: string; value: string; tone?: 'warn' | 'bad' }> = (
 
 /** Estimated monthly cost (fixed capacity + usage at the live load) and the live numbers of the newer models */
 const CostAndHealth: React.FC<{
-  kind: FlowNode['data']['kind'];
+  kind: SimulatedKindId;
   params: Record<string, number>;
   live: ReturnType<typeof useNodeLiveStats>;
 }> = ({ kind, params, live }) => {
@@ -96,6 +96,7 @@ export const PropertiesPanel: React.FC<{ node: FlowNode }> = ({ node }) => {
   const definition = getKind(kind);
   const component = componentOf(node.data);
   const isSource = kind === 'trafficSource';
+  const isSimulated = isSimulatedKind(kind);
 
   const groups = definition.params.reduce<Record<string, ParamDefinition[]>>((acc, param) => {
     (acc[param.group] ??= []).push(param);
@@ -130,7 +131,7 @@ export const PropertiesPanel: React.FC<{ node: FlowNode }> = ({ node }) => {
             <div className="text-[12px] text-muted truncate">
               {component.label} · {groupLabel.get(component.group)}
             </div>
-            <div className="text-[11px] text-gray-400">Simulated as {definition.label.toLowerCase()}</div>
+            <div className="text-[11px] text-gray-400">{isSimulated ? `Simulated as ${definition.label.toLowerCase()}` : 'Not simulated'}</div>
           </div>
           <button
             type="button"
@@ -151,7 +152,14 @@ export const PropertiesPanel: React.FC<{ node: FlowNode }> = ({ node }) => {
       </div>
 
       <div className="flex-1 overflow-y-auto px-4 py-3 space-y-4">
-        {!isSource && (
+        {!isSimulated && (
+          <p className="text-[12px] text-muted leading-snug">
+            Support tools help run the system, but user requests do not pass through them. This component and its wires have no load, cost or faults in the
+            simulation.
+          </p>
+        )}
+
+        {isSimulated && !isSource && (
           <section>
             <SectionTitle>Fault injection</SectionTitle>
             <div className="flex flex-wrap gap-1.5">
@@ -197,7 +205,7 @@ export const PropertiesPanel: React.FC<{ node: FlowNode }> = ({ node }) => {
           </section>
         )}
 
-        {!isSource && <CostAndHealth kind={kind} params={resolveParams(kind, component, params)} live={live} />}
+        {isSimulated && !isSource && <CostAndHealth kind={kind} params={resolveParams(kind, component, params)} live={live} />}
 
         {Object.entries(groups).map(([group, defs]) => (
           <section key={group}>
@@ -208,7 +216,7 @@ export const PropertiesPanel: React.FC<{ node: FlowNode }> = ({ node }) => {
           </section>
         ))}
 
-        {!isSource && (
+        {isSimulated && !isSource && (
           <section>
             <SectionTitle>Placement</SectionTitle>
             <div className="flex items-center justify-between gap-3 py-1">
@@ -233,15 +241,17 @@ export const PropertiesPanel: React.FC<{ node: FlowNode }> = ({ node }) => {
         )}
       </div>
 
-      <div className="px-4 py-2.5 border-t border-border flex justify-end">
-        <button
-          type="button"
-          className="text-[12px] font-medium text-muted hover:text-ink"
-          onClick={() => updateNode(node.id, { params: resolveParams(kind, component) })}
-        >
-          Restore preset values
-        </button>
-      </div>
+      {definition.params.length > 0 && (
+        <div className="px-4 py-2.5 border-t border-border flex justify-end">
+          <button
+            type="button"
+            className="text-[12px] font-medium text-muted hover:text-ink"
+            onClick={() => updateNode(node.id, { params: resolveParams(kind, component) })}
+          >
+            Restore preset values
+          </button>
+        </div>
+      )}
     </div>
   );
 };

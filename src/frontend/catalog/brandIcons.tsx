@@ -11,11 +11,13 @@ import {
   siApachecassandra,
   siApachedruid,
   siApachehbase,
+  siApachehive,
   siApachekafka,
   siApachepulsar,
   siApachesolr,
   siApple,
   siAuth0,
+  siBackblaze,
   siCaddy,
   siCelery,
   siClaude,
@@ -29,6 +31,7 @@ import {
   siDigitalocean,
   siDocker,
   siDotnet,
+  siEclipsemosquitto,
   siElasticcloud,
   siElasticsearch,
   siEnvoyproxy,
@@ -88,9 +91,11 @@ import {
   siTidb,
   siTimescale,
   siTraefikproxy,
+  siTrino,
   siUpstash,
   siVercel,
   siVitess,
+  siWasabi,
   type SimpleIcon,
 } from 'simple-icons';
 
@@ -155,6 +160,9 @@ export const BRAND_ICONS: Record<string, SimpleIcon> = {
   qdrant: siQdrant,
   milvus: siMilvus,
   'apache-druid': siApachedruid,
+  mosquitto: siEclipsemosquitto,
+  trino: siTrino,
+  'apache-hive': siApachehive,
 
   // Google Cloud: products without their own logo use the Google Cloud mark
   'gcp-compute-engine': siGooglecloud,
@@ -215,6 +223,8 @@ export const BRAND_ICONS: Record<string, SimpleIcon> = {
   'claude-api': siClaude,
   'apple-push-notifications': siApple,
   paypal: siPaypal,
+  'backblaze-b2': siBackblaze,
+  wasabi: siWasabi,
 };
 
 export function getBrandIcon(componentId: string | undefined): SimpleIcon | undefined {

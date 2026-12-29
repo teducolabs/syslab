@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { COMPONENTS, COMPONENT_KIND_IDS, GROUPS, KINDS, getBasicComponent, getKind, resolveParams, validateCatalog } from './index';
+import { COMPONENTS, COMPONENT_KIND_IDS, GROUPS, KINDS, getBasicComponent, getKind, isSimulatedKind, resolveParams, validateCatalog } from './index';
 import { SimulationEngine, TICK_SECONDS } from '../simulation/engine';
 import type { SimGraph } from '../simulation/types';
 
@@ -33,7 +33,7 @@ describe('catalog', () => {
 
   it('every component runs in the engine: no NaN, traffic flows through (slow warehouses only need > 0)', () => {
     for (const component of COMPONENTS) {
-      if (component.kind === 'trafficSource') continue;
+      if (component.kind === 'trafficSource' || !isSimulatedKind(component.kind)) continue;
       const kind = getKind(component.kind);
       const graph: SimGraph = {
         nodes: [
@@ -56,7 +56,7 @@ describe('catalog', () => {
       expect(target.inRps, component.id).toBeGreaterThan(0.5);
       expect(snap.global.throughput, component.id).toBeGreaterThan(0.5);
     }
-  }, 20_000); // runs all 224 components through the engine: slow when other test files run in parallel
+  }, 20_000); // runs all simulated components through the engine: slow when other test files run in parallel
 });
 
 describe('brand icons', () => {

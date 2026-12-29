@@ -11,6 +11,7 @@ const ROLE_FILL: Record<KindRole, string> = {
   data: '#b2f2bb',
   messaging: '#fcc2d7',
   external: '#e9ecef',
+  support: '#ffd8a8',
 };
 
 interface SymbolPaths {
@@ -103,6 +104,8 @@ const SYMBOLS: Record<Exclude<ComponentKindId, 'trafficSource'>, SymbolPaths> = 
   searchEngine: { outline: 'M42,10 A32,32 0 1 1 41.9,10 Z', details: 'M65,66 L90,91' },
   analytics: { outline: 'M12,56 H30 V88 H12 Z M41,34 H59 V88 H41 Z M70,12 H88 V88 H70 Z', details: 'M4,88 H96' },
   externalApi: { outline: 'M26,80 C6,80 2,54 20,48 C18,28 42,18 54,32 C68,22 86,34 82,50 C100,56 96,80 78,80 Z' },
+  // A gauge
+  supportTool: { outline: GLOBE.outline, details: 'M50,58 L70,36 M22,58 H30 M70,58 H78 M50,22 V30 M29,33 L35,39 M34,76 H66' },
 };
 
 function symbolOf({ kind, icon }: CatalogComponent): SymbolPaths {

@@ -1,5 +1,5 @@
 // The words and numbers written on the diagram: under each node and on each wire.
-import { getKind, type ComponentKindId } from '../../catalog';
+import { getKind, isSimulatedKind, type ComponentKindId } from '../../catalog';
 import type { EdgeData, NodeData } from '../../diagram/model';
 import { formatCount, formatMs, formatRate } from '../../simulation/format';
 import type { EdgeLiveStats, NodeLiveStats } from '../../simulation/types';
@@ -32,6 +32,7 @@ export function sizingLine({ kind, params: p }: Pick<NodeData, 'kind' | 'params'
     case 'searchEngine': return plural(p.nodes, 'node');
     case 'analytics': return `${p.maxConcurrentQueries} queries`;
     case 'externalApi': return `limit ${formatCount(p.rateLimitPerSecond)} req/s`;
+    case 'supportTool': return '';
   }
 }
 
@@ -58,6 +59,9 @@ export function problemLine(stats: NodeLiveStats): string {
 /** Consumers pull from queues, topics and streams later: nobody waits for a response */
 export const isAsyncSource = (kind: ComponentKindId) => getKind(kind).role === 'messaging';
 
+/** Wires to or from a support tool carry no user requests */
+export const isSupportWire = (from: ComponentKindId, to: ComponentKindId) => !isSimulatedKind(from) || !isSimulatedKind(to);
+
 /** What travels on a wire, from the kinds at both ends */
 function verb(from: ComponentKindId, to: ComponentKindId): string {
   if (isAsyncSource(from)) return 'consume';
@@ -83,8 +87,9 @@ function policySummary(policy: EdgeData): string {
 
 export const isFlowing = (live: EdgeLiveStats | null | undefined): live is EdgeLiveStats => (live?.rps ?? 0) >= 0.05;
 
-/** Label of a wire: an open circuit first, then live traffic, the resilience policy, and what the wire carries */
+/** Label of a wire, empty for support tools: an open circuit first, then live traffic, the resilience policy, and what the wire carries */
 export function wireLabel({ from, to, policy, live }: { from: ComponentKindId; to: ComponentKindId; policy?: EdgeData; live?: EdgeLiveStats | null }): string {
+  if (isSupportWire(from, to)) return '';
   if (live?.circuit === 'open') return 'circuit open';
   if (live?.circuit === 'halfOpen') return 'circuit half-open';
   if (isFlowing(live)) {

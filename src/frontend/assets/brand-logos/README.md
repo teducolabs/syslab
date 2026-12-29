@@ -7,14 +7,16 @@ AWS, Azure and Google Cloud service icons live in `assets/cloud-icons`.
 ## Sources
 
 - [gilbarbara/logos](https://github.com/gilbarbara/logos), CC0 1.0:
-  `akamai`, `akamai-linode`, `android-app`, `apple-push-notifications`, `auth0`, `claude-api`, `clickhouse`, `cloudflare-cdn`, `cloudflare-load-balancing`, `cloudflare-workers`, `consul`, `couchbase`, `databricks`, `digitalocean-droplet`, `digitalocean-managed-db`, `docker-swarm`, `elasticsearch`, `envoy`, `etcd`, `fastly`, `gcp-fcm`, `gcp-firebase-auth`, `gcp-firebase-hosting`, `gcp-firebase-realtime-db`, `heroku-dynos`, `influxdb`, `ios-app`, `keydb`, `kong`, `kubernetes`, `linkerd`, `mariadb`, `meilisearch`, `memcached`, `milvus`, `mongodb`, `mongodb-atlas`, `nats`, `neon`, `netlify-functions`, `nodejs`, `nomad`, `openai-api`, `opensearch`, `paypal`, `planetscale`, `postgresql`, `python-gunicorn`, `qdrant`, `rabbitmq`, `railway`, `redis`, `redis-cloud`, `ruby-puma`, `rust-axum`, `sendgrid`, `snowflake`, `stripe`, `supabase`, `traefik`, `twilio`, `typesense`, `upstash-redis`, `valkey`, `vercel-functions`, `vitess`, `weaviate`
+  `akamai`, `akamai-linode`, `android-app`, `apache-airflow`, `apache-flink`, `apple-push-notifications`, `arangodb`, `argo-cd`, `auth0`, `bun`, `claude-api`, `clerk`, `clickhouse`, `cloudflare-cdn`, `cloudflare-load-balancing`, `cloudflare-workers`, `consul`, `couchbase`, `databricks`, `datadog`, `deno`, `dgraph`, `digitalocean-droplet`, `digitalocean-managed-db`, `discord`, `django`, `docker-swarm`, `elasticsearch`, `envoy`, `etcd`, `fastapi`, `fastly`, `gcp-fcm`, `gcp-firebase-auth`, `gcp-firebase-hosting`, `gcp-firebase-realtime-db`, `github-actions`, `gitlab`, `google-gemini`, `google-maps`, `grafana`, `hasura`, `helm`, `heroku-dynos`, `hugging-face`, `influxdb`, `ios-app`, `jenkins`, `keydb`, `kibana`, `kong`, `kubernetes`, `laravel`, `linkerd`, `logstash`, `mailgun`, `mapbox`, `mariadb`, `meilisearch`, `memcached`, `milvus`, `mistral-ai`, `mongodb`, `mongodb-atlas`, `nats`, `neon`, `nestjs`, `netlify-functions`, `new-relic`, `nodejs`, `nomad`, `okta`, `openai-api`, `opensearch`, `opentelemetry`, `pagerduty`, `paypal`, `pinecone`, `planetscale`, `postgresql`, `prometheus`, `python-gunicorn`, `qdrant`, `rabbitmq`, `railway`, `redis`, `redis-cloud`, `resend`, `rethinkdb`, `ruby-puma`, `rust-axum`, `sendgrid`, `sentry`, `shopify`, `sidekiq`, `singlestore`, `slack`, `snowflake`, `socket-io`, `splunk`, `stripe`, `supabase`, `surrealdb`, `telegram`, `temporal`, `terraform`, `tomcat`, `traefik`, `twilio`, `typesense`, `upstash-redis`, `valkey`, `vault`, `vercel-functions`, `vitess`, `weaviate`, `whatsapp`
 - [Devicon](https://github.com/devicons/devicon), MIT, see `LICENSE-devicon`:
-  `apache-httpd`, `apache-solr`, `cassandra`, `dotnet-kestrel`, `go-service`, `haproxy`, `istio`, `kafka`, `load-test`, `mysql`, `neo4j`, `nginx`, `oracle-autonomous-db`, `oracle-database`, `php-fpm`, `render`, `spring-boot`, `sqlite`, `yugabytedb`
+  `algolia`, `ansible`, `apache-httpd`, `apache-solr`, `apache-spark`, `cassandra`, `ceph`, `dotnet-kestrel`, `express`, `flask`, `go-service`, `grafana-loki`, `haproxy`, `istio`, `jaeger`, `kafka`, `load-test`, `mysql`, `neo4j`, `nginx`, `oracle-autonomous-db`, `oracle-database`, `php-fpm`, `rails`, `render`, `spring-boot`, `sqlite`, `yugabytedb`
 - The projects' own repositories and sites:
   - `pgbouncer`: https://github.com/pgbouncer/pgbouncer.github.io
   - `redpanda`: https://github.com/redpanda-data/redpanda
-  - `coredns`: https://github.com/cncf/artwork
+  - `coredns`, `fluentd`, `keycloak`: https://github.com/cncf/artwork
   - `dragonfly`: https://github.com/dragonflydb/dragonfly
+  - `debezium`: https://github.com/debezium/debezium-platform (icon without the wordmark)
+  - `confluent-cloud`: https://www.confluent.io
   - `apache-activemq`: https://activemq.apache.org
 
 ## Terms

@@ -31,5 +31,7 @@ public enum ComponentKind
     [JsonStringEnumMemberName("objectStorage")] ObjectStorage,
     [JsonStringEnumMemberName("searchEngine")] SearchEngine,
     [JsonStringEnumMemberName("analytics")] Analytics,
-    [JsonStringEnumMemberName("externalApi")] ExternalApi
+    [JsonStringEnumMemberName("externalApi")] ExternalApi,
+    /// <summary>Monitoring, CI, secrets...: drawn on the diagram, left out of the simulation</summary>
+    [JsonStringEnumMemberName("supportTool")] SupportTool
 }

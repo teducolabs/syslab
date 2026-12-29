@@ -1055,6 +1055,14 @@
           "headline": true
         }
       ]
+    },
+    {
+      "id": "supportTool",
+      "label": "Support tool",
+      "role": "support",
+      "legacyCategory": "Middleware",
+      "icon": "Gauge",
+      "params": []
     }
   ]
 }

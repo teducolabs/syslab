@@ -1,6 +1,6 @@
-import { getKind } from '../catalog';
+import { getKind, isSimulatedKind } from '../catalog';
 import { SimulationEngine, TICK_SECONDS } from '../simulation/engine';
-import type { LoadProfileId, SimGraph } from '../simulation/types';
+import type { LoadProfileId, SimGraph, SimNodeInput } from '../simulation/types';
 import { componentOf, kindLabel, type Diagram, type DiagramNode } from './model';
 import { resolveEdgeParams } from '../catalog/edgeParams';
 
@@ -101,10 +101,14 @@ export interface RunSummary {
   costPerMonth: number;
 }
 
+/** Support tools and their wires are left out, as in buildSimGraph */
 export function diagramToSimGraph(diagram: Diagram): SimGraph {
-  const ids = new Set(diagram.nodes.map((n) => n.id));
+  const nodes = diagram.nodes.flatMap<SimNodeInput>(({ id, kind, label, params, zone }) =>
+    isSimulatedKind(kind) ? [{ id, kind, label, params, ...(zone ? { zone } : {}) }] : [],
+  );
+  const ids = new Set(nodes.map((n) => n.id));
   return {
-    nodes: diagram.nodes.map((n) => ({ id: n.id, kind: n.kind, label: n.label, params: n.params, ...(n.zone ? { zone: n.zone } : {}) })),
+    nodes,
     edges: diagram.edges
       .filter((e) => ids.has(e.source) && ids.has(e.target) && e.source !== e.target)
       .map((e) => ({ id: e.id, source: e.source, target: e.target, ...resolveEdgeParams(e) })),

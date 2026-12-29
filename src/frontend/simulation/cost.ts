@@ -7,7 +7,7 @@
 // use the traffic the node receives right now, extrapolated to a 30-day month.
 // ============================================
 
-import type { ComponentKindId, ParamValues } from '../catalog/types';
+import type { ParamValues, SimulatedKindId } from '../catalog/types';
 
 /** Seconds in a 30-day month */
 export const SECONDS_PER_MONTH = 30 * 24 * 3600;
@@ -62,7 +62,7 @@ export interface NodeCost {
 const perMillion = (rps: number, price: number) => ((rps * SECONDS_PER_MONTH) / 1e6) * price;
 const machine = (p: ParamValues) => p.vcpu * PRICES.vcpuMonth + p.ramGb * PRICES.ramGbMonth;
 
-export function nodeCost(kind: ComponentKindId, p: ParamValues, usage: CostUsage): NodeCost {
+export function nodeCost(kind: SimulatedKindId, p: ParamValues, usage: CostUsage): NodeCost {
   const rps = Math.max(0, usage.inRps);
   switch (kind) {
     case 'trafficSource':
