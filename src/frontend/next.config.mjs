@@ -11,5 +11,7 @@ export default {
   // Every page is a folder with an index.html, which keeps the public URLs ending in "/"
   trailingSlash: true,
   turbopack: { root: src },
-  experimental: { globalNotFound: true },
+  // Agent instructions live in AGENTS.md at the repository root; stop `next dev` recreating one here
+  agentRules: false,
+  experimental: { globalNotFound: true, agentUpgrade: false },
 };
