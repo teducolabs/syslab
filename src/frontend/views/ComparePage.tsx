@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import ReactFlow, { Background, BackgroundVariant, Handle, Position, ReactFlowProvider, type Edge, type Node, type NodeProps } from 'reactflow';
 import { ArrowLeft, ArrowRight, Loader2, Play } from 'lucide-react';
 import { scenarioApi, type ScenarioDto } from '../services/api';
@@ -168,7 +169,7 @@ const SIM_SECONDS = 60;
 /** Compare two versions: side-by-side diagrams, list of differences, simulate both with the same scenario and seed */
 export const ComparePage: React.FC = () => {
   useDocumentTitle('Compare versions');
-  const [searchParams] = useSearchParams();
+  const searchParams = useSearchParams();
   const ids = [searchParams.get('scenario1'), searchParams.get('scenario2')];
   const [versions, setVersions] = useState<[ScenarioDto, ScenarioDto] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -221,7 +222,7 @@ export const ComparePage: React.FC = () => {
         <div className="bg-white border border-border rounded-2xl p-6 text-center max-w-sm">
           <p className="text-[15px] font-semibold text-ink">Cannot compare</p>
           <p className="text-[13px] text-muted mt-1">{error}</p>
-          <Link to="/projects" className="inline-block mt-4 h-9 leading-9 px-4 rounded-lg bg-primary text-white text-[13px] font-semibold">
+          <Link href="/projects" className="inline-block mt-4 h-9 leading-9 px-4 rounded-lg bg-primary text-white text-[13px] font-semibold">
             Back to projects
           </Link>
         </div>
@@ -243,7 +244,7 @@ export const ComparePage: React.FC = () => {
     <div className="flex-1 overflow-y-auto bg-canvas">
       <div className="max-w-7xl mx-auto px-6 py-6 space-y-5">
         <div className="flex items-center gap-3">
-          <Link to={`/editor?id=${a.diagramId}`} className="p-1.5 rounded-lg text-muted hover:text-ink hover:bg-white" title="Back to editor">
+          <Link href={`/editor?id=${a.diagramId}`} className="p-1.5 rounded-lg text-muted hover:text-ink hover:bg-white" title="Back to editor">
             <ArrowLeft className="w-5 h-5" />
           </Link>
           <div>

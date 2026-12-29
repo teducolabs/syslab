@@ -19,7 +19,7 @@ p50/p95/p99, errors, crashes, and auto-restarts. It includes load scenarios, fau
 | `stores/` | `useDiagramStore` (diagram), `useLiveSimStore` (simulation, injected faults, templates), `useDocumentStore` (which diagram is open, saving, drafts) |
 | `components/editor/` | Light-themed editor: canvas, logo nodes, routed wires, library, properties panel, control bar, charts, dialogs |
 | `templates/` | 12 sample architectures with incident scenarios and lessons (`tedushop`, `flash-sale` and `retry-storm` match the TEDU-70 course labs) |
-| `pages/` | Landing (public home), Editor (full screen), Projects, Compare, Settings |
+| `app/`, `views/` | Landing (public home), Editor (full screen), Projects, Compare, Settings |
 
 ### Editor
 
@@ -69,9 +69,9 @@ bottlenecks incorrectly; the new frontend engine replaces it completely.
 ## Shared data
 
 `src/shared/catalog/` is the single source of truth for kinds and the catalog:
-- the frontend imports it directly (Vite `fs.allow`),
+- the frontend imports it directly (`turbopack.root` in `next.config.mjs`),
 - the backend has a `ComponentKind` enum matching each value, verified by tests.
 
 ## Tech stack
 
-React 19, Vite 6, React Flow 11, Zustand 5, Recharts 3, Tailwind (CDN), Vitest · .NET 10, EF Core 10, Npgsql, MediatR, xUnit, FluentAssertions.
+React 19, Next.js 16 (static export), React Flow 11, Zustand 5, Recharts 3, Tailwind (CDN), Vitest · .NET 10, EF Core 10, Npgsql, MediatR, xUnit, FluentAssertions.

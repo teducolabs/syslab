@@ -5,7 +5,7 @@ Brand name, tagline, URL and logo paths live in `config/brand.ts`; see [docs/BRA
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000  (API: VITE_API_BASE_URL from .env.development / .env.production)
+npm run dev        # http://localhost:3000  (API: NEXT_PUBLIC_API_BASE_URL from .env.development / .env.production)
 npm test           # vitest: engine, templates, catalog, compare, wire routing, diagram text
 npm run build
 ```

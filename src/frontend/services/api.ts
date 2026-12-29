@@ -4,7 +4,7 @@
  */
 import { getConsent, getGuestId } from './localStore';
 
-export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5209';
+export const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:5209';
 
 /** Fetch wrapper: JSON, guest id header, readable errors (including 429 "try again in …" from the rate limiter) */
 export async function fetchAPI<T>(endpoint: string, options: RequestInit = {}): Promise<T> {

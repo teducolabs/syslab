@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
 import { Clock, GitBranch, GitCompare, RotateCcw } from 'lucide-react';
 import { scenarioApi, type ScenarioDto } from '../../services/api';
 import { parseDiagram } from '../../diagram/model';
@@ -12,7 +12,7 @@ const formatDate = (value: string) =>
 
 /** Version list: restore to the canvas or pick two versions to compare */
 export const VersionHistoryDialog: React.FC<{ diagramId: string; onClose: () => void }> = ({ diagramId, onClose }) => {
-  const navigate = useNavigate();
+  const router = useRouter();
   const restore = useDocumentStore((s) => s.restore);
   const [versions, setVersions] = useState<ScenarioDto[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -46,7 +46,7 @@ export const VersionHistoryDialog: React.FC<{ diagramId: string; onClose: () => 
       const ty = versions?.find((v) => v.id === y)?.createdAt ?? '';
       return tx.localeCompare(ty);
     });
-    navigate(`/compare?scenario1=${a}&scenario2=${b}`);
+    router.push(`/compare?scenario1=${a}&scenario2=${b}`);
   };
 
   return (

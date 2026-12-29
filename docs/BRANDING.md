@@ -57,9 +57,9 @@ On light surfaces the wordmark is rendered as text by `BrandWordmark` (`componen
 | `hooks/useDocumentTitle.ts` | Per-page tab titles: `Projects · SysLab` | – |
 | `seo/pages.ts`, `seo/landingCopy.ts` | Title, description, canonical, hreflang, Open Graph, Twitter and JSON-LD of every public page | `config/brand.ts` |
 | `tailwind.config.js` | Tailwind tokens | `config/brand.ts` |
-| `index.html` | Default `<title>`, favicons, theme colour | `config/brand.ts` (HTML cannot import TS) |
+| `components/RootDocument.tsx` | Default `<title>`, favicons, theme colour | `config/brand.ts` |
 | `public/site.webmanifest` | Name, short name, colours, icons | `config/brand.ts` |
-| `.env.development` / `.env.production` | `VITE_PUBLIC_SITE_URL` (canonical and Open Graph URLs) | – |
+| `.env.development` / `.env.production` | `NEXT_PUBLIC_SITE_URL` (canonical and Open Graph URLs) | – |
 
 ## Names that intentionally did not change
 

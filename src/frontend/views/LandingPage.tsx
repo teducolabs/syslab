@@ -1,5 +1,8 @@
+'use client';
+
 import React, { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import {
   Activity,
   ArrowRight,
@@ -26,7 +29,7 @@ const FEATURE_ICONS = [Boxes, Activity, GitCompare, ShieldCheck];
 export const LandingPage: React.FC<{ locale: Locale }> = ({ locale }) => {
   const copy = LANDING[locale];
   const otherLocale: Locale = locale === 'en' ? 'zh' : 'en';
-  const navigate = useNavigate();
+  const router = useRouter();
   const [projectCount, setProjectCount] = useState(0);
 
   useEffect(() => {
@@ -44,7 +47,7 @@ export const LandingPage: React.FC<{ locale: Locale }> = ({ locale }) => {
       {/* Hero */}
       <section className="bg-brand-navy text-white">
         <header className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-          <Link to={homePath(locale)} className="flex items-center gap-2" aria-label={BRAND.name}>
+          <Link href={homePath(locale)} className="flex items-center gap-2" aria-label={BRAND.name}>
             <BrandMark />
             <span className="text-[15px] font-bold tracking-tight">
               Sys<span className="text-brand-cyan">Lab</span>
@@ -57,10 +60,10 @@ export const LandingPage: React.FC<{ locale: Locale }> = ({ locale }) => {
             <a href="#privacy" className="hidden sm:inline-flex h-8 items-center px-3 rounded-lg text-[13px] font-medium text-slate-300 hover:text-white hover:bg-white/10">
               {copy.nav.privacy}
             </a>
-            <Link to="/projects" className="h-8 inline-flex items-center px-3 rounded-lg text-[13px] font-medium text-slate-300 hover:text-white hover:bg-white/10">
+            <Link href="/projects" className="h-8 inline-flex items-center px-3 rounded-lg text-[13px] font-medium text-slate-300 hover:text-white hover:bg-white/10">
               {copy.nav.projects}
             </Link>
-            <Link to={homePath(otherLocale)} lang={copy.switchLanguage.lang} className="h-8 inline-flex items-center px-3 rounded-lg text-[13px] font-medium text-slate-300 hover:text-white hover:bg-white/10">
+            <Link href={homePath(otherLocale)} lang={copy.switchLanguage.lang} className="h-8 inline-flex items-center px-3 rounded-lg text-[13px] font-medium text-slate-300 hover:text-white hover:bg-white/10">
               {copy.switchLanguage.label}
             </Link>
             <a
@@ -97,7 +100,7 @@ export const LandingPage: React.FC<{ locale: Locale }> = ({ locale }) => {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"
-              onClick={() => navigate('/editor')}
+              onClick={() => router.push('/editor')}
               className="h-11 inline-flex items-center gap-2 px-5 rounded-xl bg-primary text-white text-[14px] font-semibold hover:bg-primary-hover shadow-lg shadow-blue-900/30"
             >
               <Play className="w-4 h-4" />
@@ -105,7 +108,7 @@ export const LandingPage: React.FC<{ locale: Locale }> = ({ locale }) => {
             </button>
             <button
               type="button"
-              onClick={() => navigate('/projects')}
+              onClick={() => router.push('/projects')}
               className="h-11 inline-flex items-center gap-2 px-5 rounded-xl border border-white/20 text-white text-[14px] font-semibold hover:bg-white/10"
             >
               <FolderOpen className="w-4 h-4" />
@@ -164,10 +167,10 @@ export const LandingPage: React.FC<{ locale: Locale }> = ({ locale }) => {
                 </div>
                 <p className="text-[12px] text-muted mt-1 line-clamp-2">{text.description}</p>
                 <div className="mt-auto pt-3 flex items-center justify-between gap-2 text-[12px] font-semibold">
-                  <Link to={`/editor?template=${template.id}`} rel="nofollow" className="inline-flex items-center gap-1 text-primary hover:underline">
+                  <Link href={`/editor?template=${template.id}`} rel="nofollow" className="inline-flex items-center gap-1 text-primary hover:underline">
                     {copy.tryIt} <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
-                  <Link to={templatePath(locale, template.id)} className="text-muted hover:text-ink hover:underline" aria-label={`${copy.readLesson}: ${text.title}`}>
+                  <Link href={templatePath(locale, template.id)} className="text-muted hover:text-ink hover:underline" aria-label={`${copy.readLesson}: ${text.title}`}>
                     {copy.readLesson}
                   </Link>
                 </div>
@@ -233,7 +236,7 @@ export const LandingPage: React.FC<{ locale: Locale }> = ({ locale }) => {
         <div className="mt-8 text-center">
           <button
             type="button"
-            onClick={() => navigate('/editor')}
+            onClick={() => router.push('/editor')}
             className="h-11 inline-flex items-center gap-2 px-5 rounded-xl bg-primary text-white text-[14px] font-semibold hover:bg-primary-hover"
           >
             <Play className="w-4 h-4" />

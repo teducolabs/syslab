@@ -3,6 +3,8 @@
 **/obj
 **/node_modules
 **/dist
+**/.next
+**/out
 **/.vs
 **/.vscode
 **/*.user

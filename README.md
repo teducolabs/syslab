@@ -39,7 +39,7 @@ latency, errors, crashes and auto-restarts.
 
 | Layer | Stack |
 |---|---|
-| Frontend | React 19, TypeScript, Vite 6, React Flow 11, Zustand 5, Recharts 3, Tailwind (CDN), Vitest |
+| Frontend | React 19, TypeScript, Next.js 16 (static export), React Flow 11, Zustand 5, Recharts 3, Tailwind (CDN), Vitest |
 | Backend | .NET 10 Minimal API, Clean Architecture, MediatR, EF Core 10 + Npgsql, Redis (rate limiting), xUnit |
 | Database | PostgreSQL (diagram content stored as `jsonb`) |
 | CI/CD | GitHub Actions, self-hosted runner on the production server, Ansible-managed nginx + systemd |
@@ -102,8 +102,8 @@ npm install
 npm run dev          # http://localhost:3000
 ```
 
-The API base URL comes from `VITE_API_BASE_URL` (`.env.development` points at `http://localhost:5209`).
-`VITE_PUBLIC_SITE_URL` is the site's own public origin, used for canonical and Open Graph URLs
+The API base URL comes from `NEXT_PUBLIC_API_BASE_URL` (`.env.development` points at `http://localhost:5209`).
+`NEXT_PUBLIC_SITE_URL` is the site's own public origin, used for canonical and Open Graph URLs
 (`http://localhost:3000` in development, `https://syslab.tedu.com.vn` in production).
 There is no sign-in. The home page is public; opening the playground gives the browser an anonymous guest id (in `localStorage`) that owns its projects on the server.
 
@@ -118,7 +118,7 @@ cd src/frontend && npm test && npx tsc --noEmit
 
 | App | URL | Workflow |
 |---|---|---|
-| Frontend (static SPA) | https://syslab.tedu.com.vn | `.github/workflows/deploy-syslab-web.yml` |
+| Frontend (static files) | https://syslab.tedu.com.vn | `.github/workflows/deploy-syslab-web.yml` |
 | API | https://api-syslab.tedu.com.vn | `.github/workflows/deploy-syslab-api.yml` |
 
 - **No automatic CI.** Pull requests and feature branches do not trigger any workflow.
@@ -130,7 +130,7 @@ cd src/frontend && npm test && npx tsc --noEmit
   Ansible repository. Runtime secrets reach the API as environment variables; none are stored in this repository
   or in GitHub.
 - **Optional GitHub secrets**: `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` for build/approval/deploy notifications.
-  **Optional repository variables**: `VITE_API_BASE_URL` and `VITE_PUBLIC_SITE_URL` to override the API URL and the
+  **Optional repository variables**: `NEXT_PUBLIC_API_BASE_URL` and `NEXT_PUBLIC_SITE_URL` to override the API URL and the
   public site URL baked into the frontend build.
 - **CORS**: the API reads its allowed origins from `Cors:AllowedOrigins` (comma-separated, in `appsettings.json`);
   override it on the server with the `Cors__AllowedOrigins` environment variable.

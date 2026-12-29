@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
 import { Boxes, Clock, FileEdit, Loader2, Plus, Search, Trash2 } from 'lucide-react';
 import { diagramApi, type DiagramDto } from '../services/api';
 import { parseDiagram } from '../diagram/model';
@@ -73,7 +73,7 @@ const ProjectCard: React.FC<{ diagram: DiagramDto; onOpen: () => void; onDelete:
 /** Saved diagrams list + shortcuts to create a new one or open a template */
 export const ProjectListPage: React.FC = () => {
   useDocumentTitle('Projects');
-  const navigate = useNavigate();
+  const router = useRouter();
   const [diagrams, setDiagrams] = useState<DiagramDto[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [search, setSearch] = useState('');
@@ -126,7 +126,7 @@ export const ProjectListPage: React.FC = () => {
             </div>
             <button
               type="button"
-              onClick={() => navigate('/editor?new=1')}
+              onClick={() => router.push('/editor?new=1')}
               className="h-9 inline-flex items-center gap-1.5 px-3.5 rounded-lg bg-primary text-white text-[13px] font-semibold hover:bg-primary-hover"
             >
               <Plus className="w-4 h-4" />
@@ -152,14 +152,14 @@ export const ProjectListPage: React.FC = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               <button
                 type="button"
-                onClick={() => navigate('/editor?draft=1')}
+                onClick={() => router.push('/editor?draft=1')}
                 className="border border-dashed border-gray-300 rounded-2xl p-4 flex flex-col items-center justify-center gap-2 text-muted hover:text-primary hover:border-primary hover:bg-blue-50/40 transition-colors min-h-[150px]"
               >
                 <FileEdit className="w-5 h-5" />
                 <span className="text-[13px] font-medium">Continue local draft</span>
               </button>
               {visible.map((diagram) => (
-                <ProjectCard key={diagram.id} diagram={diagram} onOpen={() => navigate(`/editor?id=${diagram.id}`)} onDelete={() => remove(diagram)} />
+                <ProjectCard key={diagram.id} diagram={diagram} onOpen={() => router.push(`/editor?id=${diagram.id}`)} onDelete={() => remove(diagram)} />
               ))}
             </div>
             {diagrams.length > 0 && visible.length === 0 && <p className="text-center text-[13px] text-muted py-8">No projects match “{search}”.</p>}
@@ -174,7 +174,7 @@ export const ProjectListPage: React.FC = () => {
               <button
                 key={template.id}
                 type="button"
-                onClick={() => navigate(`/editor?template=${template.id}`)}
+                onClick={() => router.push(`/editor?template=${template.id}`)}
                 className="text-left bg-white border border-border rounded-xl p-3 hover:border-gray-300 hover:shadow-float transition-all"
               >
                 <div className="flex items-center justify-between gap-2">

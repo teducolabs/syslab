@@ -2,7 +2,7 @@
 
 | | Value |
 |---|---|
-| Frontend | `https://syslab.tedu.com.vn`: static SPA |
+| Frontend | `https://syslab.tedu.com.vn`: static files (Next.js export) |
 | API | `https://api-syslab.tedu.com.vn`: ASP.NET Core service (applies EF Core migrations on startup) |
 | Data | PostgreSQL; Redis for rate-limit counters (keys under `syslab:rl:`, all expiring) |
 | Workflows | `.github/workflows/deploy-syslab-api.yml`, `deploy-syslab-web.yml` |
@@ -72,8 +72,8 @@ Run once. `OWNER/REPO` is this repository; the reviewer is your GitHub user.
    Never approve a workflow run from a fork without reading its changes to `.github/`: a modified workflow could
    target the self-hosted runner.
 
-3. **Optional:** secrets `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`; variables `VITE_API_BASE_URL`,
-   `VITE_PUBLIC_SITE_URL` (unset means the values in `.env.production`).
+3. **Optional:** secrets `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`; variables `NEXT_PUBLIC_API_BASE_URL`,
+   `NEXT_PUBLIC_SITE_URL` (unset means the values in `.env.production`).
 
 4. **Optional, recommended:** protect `master` (no force pushes or deletion), so that only you can change the
    workflow files that the deploy job runs.
@@ -93,11 +93,13 @@ Run once. `OWNER/REPO` is this repository; the reviewer is your GitHub user.
 
 - **CORS:** `Cors:AllowedOrigins` in `appsettings.json` (localhost dev servers + `https://syslab.tedu.com.vn`);
   override with the `Cors__AllowedOrigins` environment variable.
-- **API URL in the frontend build:** `VITE_API_BASE_URL` in `.env.production` or the repository variable.
-- **Canonical / Open Graph URLs:** `VITE_PUBLIC_SITE_URL` in `.env.production` or the repository variable.
-- **SEO:** `npm run build` prerenders the public pages (`/`, `/zh/`, `/templates/<id>/`, `/zh/templates/<id>/`) and
-  writes `sitemap.xml` and `robots.txt`. The web server must serve a folder's `index.html`
-  (`try_files $uri $uri/ /index.html` in nginx). Chinese template text lives in `src/frontend/seo/templates.zh.ts`;
+- **API URL in the frontend build:** `NEXT_PUBLIC_API_BASE_URL` in `.env.production` or the repository variable.
+- **Canonical / Open Graph URLs:** `NEXT_PUBLIC_SITE_URL` in `.env.production` or the repository variable.
+- **SEO:** `npm run build` is a Next.js static export to `src/frontend/out`: the public pages (`/`, `/zh/`,
+  `/templates/<id>/`, `/zh/templates/<id>/`), `sitemap.xml`, `robots.txt` and `404.html`. The web server must serve a
+  folder's `index.html` and answer unknown paths with `404.html` (in nginx: `error_page 404 /404.html;` and
+  `try_files $uri $uri/ =404;`). Hashed files live under `/_next/static/` and can be cached as immutable.
+  Chinese template text lives in `src/frontend/seo/templates.zh.ts`;
   a test fails when a template has no translation.
 - **Redis:** `ConnectionStrings__Redis`, StackExchange.Redis syntax (`host:port,password=…,abortConnect=false`, not
   a `redis://` URI). Required in Production: the API refuses to start without it. Limits: `RateLimiting__…`,

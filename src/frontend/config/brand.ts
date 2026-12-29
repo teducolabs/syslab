@@ -1,11 +1,11 @@
 /**
  * Single source of truth for SysLab brand identity in the frontend.
- * index.html and public/site.webmanifest cannot import this module: keep them in step when a value changes
+ * public/site.webmanifest cannot import this module: keep it in step when a value changes
  * (see docs/BRANDING.md).
  */
 
-/** Public site URL without a trailing slash. Set per environment via VITE_PUBLIC_SITE_URL. */
-const siteUrl = (import.meta.env.VITE_PUBLIC_SITE_URL || 'https://syslab.tedu.com.vn').replace(/\/+$/, '');
+/** Public site URL without a trailing slash. Set per environment via NEXT_PUBLIC_SITE_URL. */
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://syslab.tedu.com.vn').replace(/\/+$/, '');
 
 export const BRAND = {
   name: 'SysLab',

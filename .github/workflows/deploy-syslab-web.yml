@@ -1,9 +1,9 @@
 # =============================================================================
-# Deploy SysLab web (https://syslab.tedu.com.vn): static React/Vite SPA
+# Deploy SysLab web (https://syslab.tedu.com.vn): static Next.js export
 # -----------------------------------------------------------------------------
 # 1. build   – GitHub-hosted runner: install, type-check, test, build, zip. No secrets.
 #              The API URL and public site URL are baked in at build time from the
-#              repository variables VITE_API_BASE_URL / VITE_PUBLIC_SITE_URL when
+#              repository variables NEXT_PUBLIC_API_BASE_URL / NEXT_PUBLIC_SITE_URL when
 #              set, otherwise from .env.production.
 # 2. deploy  – waits for a reviewer to approve the `production` environment, then
 #              runs on the dedicated self-hosted runner `syslab-deploy` and hands the
@@ -55,24 +55,24 @@ jobs:
         run: npm ci
 
       - name: Type-check
-        run: npx tsc --noEmit
+        run: npm run typecheck
 
       - name: Test
         run: npm test
 
       - name: Build and package
         env:
-          VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
-          VITE_PUBLIC_SITE_URL: ${{ vars.VITE_PUBLIC_SITE_URL }}
+          NEXT_PUBLIC_API_BASE_URL: ${{ vars.NEXT_PUBLIC_API_BASE_URL || vars.VITE_API_BASE_URL }}
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || vars.VITE_PUBLIC_SITE_URL }}
         run: |
           set -e
-          # Empty repository variable => Vite falls back to .env.production
-          [ -n "${VITE_API_BASE_URL}" ] || unset VITE_API_BASE_URL
-          [ -n "${VITE_PUBLIC_SITE_URL}" ] || unset VITE_PUBLIC_SITE_URL
+          # Empty repository variable => Next.js falls back to .env.production
+          [ -n "${NEXT_PUBLIC_API_BASE_URL}" ] || unset NEXT_PUBLIC_API_BASE_URL
+          [ -n "${NEXT_PUBLIC_SITE_URL}" ] || unset NEXT_PUBLIC_SITE_URL
           npm run build
-          rm -f dist/web.config
-          test -f dist/index.html
-          (cd dist && zip -r -q "../${APP}.zip" .)
+          rm -f out/web.config
+          test -f out/index.html
+          (cd out && zip -r -q "../${APP}.zip" .)
 
       - uses: actions/upload-artifact@v4
         with:

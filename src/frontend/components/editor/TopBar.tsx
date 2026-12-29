@@ -1,5 +1,6 @@
 import React, { useCallback, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import {
   Bell,
   Camera,
@@ -44,7 +45,7 @@ export const SimBar: React.FC<{ onExportPng: () => void; onShowEvents: () => voi
 
   return (
     <div className="flex items-center gap-1 min-w-0">
-      <Link to="/projects" className="flex items-center gap-2 pl-1.5 pr-2" title="All projects" aria-label={`${BRAND.name} – all projects`}>
+      <Link href="/projects" className="flex items-center gap-2 pl-1.5 pr-2" title="All projects" aria-label={`${BRAND.name} – all projects`}>
         <BrandMark />
         <BrandWordmark className="text-[14px] hidden xl:inline" />
       </Link>
@@ -166,7 +167,7 @@ const MenuItem: React.FC<{ icon: React.ReactNode; label: string; hint?: string; 
 
 /** Right side of the header: diagram name, save status, Save, more menu, settings */
 export const ProjectBar: React.FC<ProjectActions> = (actions) => {
-  const navigate = useNavigate();
+  const router = useRouter();
   const name = useDocumentStore((s) => s.name);
   const diagramId = useDocumentStore((s) => s.diagramId);
   const saving = useDocumentStore((s) => s.saving);
@@ -182,7 +183,7 @@ export const ProjectBar: React.FC<ProjectActions> = (actions) => {
 
   return (
     <div className="flex items-center gap-1 min-w-0">
-      <IconButton label="All projects" onClick={() => navigate('/projects')}>
+      <IconButton label="All projects" onClick={() => router.push('/projects')}>
         <FolderOpen className="w-4 h-4" />
       </IconButton>
       <div className="flex items-center gap-1.5 px-1.5 min-w-0">
@@ -241,7 +242,7 @@ export const ProjectBar: React.FC<ProjectActions> = (actions) => {
           </Popover>
         )}
       </div>
-      <IconButton label="Settings" onClick={() => navigate('/settings')}>
+      <IconButton label="Settings" onClick={() => router.push('/settings')}>
         <Settings className="w-4 h-4" />
       </IconButton>
     </div>

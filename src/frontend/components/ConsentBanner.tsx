@@ -1,5 +1,7 @@
-import React, { useSyncExternalStore } from 'react';
-import { useLocation } from 'react-router-dom';
+'use client';
+
+import React, { useEffect, useState, useSyncExternalStore } from 'react';
+import { usePathname } from 'next/navigation';
 import { Cookie } from 'lucide-react';
 import {
   getAnalyticsConsent,
@@ -57,9 +59,12 @@ const primary = 'h-9 px-3.5 rounded-lg bg-primary text-white text-[13px] font-se
 export const ConsentBanner: React.FC = () => {
   const consent = useConsent();
   const analytics = useAnalyticsConsent();
-  const { pathname } = useLocation();
+  const pathname = usePathname();
+  // The prerendered HTML cannot know the visitor's earlier answer: show nothing until mounted
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
   const storageAnswered = consent !== null;
-  if (storageAnswered && analytics !== null) return null;
+  if (!mounted || (storageAnswered && analytics !== null)) return null;
 
   const locale: Locale = /^\/zh(\/|$)/.test(pathname) ? 'zh' : 'en';
   const copy = COPY[locale];

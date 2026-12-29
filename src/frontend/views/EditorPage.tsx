@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { ReactFlowProvider } from 'reactflow';
 import { Loader2, MousePointerClick } from 'lucide-react';
 import { EditorCanvas } from '../components/editor/EditorCanvas';
@@ -22,6 +22,12 @@ import { findTemplate } from '../templates/templates';
 import { ensureGuest, getConsent, getLastOpened, LAST_OPENED_DRAFT } from '../services/localStore';
 import { diagramApi } from '../services/api';
 import { exportCanvasToPng } from '../utils/exportCanvas';
+import { validateCatalog } from '../catalog';
+
+if (process.env.NODE_ENV === 'development') {
+  const catalogErrors = validateCatalog();
+  if (catalogErrors.length > 0) console.error('[catalog] Inconsistent catalog data:', catalogErrors);
+}
 
 type DialogId = 'save' | 'version' | 'history' | null;
 
@@ -47,8 +53,8 @@ const requestFitView = () => useLiveSimStore.setState((s) => ({ viewRequest: s.v
 const EditorLayout: React.FC = () => {
   const diagramName = useDocumentStore((s) => s.name);
   useDocumentTitle(diagramName || 'Editor');
-  const [searchParams] = useSearchParams();
-  const navigate = useNavigate();
+  const searchParams = useSearchParams();
+  const router = useRouter();
   const idParam = searchParams.get('id');
   const isNew = searchParams.has('new');
   const isDraft = searchParams.has('draft');
@@ -87,7 +93,7 @@ const EditorLayout: React.FC = () => {
       }
       requestFitView();
       skipNextOpen.current = true;
-      navigate('/editor', { replace: true });
+      router.replace('/editor');
       return;
     }
     if (skipNextOpen.current) {
@@ -102,7 +108,7 @@ const EditorLayout: React.FC = () => {
         let cancelled = false;
         diagramApi
           .getById(last)
-          .then(() => !cancelled && navigate(`/editor?id=${last}`, { replace: true }))
+          .then(() => !cancelled && router.replace(`/editor?id=${last}`))
           .catch(() => {
             if (cancelled) return;
             doc.openScratch();
@@ -116,7 +122,7 @@ const EditorLayout: React.FC = () => {
     }
     const open = idParam ? doc.openFromApi(idParam) : Promise.resolve(doc.openScratch());
     open.then(requestFitView);
-  }, [idParam, isNew, isDraft, templateParam, navigate]);
+  }, [idParam, isNew, isDraft, templateParam, router]);
 
   const save = useCallback(async () => {
     if (!useDocumentStore.getState().diagramId) {
@@ -138,7 +144,7 @@ const EditorLayout: React.FC = () => {
         ? `“${name}” saved to your projects`
         : `“${name}” saved for this session. Accept storage in Settings to keep it after you close the tab.`,
     );
-    navigate(`/editor?id=${id}`, { replace: true });
+    router.replace(`/editor?id=${id}`);
   };
 
   const exportPng = async () => {
@@ -231,7 +237,7 @@ const EditorLayout: React.FC = () => {
             <div className="bg-white border border-border rounded-2xl shadow-float p-6 text-center max-w-sm">
               <p className="text-[15px] font-semibold text-ink">Could not open this diagram</p>
               <p className="text-[13px] text-muted mt-1">{loadError}</p>
-              <button type="button" onClick={() => navigate('/projects')} className="mt-4 h-9 px-4 rounded-lg bg-primary text-white text-[13px] font-semibold">
+              <button type="button" onClick={() => router.push('/projects')} className="mt-4 h-9 px-4 rounded-lg bg-primary text-white text-[13px] font-semibold">
                 Back to projects
               </button>
             </div>

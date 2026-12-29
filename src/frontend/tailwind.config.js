@@ -2,11 +2,11 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const root = path.dirname(fileURLToPath(import.meta.url)).replace(/\\/g, '/');
-const sources = ['components', 'pages', 'catalog', 'diagram', 'hooks', 'services', 'simulation', 'stores', 'templates', 'utils', 'seo'];
+const sources = ['components', 'catalog', 'diagram', 'hooks', 'services', 'simulation', 'stores', 'templates', 'utils', 'seo', 'app', 'views'];
 
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: [`${root}/index.html`, `${root}/*.tsx`, ...sources.map((dir) => `${root}/${dir}/**/*.{ts,tsx}`)],
+  content: [...sources.map((dir) => `${root}/${dir}/**/*.{ts,tsx}`)],
   theme: {
     extend: {
       colors: {

@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { BRAND } from '../config/brand';
 import { LANDING } from './landingCopy';
 import { HTML_LANG, homePath, LOCALES, OG_LOCALE, templatePath, type Locale } from './locales';
@@ -80,35 +81,23 @@ const trim = (path: string) => path.replace(/\/+$/, '');
 
 export const findPage = (pathname: string): PublicPage | undefined => PUBLIC_PAGES.find((p) => trim(p.path) === trim(pathname));
 
-export interface HeadTag {
-  tag: 'meta' | 'link' | 'script';
-  attrs: Record<string, string>;
-  content?: string;
-}
-
-/** Everything a public page puts in <head> besides <title>: used by the prerender and by client-side navigation */
-export const headTags = (page: PublicPage): HeadTag[] => {
-  const meta = (key: 'name' | 'property', id: string, content: string): HeadTag => ({ tag: 'meta', attrs: { [key]: id, content } });
-  const alternate = (hreflang: string, path: string): HeadTag => ({ tag: 'link', attrs: { rel: 'alternate', hreflang, href: url(path) } });
+/** <head> metadata of a public page (JSON-LD is rendered by components/JsonLd.tsx) */
+export const pageMetadata = (page: PublicPage): Metadata => {
   const image = url('/brand/og-image.png');
-  return [
-    meta('name', 'description', page.description),
-    { tag: 'link', attrs: { rel: 'canonical', href: url(page.path) } },
-    ...LOCALES.map((l) => alternate(HTML_LANG[l], page.alternates[l])),
-    alternate('x-default', page.alternates.en),
-    meta('property', 'og:type', 'website'),
-    meta('property', 'og:site_name', BRAND.fullName),
-    meta('property', 'og:locale', OG_LOCALE[page.locale]),
-    meta('property', 'og:title', page.title),
-    meta('property', 'og:description', page.description),
-    meta('property', 'og:url', url(page.path)),
-    meta('property', 'og:image', image),
-    meta('property', 'og:image:width', '1200'),
-    meta('property', 'og:image:height', '630'),
-    meta('name', 'twitter:card', 'summary_large_image'),
-    meta('name', 'twitter:title', page.title),
-    meta('name', 'twitter:description', page.description),
-    meta('name', 'twitter:image', image),
-    ...page.jsonLd.map((data): HeadTag => ({ tag: 'script', attrs: { type: 'application/ld+json' }, content: JSON.stringify(data) })),
-  ];
+  const languages = Object.fromEntries(LOCALES.map((l) => [HTML_LANG[l], url(page.alternates[l])]));
+  return {
+    title: page.title,
+    description: page.description,
+    alternates: { canonical: url(page.path), languages: { ...languages, 'x-default': url(page.alternates.en) } },
+    openGraph: {
+      type: 'website',
+      siteName: BRAND.fullName,
+      locale: OG_LOCALE[page.locale],
+      title: page.title,
+      description: page.description,
+      url: url(page.path),
+      images: [{ url: image, width: 1200, height: 630 }],
+    },
+    twitter: { card: 'summary_large_image', title: page.title, description: page.description, images: [image] },
+  };
 };

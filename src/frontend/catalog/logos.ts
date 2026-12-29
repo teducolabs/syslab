@@ -4,14 +4,13 @@ import type { SimpleIcon } from 'simple-icons';
 import { getBrandIcon } from './brandIcons';
 import { getCloudIcon } from './cloudIcons';
 
-// Kept as separate files: inlining the small ones would add them all to the editor bundle
-const files = import.meta.glob('../assets/brand-logos/*.svg', { eager: true, query: '?url&no-inline', import: 'default' }) as Record<
+const files = import.meta.glob('../assets/brand-logos/*.svg', { eager: true, import: 'default' }) as Record<
   string,
-  string
+  string | { src: string }
 >;
 
 const BRAND_LOGOS: Record<string, string> = Object.fromEntries(
-  Object.entries(files).map(([path, url]) => [path.slice(path.lastIndexOf('/') + 1, -'.svg'.length), url]),
+  Object.entries(files).map(([path, url]) => [path.slice(path.lastIndexOf('/') + 1, -'.svg'.length), typeof url === 'string' ? url : url.src]),
 );
 
 export type Logo = { type: 'image'; url: string } | { type: 'glyph'; icon: SimpleIcon };
