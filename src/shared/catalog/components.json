@@ -14,6 +14,10 @@
       "label": "Open source"
     },
     {
+      "id": "kubernetes",
+      "label": "Kubernetes (K8s)"
+    },
+    {
       "id": "aws",
       "label": "AWS"
     },
@@ -334,7 +338,7 @@
       "id": "kubernetes",
       "label": "Kubernetes",
       "kind": "serverGroup",
-      "group": "openSource",
+      "group": "kubernetes",
       "section": "containers"
     },
     {
@@ -1090,7 +1094,7 @@
       "id": "istio",
       "label": "Istio (Envoy sidecar)",
       "kind": "loadBalancer",
-      "group": "openSource",
+      "group": "kubernetes",
       "section": "networking",
       "params": {
         "overheadMs": 2
@@ -1100,7 +1104,7 @@
       "id": "linkerd",
       "label": "Linkerd",
       "kind": "loadBalancer",
-      "group": "openSource",
+      "group": "kubernetes",
       "section": "networking",
       "params": {
         "overheadMs": 1
@@ -1143,7 +1147,7 @@
       "id": "coredns",
       "label": "CoreDNS",
       "kind": "dns",
-      "group": "openSource",
+      "group": "kubernetes",
       "section": "networking",
       "params": {
         "lookupMs": 5
@@ -1280,7 +1284,7 @@
       "id": "etcd",
       "label": "etcd",
       "kind": "keyValueDb",
-      "group": "openSource",
+      "group": "kubernetes",
       "section": "databases",
       "params": {
         "readMs": 2,
@@ -2357,7 +2361,7 @@
       "id": "argo-cd",
       "label": "Argo CD",
       "kind": "supportTool",
-      "group": "openSource",
+      "group": "kubernetes",
       "section": "operations"
     },
     {
@@ -2378,7 +2382,7 @@
       "id": "helm",
       "label": "Helm",
       "kind": "supportTool",
-      "group": "openSource",
+      "group": "kubernetes",
       "section": "operations"
     },
     {
@@ -3116,6 +3120,640 @@
       "label": "AWS Backup",
       "kind": "supportTool",
       "group": "aws",
+      "section": "operations"
+    },
+    {
+      "id": "k8s-pod",
+      "label": "Pod",
+      "kind": "server",
+      "group": "kubernetes",
+      "section": "containers",
+      "params": {
+        "vcpu": 1,
+        "ramGb": 1,
+        "baseMemoryMb": 256,
+        "maxQueued": 150,
+        "autoRestartSec": 10
+      }
+    },
+    {
+      "id": "k8s-deployment",
+      "label": "Deployment",
+      "kind": "serverGroup",
+      "group": "kubernetes",
+      "section": "containers",
+      "params": {
+        "instanceStartSec": 10
+      }
+    },
+    {
+      "id": "k8s-replicaset",
+      "label": "ReplicaSet",
+      "kind": "serverGroup",
+      "group": "kubernetes",
+      "section": "containers",
+      "params": {
+        "instances": 3,
+        "minInstances": 3,
+        "maxInstances": 3,
+        "instanceStartSec": 10
+      }
+    },
+    {
+      "id": "k8s-statefulset",
+      "label": "StatefulSet",
+      "kind": "serverGroup",
+      "group": "kubernetes",
+      "section": "containers",
+      "params": {
+        "instances": 3,
+        "minInstances": 3,
+        "maxInstances": 3,
+        "instanceStartSec": 30
+      }
+    },
+    {
+      "id": "k8s-daemonset",
+      "label": "DaemonSet",
+      "kind": "supportTool",
+      "group": "kubernetes",
+      "section": "containers"
+    },
+    {
+      "id": "k8s-job",
+      "label": "Job",
+      "kind": "worker",
+      "group": "kubernetes",
+      "section": "containers",
+      "params": {
+        "concurrency": 1
+      }
+    },
+    {
+      "id": "k8s-cronjob",
+      "label": "CronJob",
+      "kind": "worker",
+      "group": "kubernetes",
+      "section": "containers",
+      "params": {
+        "concurrency": 1
+      }
+    },
+    {
+      "id": "k8s-hpa",
+      "label": "HPA (Horizontal Pod Autoscaler)",
+      "kind": "supportTool",
+      "group": "kubernetes",
+      "section": "containers"
+    },
+    {
+      "id": "k8s-vpa",
+      "label": "VPA (Vertical Pod Autoscaler)",
+      "kind": "supportTool",
+      "group": "kubernetes",
+      "section": "containers"
+    },
+    {
+      "id": "k8s-namespace",
+      "label": "Namespace",
+      "kind": "supportTool",
+      "group": "kubernetes",
+      "section": "containers"
+    },
+    {
+      "id": "k8s-node",
+      "label": "Kubernetes node",
+      "kind": "supportTool",
+      "group": "kubernetes",
+      "section": "containers"
+    },
+    {
+      "id": "k8s-control-plane",
+      "label": "Control plane",
+      "kind": "supportTool",
+      "group": "kubernetes",
+      "section": "containers"
+    },
+    {
+      "id": "k8s-api-server",
+      "label": "API server (kube-apiserver)",
+      "kind": "supportTool",
+      "group": "kubernetes",
+      "section": "containers"
+    },
+    {
+      "id": "k8s-scheduler",
+      "label": "Scheduler (kube-scheduler)",
+      "kind": "supportTool",
+      "group": "kubernetes",
+      "section": "containers"
+    },
+    {
+      "id": "k8s-controller-manager",
+      "label": "Controller manager",
+      "kind": "supportTool",
+      "group": "kubernetes",
+      "section": "containers"
+    },
+    {
+      "id": "k8s-kubelet",
+      "label": "kubelet",
+      "kind": "supportTool",
+      "group": "kubernetes",
+      "section": "containers"
+    },
+    {
+      "id": "k8s-service",
+      "label": "Service",
+      "kind": "loadBalancer",
+      "group": "kubernetes",
+      "section": "networking",
+      "params": {
+        "maxConnections": 100000,
+        "overheadMs": 0.1
+      }
+    },
+    {
+      "id": "k8s-ingress",
+      "label": "Ingress",
+      "kind": "loadBalancer",
+      "group": "kubernetes",
+      "section": "networking",
+      "params": {
+        "maxConnections": 20000,
+        "overheadMs": 1
+      }
+    },
+    {
+      "id": "k8s-kube-proxy",
+      "label": "kube-proxy",
+      "kind": "supportTool",
+      "group": "kubernetes",
+      "section": "networking"
+    },
+    {
+      "id": "k8s-network-policy",
+      "label": "NetworkPolicy",
+      "kind": "supportTool",
+      "group": "kubernetes",
+      "section": "networking"
+    },
+    {
+      "id": "k8s-persistent-volume-claim",
+      "label": "PVC (PersistentVolumeClaim)",
+      "kind": "objectStorage",
+      "group": "kubernetes",
+      "section": "storage",
+      "params": {
+        "readMs": 1,
+        "writeMs": 2,
+        "maxRequestsPerSecond": 3000
+      }
+    },
+    {
+      "id": "k8s-persistent-volume",
+      "label": "PV (PersistentVolume)",
+      "kind": "supportTool",
+      "group": "kubernetes",
+      "section": "storage"
+    },
+    {
+      "id": "k8s-storage-class",
+      "label": "StorageClass",
+      "kind": "supportTool",
+      "group": "kubernetes",
+      "section": "storage"
+    },
+    {
+      "id": "k8s-configmap",
+      "label": "ConfigMap",
+      "kind": "supportTool",
+      "group": "kubernetes",
+      "section": "operations"
+    },
+    {
+      "id": "k8s-secret",
+      "label": "Secret",
+      "kind": "supportTool",
+      "group": "kubernetes",
+      "section": "operations"
+    },
+    {
+      "id": "k8s-service-account",
+      "label": "ServiceAccount",
+      "kind": "supportTool",
+      "group": "kubernetes",
+      "section": "operations"
+    },
+    {
+      "id": "docker",
+      "label": "Docker container",
+      "kind": "server",
+      "group": "kubernetes",
+      "section": "containers",
+      "params": {
+        "vcpu": 1,
+        "ramGb": 1,
+        "baseMemoryMb": 256,
+        "maxQueued": 150
+      }
+    },
+    {
+      "id": "containerd",
+      "label": "containerd",
+      "kind": "supportTool",
+      "group": "kubernetes",
+      "section": "containers"
+    },
+    {
+      "id": "k3s",
+      "label": "K3s",
+      "kind": "serverGroup",
+      "group": "kubernetes",
+      "section": "containers",
+      "params": {
+        "instanceStartSec": 10
+      }
+    },
+    {
+      "id": "openshift",
+      "label": "Red Hat OpenShift",
+      "kind": "serverGroup",
+      "group": "kubernetes",
+      "section": "containers",
+      "params": {
+        "instanceStartSec": 20
+      }
+    },
+    {
+      "id": "rancher",
+      "label": "Rancher",
+      "kind": "supportTool",
+      "group": "kubernetes",
+      "section": "containers"
+    },
+    {
+      "id": "keda",
+      "label": "KEDA",
+      "kind": "supportTool",
+      "group": "kubernetes",
+      "section": "containers"
+    },
+    {
+      "id": "karpenter",
+      "label": "Karpenter",
+      "kind": "supportTool",
+      "group": "kubernetes",
+      "section": "containers"
+    },
+    {
+      "id": "knative",
+      "label": "Knative",
+      "kind": "serverlessFunction",
+      "group": "kubernetes",
+      "section": "containers",
+      "params": {
+        "coldStartMs": 2000,
+        "idleTimeoutSec": 60
+      }
+    },
+    {
+      "id": "cilium",
+      "label": "Cilium",
+      "kind": "supportTool",
+      "group": "kubernetes",
+      "section": "networking"
+    },
+    {
+      "id": "calico",
+      "label": "Calico",
+      "kind": "supportTool",
+      "group": "kubernetes",
+      "section": "networking"
+    },
+    {
+      "id": "dapr",
+      "label": "Dapr sidecar",
+      "kind": "loadBalancer",
+      "group": "kubernetes",
+      "section": "networking",
+      "params": {
+        "overheadMs": 1
+      }
+    },
+    {
+      "id": "cloudnativepg",
+      "label": "CloudNativePG",
+      "kind": "relationalDb",
+      "group": "kubernetes",
+      "section": "databases",
+      "params": {
+        "readReplicas": 2
+      }
+    },
+    {
+      "id": "strimzi",
+      "label": "Strimzi (Kafka on Kubernetes)",
+      "kind": "eventStream",
+      "group": "kubernetes",
+      "section": "messaging"
+    },
+    {
+      "id": "longhorn",
+      "label": "Longhorn",
+      "kind": "objectStorage",
+      "group": "kubernetes",
+      "section": "storage",
+      "params": {
+        "readMs": 2,
+        "writeMs": 5,
+        "maxRequestsPerSecond": 10000
+      }
+    },
+    {
+      "id": "rook",
+      "label": "Rook (Ceph)",
+      "kind": "objectStorage",
+      "group": "kubernetes",
+      "section": "storage",
+      "params": {
+        "readMs": 3,
+        "writeMs": 8,
+        "maxRequestsPerSecond": 10000
+      }
+    },
+    {
+      "id": "velero",
+      "label": "Velero",
+      "kind": "supportTool",
+      "group": "kubernetes",
+      "section": "storage"
+    },
+    {
+      "id": "flux",
+      "label": "Flux CD",
+      "kind": "supportTool",
+      "group": "kubernetes",
+      "section": "operations"
+    },
+    {
+      "id": "harbor",
+      "label": "Harbor",
+      "kind": "supportTool",
+      "group": "kubernetes",
+      "section": "operations"
+    },
+    {
+      "id": "cert-manager",
+      "label": "cert-manager",
+      "kind": "supportTool",
+      "group": "kubernetes",
+      "section": "operations"
+    },
+    {
+      "id": "external-secrets",
+      "label": "External Secrets Operator",
+      "kind": "supportTool",
+      "group": "kubernetes",
+      "section": "operations"
+    },
+    {
+      "id": "kyverno",
+      "label": "Kyverno",
+      "kind": "supportTool",
+      "group": "kubernetes",
+      "section": "operations"
+    },
+    {
+      "id": "open-policy-agent",
+      "label": "OPA (Open Policy Agent)",
+      "kind": "supportTool",
+      "group": "kubernetes",
+      "section": "operations"
+    },
+    {
+      "id": "falco",
+      "label": "Falco",
+      "kind": "supportTool",
+      "group": "kubernetes",
+      "section": "operations"
+    },
+    {
+      "id": "thanos",
+      "label": "Thanos",
+      "kind": "supportTool",
+      "group": "kubernetes",
+      "section": "operations"
+    },
+    {
+      "id": "crossplane",
+      "label": "Crossplane",
+      "kind": "supportTool",
+      "group": "kubernetes",
+      "section": "operations"
+    },
+    {
+      "id": "chaos-mesh",
+      "label": "Chaos Mesh",
+      "kind": "supportTool",
+      "group": "kubernetes",
+      "section": "operations"
+    },
+    {
+      "id": "aws-ecr",
+      "label": "Amazon ECR",
+      "kind": "supportTool",
+      "group": "aws",
+      "section": "operations"
+    },
+    {
+      "id": "aws-ebs",
+      "label": "Amazon EBS",
+      "kind": "objectStorage",
+      "group": "aws",
+      "section": "storage",
+      "params": {
+        "readMs": 1,
+        "writeMs": 1,
+        "maxRequestsPerSecond": 3000
+      }
+    },
+    {
+      "id": "aws-transit-gateway",
+      "label": "AWS Transit Gateway",
+      "kind": "loadBalancer",
+      "group": "aws",
+      "section": "networking",
+      "params": {
+        "maxConnections": 1000000,
+        "overheadMs": 0.5
+      }
+    },
+    {
+      "id": "aws-cloudtrail",
+      "label": "AWS CloudTrail",
+      "kind": "supportTool",
+      "group": "aws",
+      "section": "operations"
+    },
+    {
+      "id": "aws-x-ray",
+      "label": "AWS X-Ray",
+      "kind": "supportTool",
+      "group": "aws",
+      "section": "operations"
+    },
+    {
+      "id": "aws-cloudformation",
+      "label": "AWS CloudFormation",
+      "kind": "supportTool",
+      "group": "aws",
+      "section": "operations"
+    },
+    {
+      "id": "aws-certificate-manager",
+      "label": "AWS Certificate Manager",
+      "kind": "supportTool",
+      "group": "aws",
+      "section": "operations"
+    },
+    {
+      "id": "azure-container-registry",
+      "label": "Azure Container Registry",
+      "kind": "supportTool",
+      "group": "azure",
+      "section": "operations"
+    },
+    {
+      "id": "azure-disks",
+      "label": "Azure Managed Disks",
+      "kind": "objectStorage",
+      "group": "azure",
+      "section": "storage",
+      "params": {
+        "readMs": 1,
+        "writeMs": 1,
+        "maxRequestsPerSecond": 5000
+      }
+    },
+    {
+      "id": "azure-files",
+      "label": "Azure Files",
+      "kind": "objectStorage",
+      "group": "azure",
+      "section": "storage",
+      "params": {
+        "readMs": 4,
+        "writeMs": 10,
+        "maxRequestsPerSecond": 10000
+      }
+    },
+    {
+      "id": "azure-virtual-network",
+      "label": "Azure Virtual Network",
+      "kind": "supportTool",
+      "group": "azure",
+      "section": "networking"
+    },
+    {
+      "id": "azure-firewall",
+      "label": "Azure Firewall",
+      "kind": "loadBalancer",
+      "group": "azure",
+      "section": "networking",
+      "params": {
+        "maxConnections": 250000,
+        "overheadMs": 1
+      }
+    },
+    {
+      "id": "azure-application-insights",
+      "label": "Azure Application Insights",
+      "kind": "supportTool",
+      "group": "azure",
+      "section": "operations"
+    },
+    {
+      "id": "azure-devops",
+      "label": "Azure DevOps",
+      "kind": "supportTool",
+      "group": "azure",
+      "section": "operations"
+    },
+    {
+      "id": "gcp-artifact-registry",
+      "label": "Artifact Registry",
+      "kind": "supportTool",
+      "group": "gcp",
+      "section": "operations"
+    },
+    {
+      "id": "gcp-persistent-disk",
+      "label": "Persistent Disk",
+      "kind": "objectStorage",
+      "group": "gcp",
+      "section": "storage",
+      "params": {
+        "readMs": 1,
+        "writeMs": 1,
+        "maxRequestsPerSecond": 3000
+      }
+    },
+    {
+      "id": "gcp-vpc",
+      "label": "Google Cloud VPC",
+      "kind": "supportTool",
+      "group": "gcp",
+      "section": "networking"
+    },
+    {
+      "id": "gcp-cloud-nat",
+      "label": "Cloud NAT",
+      "kind": "loadBalancer",
+      "group": "gcp",
+      "section": "networking",
+      "params": {
+        "maxConnections": 64000,
+        "overheadMs": 0.1
+      }
+    },
+    {
+      "id": "gcp-cloud-armor",
+      "label": "Cloud Armor",
+      "kind": "apiGateway",
+      "group": "gcp",
+      "section": "networking",
+      "params": {
+        "rateLimitPerSecond": 25000,
+        "overheadMs": 1
+      }
+    },
+    {
+      "id": "gcp-secret-manager",
+      "label": "Secret Manager",
+      "kind": "supportTool",
+      "group": "gcp",
+      "section": "operations"
+    },
+    {
+      "id": "gcp-cloud-kms",
+      "label": "Cloud KMS",
+      "kind": "supportTool",
+      "group": "gcp",
+      "section": "operations"
+    },
+    {
+      "id": "gcp-cloud-logging",
+      "label": "Cloud Logging",
+      "kind": "supportTool",
+      "group": "gcp",
+      "section": "operations"
+    },
+    {
+      "id": "gcp-cloud-build",
+      "label": "Cloud Build",
+      "kind": "supportTool",
+      "group": "gcp",
       "section": "operations"
     }
   ]
