@@ -9,7 +9,8 @@ import { formatCost, formatCount, formatMs, formatPercent, formatRate } from '..
 import { ZONES, type ZoneId } from '../../simulation/types';
 import { FLUSHABLE_KINDS } from '../../simulation/models';
 import { GROUPS } from '../../catalog';
-import { KindIcon, SectionTitle } from './ui';
+import { ComponentLogo } from './ComponentLogo';
+import { SectionTitle } from './ui';
 import { NumberField } from './ParamField';
 
 const ADDED_LATENCY_MS = 200;
@@ -116,7 +117,7 @@ export const PropertiesPanel: React.FC<{ node: FlowNode }> = ({ node }) => {
     <div className="h-full flex flex-col overflow-hidden">
       <div className="px-4 pt-4 pb-3 border-b border-border">
         <div className="flex items-start gap-3">
-          <KindIcon kind={kind} icon={component.icon} componentId={component.id} size="lg" />
+          <ComponentLogo component={component} size={40} />
           <div className="min-w-0 flex-1">
             <input
               value={labelDraft}

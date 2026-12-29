@@ -5,9 +5,10 @@ import { COMPONENTS, GROUPS, LIBRARY_DRAG_MIME, SECTIONS, getKind, type CatalogC
 import { TEMPLATES, type ArchitectureTemplate, type TemplateTier } from '../../templates/templates';
 import { useDiagramStore } from '../../stores/useDiagramStore';
 import { useLiveSimStore } from '../../stores/useLiveSimStore';
+import { ComponentLogo } from './ComponentLogo';
 import { LOGO_CENTER } from './ComponentNode';
 import { CANVAS_ELEMENT_ID } from './EditorCanvas';
-import { KindIcon, Kbd } from './ui';
+import { Kbd } from './ui';
 
 const ALL = 'all';
 
@@ -237,7 +238,7 @@ export const LibraryPanel: React.FC<{ mode: SidebarMode }> = ({ mode }) => {
                       title={`Drag onto the canvas (or double-click) to add ${component.label}`}
                       className="mx-2 flex items-center gap-2.5 px-2 py-1.5 rounded-lg cursor-grab active:cursor-grabbing hover:bg-gray-50"
                     >
-                      <KindIcon kind={component.kind} icon={component.icon} componentId={component.id} size="md" />
+                      <ComponentLogo component={component} size={32} lazy />
                       <div className="min-w-0">
                         <div className="text-[13px] font-medium text-ink truncate">{component.label}</div>
                         <div className="text-[11px] text-muted truncate">

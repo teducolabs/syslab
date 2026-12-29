@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { COMPONENTS, COMPONENT_KIND_IDS, GROUPS, KINDS, getBasicComponent, getIconName, getKind, resolveParams, validateCatalog } from './index';
-import { ICONS } from './iconRegistry';
+import { COMPONENTS, COMPONENT_KIND_IDS, GROUPS, KINDS, getBasicComponent, getKind, resolveParams, validateCatalog } from './index';
 import { SimulationEngine, TICK_SECONDS } from '../simulation/engine';
 import type { SimGraph } from '../simulation/types';
 
@@ -16,13 +15,10 @@ describe('catalog', () => {
     }
   });
 
-  it('every kind has a basics entry and an existing icon', () => {
+  it('every kind has a basics entry', () => {
     expect(KINDS.map((k) => k.id).sort()).toEqual([...COMPONENT_KIND_IDS].sort());
     for (const kind of COMPONENT_KIND_IDS) {
       expect(getBasicComponent(kind).kind).toBe(kind);
-    }
-    for (const component of COMPONENTS) {
-      expect(ICONS[getIconName(component, component.kind)], component.id).toBeDefined();
     }
   });
 

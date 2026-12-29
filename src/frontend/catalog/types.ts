@@ -61,7 +61,7 @@ export interface KindDefinition {
   label: string;
   role: KindRole;
   legacyCategory: LegacyCategory;
-  /** Icon name in iconRegistry */
+  /** Lucide icon name; not drawn by the editor, which uses ComponentLogo */
   icon: string;
   params: ParamDefinition[];
 }
@@ -83,6 +83,7 @@ export interface CatalogComponent {
   kind: ComponentKindId;
   group: string;
   section: string;
+  /** Which client symbol ComponentLogo draws; only used by traffic sources */
   icon?: string;
   params?: Record<string, number>;
 }

@@ -53,10 +53,6 @@ export function getBasicComponent(kind: ComponentKindId): CatalogComponent {
   return component;
 }
 
-export function getIconName(component: CatalogComponent | undefined, kind: ComponentKindId): string {
-  return component?.icon ?? getKind(kind).icon;
-}
-
 export function clampParam(definition: ParamDefinition, value: number): number {
   let result = value;
   if (definition.integer) result = Math.round(result);

@@ -250,7 +250,7 @@
       "kind": "trafficSource",
       "group": "clients",
       "section": "clients",
-      "icon": "Tv",
+      "icon": "Cpu",
       "params": {
         "users": 1000,
         "requestsPerSecond": 50

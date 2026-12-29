@@ -1,9 +1,4 @@
 import React, { useEffect, useRef } from 'react';
-import type { KindRole } from '../../catalog';
-import { getKind, type ComponentKindId } from '../../catalog';
-import { getIcon } from '../../catalog/iconRegistry';
-import { BrandGlyph } from '../../catalog/brandIcons';
-import { getLogo } from '../../catalog/logos';
 
 /** Rounded white floating frame used for all panels on the canvas */
 export const FloatingPanel: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({ className = '', ...props }) => (
@@ -34,54 +29,6 @@ export const IconButton: React.FC<IconButtonProps> = ({ active, label, className
 export const Kbd: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <kbd className="px-1.5 py-0.5 rounded border border-border bg-gray-50 text-[10px] font-mono text-muted">{children}</kbd>
 );
-
-/** Icon tile color by kind role (load source, router, compute, data, messaging, external) */
-const ROLE_TILE: Record<KindRole, string> = {
-  source: 'bg-violet-50 text-violet-600 border-violet-100',
-  router: 'bg-amber-50 text-amber-600 border-amber-100',
-  compute: 'bg-sky-50 text-sky-600 border-sky-100',
-  data: 'bg-emerald-50 text-emerald-600 border-emerald-100',
-  messaging: 'bg-fuchsia-50 text-fuchsia-600 border-fuchsia-100',
-  external: 'bg-slate-100 text-slate-600 border-slate-200',
-};
-
-export function roleOf(kind: ComponentKindId): KindRole {
-  return getKind(kind).role;
-}
-
-/** Tile border by kind role, used with brand logos (white tile so the brand color reads) */
-const ROLE_BRAND_TILE: Record<KindRole, string> = {
-  source: 'bg-white text-violet-600 border-violet-200',
-  router: 'bg-white text-amber-600 border-amber-200',
-  compute: 'bg-white text-sky-600 border-sky-200',
-  data: 'bg-white text-emerald-600 border-emerald-200',
-  messaging: 'bg-white text-fuchsia-600 border-fuchsia-200',
-  external: 'bg-white text-slate-600 border-slate-300',
-};
-
-/** Icon tile of a component: the product's logo, else the generic icon of its kind */
-export const KindIcon: React.FC<{ kind: ComponentKindId; icon?: string; componentId?: string; size?: 'sm' | 'md' | 'lg' }> = ({
-  kind,
-  icon,
-  componentId,
-  size = 'md',
-}) => {
-  const box = size === 'lg' ? 'w-10 h-10 rounded-xl' : size === 'md' ? 'w-8 h-8 rounded-lg' : 'w-7 h-7 rounded-lg';
-  const logo = getLogo(componentId);
-  if (logo?.type === 'image') {
-    // Shown whole and unaltered, it fills the tile
-    return <img src={logo.url} alt="" draggable={false} loading="lazy" className={`${box} shrink-0 object-contain`} />;
-  }
-  const brand = logo?.icon;
-  const Icon = getIcon(icon ?? getKind(kind).icon);
-  const glyph = size === 'lg' ? 'w-5 h-5' : 'w-4 h-4';
-  const tile = brand ? ROLE_BRAND_TILE[roleOf(kind)] : ROLE_TILE[roleOf(kind)];
-  return (
-    <div className={`${box} border flex items-center justify-center shrink-0 ${tile}`}>
-      {brand ? <BrandGlyph icon={brand} className={glyph} /> : <Icon className={glyph} />}
-    </div>
-  );
-};
 
 /** Popover anchored below/above a button; closes on outside click or Esc */
 export const Popover: React.FC<{
