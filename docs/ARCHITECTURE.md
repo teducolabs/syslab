@@ -17,7 +17,7 @@ p50/p95/p99, errors, crashes, and auto-restarts. It includes load scenarios, fau
 | `diagram/compare.ts` | Diffs two versions + runs the engine headless to compare metrics |
 | `simulation/` | 0.1 s time-step engine (`engine.ts`), queueing models (`models.ts`), load scenarios, worker |
 | `stores/` | `useDiagramStore` (diagram), `useLiveSimStore` (simulation, injected faults, templates), `useDocumentStore` (which diagram is open, saving, drafts) |
-| `components/editor/` | Light-themed editor: canvas, node cards, request/response edges, library, properties panel, control bar, charts, dialogs |
+| `components/editor/` | Light-themed editor: canvas, logo nodes, routed wires, library, properties panel, control bar, charts, dialogs |
 | `templates/` | 12 sample architectures with incident scenarios and lessons (`tedushop`, `flash-sale` and `retry-storm` match the TEDU-70 course labs) |
 | `pages/` | Landing (public home), Editor (full screen), Projects, Compare, Settings |
 
@@ -26,6 +26,7 @@ p50/p95/p99, errors, crashes, and auto-restarts. It includes load scenarios, fau
 - **Library** (left): search (`/`), filter by group, drag and drop or double-click to add; Templates tab.
 - **Simulation bar** (top): Run/Pause (`Space`), reset, speed 0.1×–60×, load scenario, PNG export, events, settings (seed, stop on first crash, zone outage).
 - **Project bar** (top right): diagram name, save status, Save (`Ctrl+S`), menu (Save version, Version history, Export/Import JSON), account.
+- **Canvas**: each node is the product's logo (`catalog/logos.ts`) or the standard symbol of its kind, with its name and size below. `wireRouting.ts` runs the wires horizontally and vertically around nodes; solid = the caller waits, dashed = a consumer pulls later, red = failing. Availability zones are dashed frames.
 - **Right panel**: node properties (per-kind parameters, fault injection, cost and health, zone), connection properties when an edge is clicked, or the template's lesson card. Fault injection: Kill, +200 ms latency, Fail 10% on any node, Poison 5% on queues, and Flush cache on caches and CDNs while the simulation runs.
 - **Connection panel**: weight and latency; for synchronous calls also timeout, retries with exponential backoff, and a circuit breaker (opens above a failure %, stays open N s, then lets 10% through as a trial). Live: req/s, retries/s, circuit state, calls failed fast.
 - **Metrics bar** (bottom): simulation time, throughput, p50/p95/p99, errors, in-flight, estimated cost per month; expand to see charts.

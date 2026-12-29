@@ -2,8 +2,8 @@ import React, { useEffect, useRef } from 'react';
 import type { KindRole } from '../../catalog';
 import { getKind, type ComponentKindId } from '../../catalog';
 import { getIcon } from '../../catalog/iconRegistry';
-import { BrandGlyph, getBrandIcon } from '../../catalog/brandIcons';
-import { getCloudIcon } from '../../catalog/cloudIcons';
+import { BrandGlyph } from '../../catalog/brandIcons';
+import { getLogo } from '../../catalog/logos';
 
 /** Rounded white floating frame used for all panels on the canvas */
 export const FloatingPanel: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({ className = '', ...props }) => (
@@ -59,7 +59,7 @@ const ROLE_BRAND_TILE: Record<KindRole, string> = {
   external: 'bg-white text-slate-600 border-slate-300',
 };
 
-/** Icon tile of a node: the official AWS/Azure/Google Cloud icon, else the product's brand logo, else the generic icon of its kind */
+/** Icon tile of a component: the product's logo, else the generic icon of its kind */
 export const KindIcon: React.FC<{ kind: ComponentKindId; icon?: string; componentId?: string; size?: 'sm' | 'md' | 'lg' }> = ({
   kind,
   icon,
@@ -67,12 +67,12 @@ export const KindIcon: React.FC<{ kind: ComponentKindId; icon?: string; componen
   size = 'md',
 }) => {
   const box = size === 'lg' ? 'w-10 h-10 rounded-xl' : size === 'md' ? 'w-8 h-8 rounded-lg' : 'w-7 h-7 rounded-lg';
-  const cloud = getCloudIcon(componentId);
-  if (cloud) {
-    // Official vendor icon: shown whole and unaltered, it fills the tile
-    return <img src={cloud} alt="" draggable={false} className={`${box} shrink-0 object-contain`} />;
+  const logo = getLogo(componentId);
+  if (logo?.type === 'image') {
+    // Shown whole and unaltered, it fills the tile
+    return <img src={logo.url} alt="" draggable={false} loading="lazy" className={`${box} shrink-0 object-contain`} />;
   }
-  const brand = getBrandIcon(componentId);
+  const brand = logo?.icon;
   const Icon = getIcon(icon ?? getKind(kind).icon);
   const glyph = size === 'lg' ? 'w-5 h-5' : 'w-4 h-4';
   const tile = brand ? ROLE_BRAND_TILE[roleOf(kind)] : ROLE_TILE[roleOf(kind)];

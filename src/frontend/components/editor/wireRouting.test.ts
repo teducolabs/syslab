@@ -80,11 +80,45 @@ describe('wire routing', () => {
     expect(pointsOf(routes['lb>b'].path)[0]).toEqual(pointsOf(routes['lb>c'].path)[0]);
   });
 
+  /** Points strictly inside a horizontal or vertical run of both paths */
+  const overlap = (a: string, b: string) => {
+    const runs = (path: string) => pointsOf(path).slice(1).map((p, i) => [pointsOf(path)[i], p] as const);
+    return runs(a).some(([a1, a2]) => runs(b).some(([b1, b2]) => [0, 1].some((axis) => {
+      const other = 1 - axis;
+      const onOneLine = [a2, b1, b2].every((p) => Math.abs(p[other] - a1[other]) < 1);
+      return onOneLine && Math.min(Math.max(a1[axis], a2[axis]), Math.max(b1[axis], b2[axis])) - Math.max(Math.min(a1[axis], a2[axis]), Math.min(b1[axis], b2[axis])) > 1;
+    })));
+  };
+
+  it('keeps unrelated detours apart', () => {
+    const row = [at('a', 0, 0), at('b', 320, 0), at('c', 640, 0), at('d', 960, 0)];
+    const inRow = routeWires(row, [wire('a', 'c'), wire('b', 'd')]);
+    expect(overlap(inRow['a>c'].path, inRow['b>d'].path)).toBe(false);
+
+    const column = [at('a', 0, 0), at('b', 0, 280), at('c', 0, 560)];
+    const inColumn = routeWires(column, [wire('a', 'c'), wire('c', 'a')]);
+    expect(overlap(inColumn['a>c'].path, inColumn['c>a'].path)).toBe(false);
+  });
+
+  it('draws calls in both directions between stacked nodes as two wires with readable labels', () => {
+    const routes = routeWires([at('a', 0, 0), at('b', 0, 280)], [wire('a', 'b'), wire('b', 'a')]);
+    expect(overlap(routes['a>b'].path, routes['b>a'].path)).toBe(false);
+    expect(Math.abs(routes['a>b'].label.x - routes['b>a'].label.x)).toBeGreaterThanOrEqual(60);
+  });
+
+  it('starts every wire within the logo frame, however many there are', () => {
+    const targets = [1, 2, 3, 4, 5, 6].map((i) => at(`t${i}`, 640, 280 * i));
+    const routes = routeWires([at('a', 0, 0), ...targets], targets.map((t) => wire('a', t.id)));
+    const starts = targets.map((t) => pointsOf(routes[`a>${t.id}`].path)[0][1]);
+    expect(new Set(starts).size).toBe(6);
+    expect(Math.max(...starts)).toBeLessThan(112);
+  });
+
   it('skips a wire whose node is not measured yet', () => {
     expect(routeWires([at('a', 0, 0)], [wire('a', 'b')])).toEqual({});
   });
 
-  it.each(TEMPLATES.map((t) => [t.id, t] as const))('no wire runs through a node in the %s template', (_id, template) => {
+  it.each(TEMPLATES.map((t) => [t.id, t] as const))('no wire runs through a node and no label covers another in the %s template', (_id, template) => {
     const diagram = buildTemplateDiagram(template);
     const nodes = diagram.nodes.map((n) => at(n.id, n.position.x, n.position.y, ['router', 'messaging'].includes(getKind(n.kind).role)));
     const routes = routeWires(nodes, diagram.edges);
@@ -93,5 +127,9 @@ describe('wire routing', () => {
       const others = nodes.filter((n) => n.id !== edge.source && n.id !== edge.target);
       expect(crossed(routes[edge.id].path, others), edge.id).toEqual([]);
     }
+    // Labels are about 60 px wide and 13 px high
+    const labels = Object.entries(routes).map(([id, { label }]) => ({ id, ...label }));
+    const covered = labels.flatMap((a, i) => labels.slice(i + 1).filter((b) => Math.abs(a.x - b.x) < 60 && Math.abs(a.y - b.y) < 13).map((b) => `${a.id} / ${b.id}`));
+    expect(covered).toEqual([]);
   });
 });

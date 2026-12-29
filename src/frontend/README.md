@@ -6,7 +6,7 @@ Brand name, tagline, URL and logo paths live in `config/brand.ts`; see [docs/BRA
 ```bash
 npm install
 npm run dev        # http://localhost:3000  (API: VITE_API_BASE_URL from .env.development / .env.production)
-npm test           # vitest: engine, templates, catalog, compare
+npm test           # vitest: engine, templates, catalog, compare, wire routing, diagram text
 npm run build
 ```
 
@@ -20,7 +20,7 @@ npm run build
 | `stores/useDiagramStore.ts` | The diagram being edited; `getDiagram()` returns a Diagram v2 for saving / exporting |
 | `stores/useLiveSimStore.ts` | Simulation state, injected faults, zone outage, open template |
 | `stores/useDocumentStore.ts` | Open diagram (id, name), Save / Save version / restore, localStorage draft |
-| `components/editor/` | Canvas, node cards, request/response edges, library, properties panel, control bar, charts, dialogs |
+| `components/editor/` | Canvas, logo nodes, routed wires, library, properties panel, control bar, charts, dialogs |
 | `config/brand.ts`, `components/BrandLogo.tsx` | Brand constants and the logo mark / wordmark components |
 
 Data format: `docs/DATA_STRUCTURE.md`. Endpoint: `docs/API_DOCUMENTATION.md`.

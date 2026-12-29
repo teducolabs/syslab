@@ -1,13 +1,14 @@
 import React, { memo } from 'react';
 import { BaseEdge, EdgeLabelRenderer, internalsSymbol, useStore, type EdgeProps, type ReactFlowState } from 'reactflow';
 import { getKind, type ComponentKindId } from '../../catalog';
+import { BRAND } from '../../config/brand';
 import type { EdgeData, NodeData } from '../../diagram/model';
 import { useLiveSimStore } from '../../stores/useLiveSimStore';
 import { isAsyncSource, isFlowing, wireLabel } from './notation';
 import { routeWires, type WireNode, type WireRoute } from './wireRouting';
 
 const WIRE = '#475569';
-const SELECTED = '#2563eb';
+const SELECTED = BRAND.colors.blue;
 const FAILING = '#dc2626';
 
 /** Nodes with the positions React Flow measured; nodes not on screen yet are left out */
@@ -78,7 +79,7 @@ export const FlowEdge = memo(({ id, source, target, selected, data }: EdgeProps<
       )}
       <EdgeLabelRenderer>
         <div
-          className={`absolute pointer-events-none whitespace-nowrap bg-white px-1.5 text-[12.5px] tabular-nums ${isFailing ? 'text-red-700' : 'text-slate-600'}`}
+          className={`absolute pointer-events-none whitespace-nowrap bg-white px-1.5 text-[12.5px] leading-none tabular-nums ${isFailing ? 'text-red-700' : 'text-slate-600'}`}
           style={{ transform: `translate(-50%, -50%) translate(${route.label.x}px, ${route.label.y}px)` }}
         >
           {wireLabel({ from, to, policy: data, live })}

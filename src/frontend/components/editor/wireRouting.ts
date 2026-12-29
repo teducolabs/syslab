@@ -50,6 +50,12 @@ const CLEARANCE = 8;
 /** Distance of a detour from the nodes it passes */
 const CORRIDOR_GAP = 24;
 const TIP_GAP = 6;
+/** Wires that leave a node at different heights: distance of the first from the port, of the next ones, and the limit for the last */
+const FIRST_START = 16;
+const START_STEP = 14;
+const LAST_START = 50;
+/** Calls in both directions between stacked nodes run this far left and right of the middle, so both labels fit */
+const TWO_WAY_OFFSET = 36;
 
 /**
  * straight:   same row, nothing in between
@@ -60,12 +66,18 @@ const TIP_GAP = 6;
  */
 type Shape = 'straight' | 'vertical' | 'nearSource' | 'nearTarget' | 'detour';
 
+/** Wires of one trunk may overlap; all others are kept apart */
+interface Trunk {
+  kind: 'into' | 'outOf' | 'single';
+  /** The shared node, or the edge itself */
+  id: string;
+}
+
 interface Plan {
   edge: WireEdge;
   source: WireNode;
   target: WireNode;
-  /** Wires of one trunk may overlap; all others are kept apart */
-  trunk: string;
+  trunk: Trunk;
   shape: Shape;
   startY: number;
   /** x of the vertical run near the source (for vertical wires: of the whole wire) and near the target */
@@ -75,6 +87,14 @@ interface Plan {
   corridorY: number;
 }
 
+interface VerticalRun {
+  x: number;
+  low: number;
+  high: number;
+}
+
+const isSameTrunk = (a: Trunk, b: Trunk) => a.kind === b.kind && a.id === b.id;
+
 function nodesHit(a: Point, b: Point, nodes: WireNode[]): WireNode[] {
   const [left, right] = [Math.min(a.x, b.x) - CLEARANCE, Math.max(a.x, b.x) + CLEARANCE];
   const [top, bottom] = [Math.min(a.y, b.y) - CLEARANCE, Math.max(a.y, b.y) + CLEARANCE];
@@ -82,6 +102,8 @@ function nodesHit(a: Point, b: Point, nodes: WireNode[]): WireNode[] {
 }
 
 const isClear = (points: Point[], nodes: WireNode[]) => points.slice(1).every((point, i) => nodesHit(points[i], point, nodes).length === 0);
+
+const isLevel = (a: WireNode, b: WireNode) => Math.abs(a.portY - b.portY) < 1;
 
 const isStacked = (a: WireNode, b: WireNode) =>
   Math.min(a.right, b.right) - Math.max(a.left, b.left) > 40 && (b.top > a.bottom || a.top > b.bottom);
@@ -117,14 +139,20 @@ function planWires(nodes: WireNode[], edges: WireEdge[]): Plan[] {
 
   // Wires into a shared target merge. Wires out of a node only share a trunk when the node spreads the same traffic;
   // a service calling several dependencies makes separate calls, so each gets its own wire.
-  const trunkOf = (e: WireEdge) =>
-    inDegree.get(e.target)! > 1 ? `into:${e.target}` : byId.get(e.source)!.fansOut ? `outOf:${e.source}` : `edge:${e.id}`;
+  const trunkOf = (e: WireEdge): Trunk =>
+    inDegree.get(e.target)! > 1 ? { kind: 'into', id: e.target }
+    : byId.get(e.source)!.fansOut ? { kind: 'outOf', id: e.source }
+    : { kind: 'single', id: e.id };
+  const trunksOf = (list: WireEdge[]) => list.map(trunkOf).filter((trunk, i, all) => all.findIndex((o) => isSameTrunk(o, trunk)) === i);
 
   const othersThan = (...own: WireNode[]) => nodes.filter((n) => !own.includes(n));
   /** The wire straight down or up to a node above or below, if nothing is in between */
   const verticalX = (source: WireNode, target: WireNode): number | undefined => {
     if (!isStacked(source, target)) return undefined;
-    const x = (Math.max(source.left, target.left) + Math.min(source.right, target.right)) / 2;
+    const [left, right] = [Math.max(source.left, target.left), Math.min(source.right, target.right)];
+    const isTwoWay = drawn.some((e) => e.source === target.id && e.target === source.id);
+    const offset = isTwoWay ? Math.min(TWO_WAY_OFFSET, (right - left) / 2 - CLEARANCE) : 0;
+    const x = (left + right) / 2 + (target.top > source.bottom ? -offset : offset);
     return isClear(verticalPoints(source, target, x), othersThan(source, target)) ? x : undefined;
   };
 
@@ -133,14 +161,19 @@ function planWires(nodes: WireNode[], edges: WireEdge[]): Plan[] {
     const trunk = trunkOf(edge);
     const siblings = drawn.filter((o) => o.source === edge.source && verticalX(source, byId.get(o.target)!) === undefined);
     const direction = Math.sign(target.portY - source.portY);
-    if (isLevel(source, target) || trunk.startsWith('outOf:') || new Set(siblings.map(trunkOf)).size < 2) return source.portY;
+    if (isLevel(source, target) || trunk.kind === 'outOf' || trunksOf(siblings).length < 2) return source.portY;
     const distance = (e: WireEdge) => Math.abs(byId.get(e.target)!.portY - source.portY);
     const sameSide = siblings
       .filter((o) => !isLevel(source, byId.get(o.target)!) && Math.sign(byId.get(o.target)!.portY - source.portY) === direction)
       .sort((a, b) => distance(b) - distance(a));
-    const slot = [...new Set(sameSide.map(trunkOf))].indexOf(trunk);
-    return source.portY + direction * (16 + 12 * Math.max(0, slot));
+    const trunks = trunksOf(sameSide);
+    const slot = trunks.findIndex((o) => isSameTrunk(o, trunk));
+    const step = Math.min(START_STEP, (LAST_START - FIRST_START) / Math.max(1, trunks.length - 1));
+    return source.portY + direction * (FIRST_START + step * slot);
   };
+
+  /** Horizontal runs of the detours planned so far */
+  const corridorsInUse: Array<{ trunk: Trunk; y: number; left: number; right: number }> = [];
 
   return drawn.map((edge) => {
     const source = byId.get(edge.source)!;
@@ -163,29 +196,33 @@ function planWires(nodes: WireNode[], edges: WireEdge[]): Plan[] {
     if (straightDown !== undefined) return { ...plan, shape: 'vertical', sourceX: straightDown };
     const isForward = target.inX - source.outX > STEM_IN + STEM_OUT;
     if (isForward) {
-      const shapes: Shape[] = isLevel(source, target) ? ['straight'] : plan.trunk.startsWith('into:') ? ['nearTarget', 'nearSource'] : ['nearSource', 'nearTarget'];
+      const shapes: Shape[] = isLevel(source, target) ? ['straight'] : plan.trunk.kind === 'into' ? ['nearTarget', 'nearSource'] : ['nearSource', 'nearTarget'];
       const shape = shapes.find((s) => fits({ ...plan, shape: s }));
       if (shape) return { ...plan, shape };
     }
     const detour: Plan = { ...plan, shape: 'detour' };
     const climb = (y: number) => Math.abs(y - source.portY) + Math.abs(y - target.portY);
-    const corridors = nodes.flatMap((n) => [n.top - CORRIDOR_GAP, n.bottom + CORRIDOR_GAP]).sort((a, b) => climb(a) - climb(b));
-    const corridorY = corridors.find(
-      (y) => fits({ ...detour, corridorY: y }) && isClear([{ x: detour.sourceX, y }, { x: detour.targetX, y }], [source, target]),
-    );
-    return { ...detour, corridorY: corridorY ?? Math.max(...nodes.map((n) => n.bottom)) + CORRIDOR_GAP };
+    const [left, right] = [Math.min(detour.sourceX, detour.targetX), Math.max(detour.sourceX, detour.targetX)];
+    const isFree = (y: number) =>
+      corridorsInUse.every((c) => isSameTrunk(c.trunk, detour.trunk) || Math.abs(c.y - y) >= LANE || c.left > right || c.right < left);
+    const lanes = drawn.map((_, i) => CORRIDOR_GAP + i * LANE);
+    const corridorY = nodes
+      .flatMap((n) => lanes.flatMap((gap) => [n.top - gap, n.bottom + gap]))
+      .sort((a, b) => climb(a) - climb(b))
+      .find((y) => isFree(y) && fits({ ...detour, corridorY: y }) && isClear([{ x: detour.sourceX, y }, { x: detour.targetX, y }], [source, target]))
+      ?? Math.max(...nodes.map((n) => n.bottom)) + CORRIDOR_GAP;
+    corridorsInUse.push({ trunk: detour.trunk, y: corridorY, left, right });
+    return { ...detour, corridorY };
   });
 }
 
-const isLevel = (a: WireNode, b: WireNode) => Math.abs(a.portY - b.portY) < 1;
-
 /** Moves vertical runs that would lie on top of each other into their own lanes, except within a trunk */
 function spreadLanes(plans: Plan[]): void {
-  const taken: Array<{ x: number; low: number; high: number }> = [];
+  const taken: VerticalRun[] = [];
   const spread = (shape: Shape, key: 'sourceX' | 'targetX', spanOf: (p: Plan) => [number, number]) => {
     const runs = new Map<string, Plan[]>();
     for (const plan of plans.filter((p) => p.shape === shape)) {
-      const run = `${plan.trunk}|${Math.round(plan[key])}`;
+      const run = `${plan.trunk.kind}:${plan.trunk.id}|${Math.round(plan[key])}`;
       runs.set(run, [...(runs.get(run) ?? []), plan]);
     }
     for (const run of runs.values()) {
@@ -201,12 +238,6 @@ function spreadLanes(plans: Plan[]): void {
   spread('nearTarget', 'targetX', (p) => [p.startY, p.target.portY]);
   spread('detour', 'sourceX', (p) => [p.startY, p.corridorY]);
   spread('detour', 'targetX', (p) => [p.corridorY, p.target.portY]);
-}
-
-interface VerticalRun {
-  x: number;
-  low: number;
-  high: number;
 }
 
 const verticalRuns = (points: Point[]): VerticalRun[] =>
@@ -256,7 +287,7 @@ function labelPosition({ shape, trunk }: Plan, points: Point[]): Point {
       return middle(middle(points[2], points[3]), points[3]);
     case 'nearSource':
       // The last run of a shared target belongs to every wire of the trunk, so label the part only this wire has
-      return trunk.startsWith('into:') ? middle(points[1], points[2]) : middle(points[2], towards(points[3], points[2], TIP_GAP));
+      return trunk.kind === 'into' ? middle(points[1], points[2]) : middle(points[2], towards(points[3], points[2], TIP_GAP));
   }
 }
 

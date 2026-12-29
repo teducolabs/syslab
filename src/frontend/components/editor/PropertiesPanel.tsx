@@ -59,6 +59,9 @@ const CostAndHealth: React.FC<{
         <>
           <Row label="At current load" value={`${formatCost(live.costPerMonth)}/mo`} />
           <Row label="Incoming" value={formatRate(live.inRps)} />
+          {live.memoryMb !== undefined && live.memoryLimitMb !== undefined && (
+            <Row label="Memory used" value={formatPercent(live.memoryMb / live.memoryLimitMb, 0)} tone={live.memoryMb >= live.memoryLimitMb * 0.85 ? 'warn' : undefined} />
+          )}
         </>
       )}
       {live?.replicaLagMs !== undefined && (
