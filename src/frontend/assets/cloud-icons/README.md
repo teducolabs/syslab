@@ -22,4 +22,5 @@ The files are kept exactly as shipped in the vendor packages.
 
 Notes: `aws-alb` and `aws-nlb` use the Elastic Load Balancing service icon, `aws-rds-proxy` uses the Amazon RDS icon,
 `azure-blob-storage` uses Storage Accounts, `azure-ai-search` uses Cognitive Search (its former name).
+`aws-internet-gateway` and `aws-nat-gateway` come from the Resource-Icons 48px set of the same package.
 `gcp-managed-instance-groups` uses the Compute Engine icon. Firebase products use the Firebase logo in `assets/brand-logos`.

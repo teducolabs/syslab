@@ -21,7 +21,7 @@ latency, errors, crashes and auto-restarts.
 
 ## Features
 
-- **Component library** – 305 components (AWS, GCP, Azure, open source, clients) grouped into 22 behavioural kinds
+- **Component library** – 312 components (AWS, GCP, Azure, open source, clients) grouped into 22 behavioural kinds
   such as load balancer, cache, queue, database and CDN.
 - **In-browser simulation** – a deterministic 0.1 s time-step engine running in a Web Worker, with queueing models,
   load profiles (baseline, morning ramp, flash crowd, ramp-then-spike), fault injection (kill, latency, errors, poison messages, cache flush), zone outages and a seedable RNG.

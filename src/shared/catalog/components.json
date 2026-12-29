@@ -3056,6 +3056,67 @@
         "ramGb": 4,
         "concurrency": 100
       }
+    },
+    {
+      "id": "aws-vpc",
+      "label": "Amazon VPC",
+      "kind": "supportTool",
+      "group": "aws",
+      "section": "networking"
+    },
+    {
+      "id": "aws-internet-gateway",
+      "label": "Internet Gateway",
+      "kind": "loadBalancer",
+      "group": "aws",
+      "section": "networking",
+      "params": {
+        "maxConnections": 1000000,
+        "overheadMs": 0.1
+      }
+    },
+    {
+      "id": "aws-nat-gateway",
+      "label": "NAT Gateway",
+      "kind": "loadBalancer",
+      "group": "aws",
+      "section": "networking",
+      "params": {
+        "maxConnections": 55000,
+        "overheadMs": 0.5
+      }
+    },
+    {
+      "id": "aws-privatelink",
+      "label": "AWS PrivateLink",
+      "kind": "loadBalancer",
+      "group": "aws",
+      "section": "networking",
+      "params": {
+        "maxConnections": 1000000,
+        "overheadMs": 0.5
+      }
+    },
+    {
+      "id": "aws-iam",
+      "label": "AWS IAM",
+      "kind": "supportTool",
+      "group": "aws",
+      "section": "operations"
+    },
+    {
+      "id": "aws-shield",
+      "label": "AWS Shield",
+      "kind": "supportTool",
+      "group": "aws",
+      "section": "operations"
+    },
+    {
+      "id": "aws-backup",
+      "label": "AWS Backup",
+      "kind": "supportTool",
+      "group": "aws",
+      "section": "operations"
     }
   ]
 }
