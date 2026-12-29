@@ -15,6 +15,7 @@ const ALL = 'all';
 export type SidebarMode = 'components' | 'blueprints';
 const groupLabel = new Map(GROUPS.map((g) => [g.id, g.label]));
 const sectionLabel = new Map(SECTIONS.map((s) => [s.id, s.label]));
+const providerOrder = new Map(GROUPS.map((g, index) => [g.id, index]));
 
 function matchesComponent(component: CatalogComponent, term: string): boolean {
   if (!term) return true;
@@ -122,7 +123,7 @@ export const SideRail: React.FC<{ mode: SidebarMode | null; onChange: (mode: Sid
   </nav>
 );
 
-/** Docked left sidebar: component list (filtered by role, grouped by provider) or blueprints */
+/** Docked left sidebar: component list (grouped and filtered by role) or blueprints */
 export const LibraryPanel: React.FC<{ mode: SidebarMode }> = ({ mode }) => {
   const [search, setSearch] = useState('');
   const [tab, setTab] = useState<string>(ALL);
@@ -153,12 +154,14 @@ export const LibraryPanel: React.FC<{ mode: SidebarMode }> = ({ mode }) => {
   const total = [...counts.values()].reduce((a, b) => a + b, 0);
   const templateCount = TEMPLATES.filter((t) => matchesTemplate(t, term)).length;
 
-  // Filter by role, then group the list by provider (Generic, Open source, AWS...)
+  // Same sections as the filter chips; inside one, generic blocks come first, then each provider
   const groups = useMemo(() => {
     const visible = COMPONENTS.filter((c) => (tab === ALL || c.section === tab) && matchesComponent(c, term));
-    return GROUPS.map((group) => ({
-      ...group,
-      items: visible.filter((c) => c.group === group.id).sort((a, b) => a.label.localeCompare(b.label)),
+    return SECTIONS.map((section) => ({
+      ...section,
+      items: visible
+        .filter((c) => c.section === section.id)
+        .sort((a, b) => providerOrder.get(a.group)! - providerOrder.get(b.group)! || a.label.localeCompare(b.label)),
     })).filter((group) => group.items.length > 0);
   }, [tab, term]);
 
