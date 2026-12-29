@@ -1,7 +1,5 @@
 import React, { useCallback, useEffect, useRef } from 'react';
 import ReactFlow, {
-  Background,
-  BackgroundVariant,
   Controls,
   getRectOfNodes,
   getTransformForBounds,
@@ -14,8 +12,9 @@ import { LIBRARY_DRAG_MIME } from '../../catalog';
 import { EDGE_TYPE, NODE_TYPE } from '../../diagram/model';
 import { useDiagramStore } from '../../stores/useDiagramStore';
 import { useLiveSimStore } from '../../stores/useLiveSimStore';
-import { ComponentNode } from './ComponentNode';
+import { ComponentNode, LOGO_CENTER } from './ComponentNode';
 import { FlowEdge } from './FlowEdge';
+import { ZoneFrames } from './ZoneFrames';
 
 const nodeTypes = { [NODE_TYPE]: ComponentNode };
 const edgeTypes = { [EDGE_TYPE]: FlowEdge };
@@ -26,10 +25,7 @@ const INSETS = { left: 32, right: 32, top: 32, bottom: 32 };
 /** id of the canvas frame, used to add nodes at the center of the visible area */
 export const CANVAS_ELEMENT_ID = 'editor-canvas';
 
-/** Half the node card size, so the drop point lands at the card center */
-const NODE_HALF = { x: 114, y: 34 };
-
-/** Diagram canvas (center of the editor): dotted background, drag and drop from the library, wiring, zoom in/out */
+/** Diagram canvas (center of the editor): plain white background, drag and drop from the library, wiring, zoom in/out */
 export const EditorCanvas: React.FC = () => {
   const nodes = useDiagramStore((s) => s.nodes);
   const edges = useDiagramStore((s) => s.edges);
@@ -85,7 +81,7 @@ export const EditorCanvas: React.FC = () => {
       const componentId = event.dataTransfer.getData(LIBRARY_DRAG_MIME);
       if (!componentId) return;
       const point = screenToFlowPosition({ x: event.clientX, y: event.clientY });
-      addComponent(componentId, { x: point.x - NODE_HALF.x, y: point.y - NODE_HALF.y });
+      addComponent(componentId, { x: point.x - LOGO_CENTER.x, y: point.y - LOGO_CENTER.y });
     },
     [screenToFlowPosition, addComponent],
   );
@@ -99,7 +95,7 @@ export const EditorCanvas: React.FC = () => {
   const onEdgeClick: EdgeMouseHandler = useCallback((_event, edge) => selectEdge(edge.id), [selectEdge]);
 
   return (
-    <div ref={wrapper} id={CANVAS_ELEMENT_ID} className="absolute inset-0" onDrop={onDrop} onDragOver={onDragOver}>
+    <div ref={wrapper} id={CANVAS_ELEMENT_ID} className="absolute inset-0 bg-white" onDrop={onDrop} onDragOver={onDragOver}>
       <ReactFlow
         nodes={nodes}
         edges={edges}
@@ -117,7 +113,7 @@ export const EditorCanvas: React.FC = () => {
         maxZoom={2}
         proOptions={{ hideAttribution: true }}
       >
-        <Background variant={BackgroundVariant.Dots} gap={20} size={1.4} color="#d4d7dd" style={{ backgroundColor: '#f7f8fa' }} />
+        <ZoneFrames />
         <Controls position="bottom-right" showInteractive={false} className="!shadow-float !rounded-xl overflow-hidden !border !border-border" />
       </ReactFlow>
     </div>

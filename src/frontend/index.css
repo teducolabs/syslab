@@ -15,9 +15,14 @@ body {
 ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
 input[type=number]::-webkit-inner-spin-button { opacity: 0.4; }
-/* React Flow: light dotted background, remove the default node selection outline (node cards draw their own) */
+/* React Flow: remove the default node selection outline (nodes draw their own) */
 .react-flow__node-component.selected, .react-flow__node-component:focus { outline: none; box-shadow: none; }
-.react-flow__edge.selected .flow-edge-path { stroke-width: 2.5; }
-.react-flow__handle { width: 10px; height: 10px; border-width: 2px; background: #fff; }
+/* Connection points show up when they can be used */
+.react-flow .node-port { width: 9px; height: 9px; border: 1.5px solid #2563eb; background: #fff; opacity: 0; transition: opacity 120ms; }
+.react-flow__node:hover .node-port, .react-flow__node.selected .node-port, .react-flow .node-port.connecting { opacity: 1; }
+/* Dots moving along a wire that carries traffic */
+.wire-flow { animation: wire-flow 0.9s linear infinite; }
+@keyframes wire-flow { to { stroke-dashoffset: -22.1; } }
+@media (prefers-reduced-motion: reduce) { .wire-flow { animation: none; } }
 @keyframes slide-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .animate-slideIn { animation: slide-in 160ms ease-out; }

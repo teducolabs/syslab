@@ -46,9 +46,9 @@ interface DiagramState {
   onEdgesChange: (changes: EdgeChange[]) => void;
 }
 
-/** Vertical gap between the original node and its copy; roughly the node card height plus margin */
-const CLONE_STEP_Y = 120;
-const NODE_FOOTPRINT = { width: 272, height: 112 };
+/** Vertical gap between the original node and its copy; roughly the height of a node with its live numbers plus margin */
+const CLONE_STEP_Y = 240;
+const NODE_FOOTPRINT = { width: 200, height: 220 };
 
 /** "App Server" -> "App Server 2"; "App Server 2" -> the next unused number */
 function cloneLabel(label: string, taken: Set<string>): string {

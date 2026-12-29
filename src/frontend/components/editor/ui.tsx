@@ -45,21 +45,8 @@ const ROLE_TILE: Record<KindRole, string> = {
   external: 'bg-slate-100 text-slate-600 border-slate-200',
 };
 
-const ROLE_HANDLE: Record<KindRole, string> = {
-  source: '#8b5cf6',
-  router: '#f59e0b',
-  compute: '#0ea5e9',
-  data: '#10b981',
-  messaging: '#d946ef',
-  external: '#64748b',
-};
-
 export function roleOf(kind: ComponentKindId): KindRole {
   return getKind(kind).role;
-}
-
-export function handleColor(kind: ComponentKindId): string {
-  return ROLE_HANDLE[roleOf(kind)];
 }
 
 /** Tile border by kind role, used with brand logos (white tile so the brand color reads) */
@@ -72,22 +59,22 @@ const ROLE_BRAND_TILE: Record<KindRole, string> = {
   external: 'bg-white text-slate-600 border-slate-300',
 };
 
-/** Icon tile of a node: the official AWS/Azure icon, else the product's brand logo, else the generic icon of its kind */
-export const KindIcon: React.FC<{ kind: ComponentKindId; icon?: string; componentId?: string; size?: 'sm' | 'md' | 'lg' | 'xl' }> = ({
+/** Icon tile of a node: the official AWS/Azure/Google Cloud icon, else the product's brand logo, else the generic icon of its kind */
+export const KindIcon: React.FC<{ kind: ComponentKindId; icon?: string; componentId?: string; size?: 'sm' | 'md' | 'lg' }> = ({
   kind,
   icon,
   componentId,
   size = 'md',
 }) => {
-  const box = size === 'xl' ? 'w-12 h-12 rounded-xl' : size === 'lg' ? 'w-10 h-10 rounded-xl' : size === 'md' ? 'w-8 h-8 rounded-lg' : 'w-7 h-7 rounded-lg';
+  const box = size === 'lg' ? 'w-10 h-10 rounded-xl' : size === 'md' ? 'w-8 h-8 rounded-lg' : 'w-7 h-7 rounded-lg';
   const cloud = getCloudIcon(componentId);
   if (cloud) {
-    // Official AWS/Azure icon: shown whole and unaltered, it fills the tile
+    // Official vendor icon: shown whole and unaltered, it fills the tile
     return <img src={cloud} alt="" draggable={false} className={`${box} shrink-0 object-contain`} />;
   }
   const brand = getBrandIcon(componentId);
   const Icon = getIcon(icon ?? getKind(kind).icon);
-  const glyph = size === 'xl' ? 'w-6 h-6' : size === 'lg' ? 'w-5 h-5' : 'w-4 h-4';
+  const glyph = size === 'lg' ? 'w-5 h-5' : 'w-4 h-4';
   const tile = brand ? ROLE_BRAND_TILE[roleOf(kind)] : ROLE_TILE[roleOf(kind)];
   return (
     <div className={`${box} border flex items-center justify-center shrink-0 ${tile}`}>

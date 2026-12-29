@@ -5,6 +5,7 @@ import { COMPONENTS, GROUPS, LIBRARY_DRAG_MIME, SECTIONS, getKind, type CatalogC
 import { TEMPLATES, type ArchitectureTemplate, type TemplateTier } from '../../templates/templates';
 import { useDiagramStore } from '../../stores/useDiagramStore';
 import { useLiveSimStore } from '../../stores/useLiveSimStore';
+import { LOGO_CENTER } from './ComponentNode';
 import { CANVAS_ELEMENT_ID } from './EditorCanvas';
 import { KindIcon, Kbd } from './ui';
 
@@ -165,7 +166,7 @@ export const LibraryPanel: React.FC<{ mode: SidebarMode }> = ({ mode }) => {
     const center = screenToFlowPosition(
       box ? { x: box.left + box.width / 2, y: box.top + box.height / 2 } : { x: window.innerWidth / 2, y: window.innerHeight / 2 },
     );
-    addComponent(component.id, { x: center.x - 114, y: center.y - 40 });
+    addComponent(component.id, { x: center.x - LOGO_CENTER.x, y: center.y - LOGO_CENTER.y });
   };
 
   return (

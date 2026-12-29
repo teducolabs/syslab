@@ -6,7 +6,7 @@
 // Everything else (icon, group, description) is looked up from the catalog by componentId.
 // ============================================
 
-import { MarkerType, type Edge, type Node } from 'reactflow';
+import type { Edge, Node } from 'reactflow';
 import {
   findComponent,
   getBasicComponent,
@@ -72,8 +72,6 @@ export type FlowEdge = Edge<EdgeData>;
 
 export const NODE_TYPE = 'component';
 export const EDGE_TYPE = 'flow';
-/** Arrow at the end of a request edge */
-export const EDGE_MARKER = { type: MarkerType.ArrowClosed, width: 16, height: 16, color: '#94a3b8' };
 
 export function emptyDiagram(): Diagram {
   return { schemaVersion: DIAGRAM_SCHEMA_VERSION, nodes: [], edges: [] };
@@ -128,7 +126,6 @@ export function toFlowEdge(edge: DiagramEdge): FlowEdge {
     source: edge.source,
     target: edge.target,
     type: EDGE_TYPE,
-    markerEnd: EDGE_MARKER,
     data: compactEdgeParams(edge),
   };
 }

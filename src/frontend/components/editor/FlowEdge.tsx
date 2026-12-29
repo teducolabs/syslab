@@ -1,140 +1,89 @@
 import React, { memo } from 'react';
-import { BaseEdge, EdgeLabelRenderer, type EdgeProps } from 'reactflow';
+import { BaseEdge, EdgeLabelRenderer, internalsSymbol, useStore, type EdgeProps, type ReactFlowState } from 'reactflow';
+import { getKind, type ComponentKindId } from '../../catalog';
+import type { EdgeData, NodeData } from '../../diagram/model';
 import { useLiveSimStore } from '../../stores/useLiveSimStore';
-import { formatMs, formatRate } from '../../simulation/format';
-import type { EdgeData } from '../../diagram/model';
+import { isAsyncSource, isFlowing, wireLabel } from './notation';
+import { routeWires, type WireNode, type WireRoute } from './wireRouting';
 
-const RETRY = '#f59e0b';
-const OPEN = '#dc2626';
+const WIRE = '#475569';
+const SELECTED = '#2563eb';
+const FAILING = '#dc2626';
 
-/** Short summary of a connection's resilience policy, e.g. "timeout 500 ms · 3 retries · breaker 50%" */
-function policySummary(data: EdgeData | undefined): string | null {
-  if (!data) return null;
-  const parts: string[] = [];
-  if (data.timeoutMs) parts.push(`timeout ${formatMs(data.timeoutMs)}`);
-  if (data.retries) parts.push(`${data.retries} ${data.retries === 1 ? 'retry' : 'retries'}`);
-  if (data.breakerErrorPct) parts.push(`breaker ${data.breakerErrorPct}%`);
-  return parts.length ? parts.join(' · ') : null;
+/** Nodes with the positions React Flow measured; nodes not on screen yet are left out */
+function measuredNodes(nodes: ReactFlowState['nodeInternals']): WireNode[] {
+  return [...nodes.values()].flatMap((node) => {
+    if (!node.width || !node.height) return [];
+    const { x, y } = node.positionAbsolute ?? node.position;
+    const ports = node[internalsSymbol]?.handleBounds;
+    const [input, output] = [ports?.target?.[0], ports?.source?.[0]];
+    const port = output ?? input;
+    return [{
+      id: node.id,
+      left: x,
+      right: x + node.width,
+      top: y,
+      bottom: y + node.height,
+      inX: input ? x + input.x + input.width / 2 : x,
+      outX: output ? x + output.x + output.width / 2 : x + node.width,
+      portY: y + (port ? port.y + port.height / 2 : node.height / 2),
+      fansOut: ['router', 'messaging'].includes(getKind((node.data as NodeData).kind).role),
+    }];
+  });
 }
 
-const REQUEST = '#818cf8';
-const RESPONSE = '#34d399';
-const IDLE = '#cbd5e1';
-/** Curvature of the request/response arcs */
-const ARC = 26;
+/** Wires are routed together, so every edge reads its route from one shared result per change of the diagram */
+let latest: { nodes: ReactFlowState['nodeInternals']; edges: ReactFlowState['edges']; routes: Record<string, WireRoute> } | null = null;
 
-interface Point {
-  x: number;
-  y: number;
+function routesOf({ nodeInternals: nodes, edges }: ReactFlowState): Record<string, WireRoute> {
+  if (latest?.nodes !== nodes || latest.edges !== edges) latest = { nodes, edges, routes: routeWires(measuredNodes(nodes), edges) };
+  return latest.routes;
 }
 
-/** Point on the cubic bezier curve at t */
-function bezierPoint(p0: Point, p1: Point, p2: Point, p3: Point, t: number): Point {
-  const u = 1 - t;
-  return {
-    x: u * u * u * p0.x + 3 * u * u * t * p1.x + 3 * u * t * t * p2.x + t * t * t * p3.x,
-    y: u * u * u * p0.y + 3 * u * u * t * p1.y + 3 * u * t * t * p2.y + t * t * t * p3.y,
-  };
-}
+const isSameRoute = (a?: WireRoute, b?: WireRoute) => a?.path === b?.path && a?.label.x === b?.label.x && a?.label.y === b?.label.y;
 
-function arc(from: Point, to: Point, lift: number) {
-  const dx = Math.max(48, Math.abs(to.x - from.x) / 3);
-  const direction = to.x >= from.x ? 1 : -1;
-  const c1 = { x: from.x + dx * direction, y: from.y + lift };
-  const c2 = { x: to.x - dx * direction, y: to.y + lift };
-  return {
-    path: `M ${from.x},${from.y} C ${c1.x},${c1.y} ${c2.x},${c2.y} ${to.x},${to.y}`,
-    mid: bezierPoint(from, c1, c2, to, 0.5),
-  };
-}
-
-/** Dots moving along the path; faster with higher traffic */
-const Particles: React.FC<{ path: string; color: string; rps: number }> = ({ path, color, rps }) => {
-  const duration = Math.min(2.6, Math.max(0.7, 2.6 - Math.log10(Math.max(rps, 1)) * 0.6));
-  const count = rps >= 50 ? 4 : rps >= 5 ? 3 : 2;
-  return (
-    <g pointerEvents="none">
-      {Array.from({ length: count }, (_, i) => (
-        <circle key={i} r={3} fill={color}>
-          <animateMotion dur={`${duration}s`} repeatCount="indefinite" path={path} begin={`${(-duration * i) / count}s`} />
-        </circle>
-      ))}
-    </g>
-  );
-};
-
-const Pill: React.FC<{ at: Point; color: string; text: string }> = ({ at, color, text }) => (
-  <div
-    className="absolute pointer-events-none flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-white border border-border shadow-sm text-[10px] font-medium text-ink tabular-nums whitespace-nowrap"
-    style={{ transform: `translate(-50%, -50%) translate(${at.x}px, ${at.y}px)` }}
-  >
-    <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: color }} />
-    {text}
-  </div>
-);
+const kindOf = (state: ReactFlowState, nodeId: string): ComponentKindId | undefined => (state.nodeInternals.get(nodeId)?.data as NodeData | undefined)?.kind;
 
 /**
- * Connection between two nodes: the upper arc is the outgoing request, the lower arc is the returning response.
- * During simulation each arc has moving dots and a req/s label; async connections (from a queue/topic) are one-way and dashed.
+ * Connection between two nodes. Solid with a filled arrow: the caller waits for the response.
+ * Dashed with an open arrow: a consumer pulls from a queue, topic or stream later.
+ * During simulation, dots move along wires that carry traffic; red means failing calls or an open circuit.
  */
-export const FlowEdge = memo(({ id, sourceX, sourceY, targetX, targetY, selected, markerEnd, data }: EdgeProps<EdgeData>) => {
+export const FlowEdge = memo(({ id, source, target, selected, data }: EdgeProps<EdgeData>) => {
+  const route = useStore((s) => routesOf(s)[id], isSameRoute);
+  const from = useStore((s) => kindOf(s, source));
+  const to = useStore((s) => kindOf(s, target));
   const live = useLiveSimStore((s) => s.snapshot?.edges[id] ?? null);
-  const source = { x: sourceX, y: sourceY };
-  const target = { x: targetX, y: targetY };
-  const request = arc(source, target, -ARC);
-  const response = arc(target, source, ARC);
+  if (!route || !from || !to) return null;
 
-  const requestRps = live?.rps ?? 0;
-  const responseRps = live?.responseRps ?? 0;
-  const flowing = requestRps >= 0.05;
-  const isAsync = live?.async ?? false;
-  const policy = policySummary(data);
-  const circuitOpen = live?.circuit === 'open' || live?.circuit === 'halfOpen';
-  const retrying = (live?.retryRps ?? 0) >= 0.5;
-  const badgeAt = { x: request.mid.x, y: request.mid.y - 22 };
+  const isAsync = isAsyncSource(from);
+  const flowing = isFlowing(live);
+  const isOpen = live?.circuit === 'open' || live?.circuit === 'halfOpen';
+  const isFailing = isOpen || (flowing && !isAsync && live.responseRps < live.rps * 0.95);
+  const color = selected ? SELECTED : isFailing ? FAILING : WIRE;
+  const { x, y } = route.tip;
 
   return (
     <>
-      <BaseEdge
-        id={id}
-        path={request.path}
-        markerEnd={markerEnd}
-        interactionWidth={22}
-        style={{
-          stroke: selected ? '#2563eb' : flowing ? REQUEST : IDLE,
-          strokeWidth: selected ? 2.5 : 1.75,
-          strokeDasharray: isAsync ? '6 4' : undefined,
-        }}
-      />
-      {!isAsync && (
-        <path
-          d={response.path}
-          fill="none"
-          stroke={responseRps >= 0.05 ? RESPONSE : IDLE}
-          strokeWidth={1.5}
-          strokeOpacity={responseRps >= 0.05 ? 1 : 0.6}
-          pointerEvents="none"
-        />
+      <BaseEdge id={id} path={route.path} interactionWidth={18} style={{ stroke: color, strokeWidth: selected ? 2.5 : 1.75, strokeDasharray: isAsync ? '5 4' : undefined }} />
+      <g transform={`rotate(${route.angle} ${x} ${y})`}>
+        {isAsync ? (
+          <path d={`M ${x - 9},${y - 5} L ${x - 1},${y} L ${x - 9},${y + 5}`} fill="none" stroke={color} strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
+        ) : (
+          <path d={`M ${x - 9},${y - 4.5} L ${x},${y} L ${x - 9},${y + 4.5} Z`} fill={color} />
+        )}
+      </g>
+      {flowing && !isOpen && (
+        <path className="wire-flow" d={route.path} fill="none" stroke={isFailing ? FAILING : SELECTED} strokeWidth={3.5} strokeLinecap="round" strokeDasharray="0.1 22" pointerEvents="none" />
       )}
-      {flowing && <Particles path={request.path} color={REQUEST} rps={requestRps} />}
-      {!isAsync && responseRps >= 0.05 && <Particles path={response.path} color={RESPONSE} rps={responseRps} />}
-      {live && flowing && (
-        <EdgeLabelRenderer>
-          <Pill at={request.mid} color={REQUEST} text={`${formatRate(requestRps)} ${isAsync ? 'msg/s' : 'req/s'}`} />
-          {!isAsync && <Pill at={response.mid} color={RESPONSE} text={`${formatRate(responseRps)} res/s`} />}
-        </EdgeLabelRenderer>
-      )}
-      {(circuitOpen || retrying || (!live && policy)) && (
-        <EdgeLabelRenderer>
-          {circuitOpen ? (
-            <Pill at={badgeAt} color={OPEN} text={live!.circuit === 'open' ? 'circuit open' : 'circuit half-open'} />
-          ) : retrying ? (
-            <Pill at={badgeAt} color={RETRY} text={`${formatRate(live!.retryRps)} retries/s`} />
-          ) : (
-            <Pill at={request.mid} color={RETRY} text={policy!} />
-          )}
-        </EdgeLabelRenderer>
-      )}
+      <EdgeLabelRenderer>
+        <div
+          className={`absolute pointer-events-none whitespace-nowrap bg-white px-1.5 text-[12.5px] tabular-nums ${isFailing ? 'text-red-700' : 'text-slate-600'}`}
+          style={{ transform: `translate(-50%, -50%) translate(${route.label.x}px, ${route.label.y}px)` }}
+        >
+          {wireLabel({ from, to, policy: data, live })}
+        </div>
+      </EdgeLabelRenderer>
     </>
   );
 });

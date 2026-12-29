@@ -19,7 +19,7 @@ export async function exportCanvasToPng(
 
     // Generate PNG from the React Flow element
     const dataUrl = await toPng(reactFlowElement, {
-      backgroundColor: '#f7f8fa', // Light canvas background
+      backgroundColor: '#ffffff',
       cacheBust: true,
       pixelRatio: 2, // Higher quality (2x resolution)
       filter: (node) => {
@@ -70,7 +70,7 @@ export async function exportCanvasToPngHighQuality(
     console.log('📸 Capturing high-quality diagram...');
 
     const dataUrl = await toPng(reactFlowElement, {
-      backgroundColor: options?.backgroundColor || '#f7f8fa',
+      backgroundColor: options?.backgroundColor || '#ffffff',
       cacheBust: true,
       pixelRatio: options?.pixelRatio || 3, // 3x resolution for high quality
       width: options?.width,
@@ -113,7 +113,7 @@ export async function copyCanvasToClipboard(): Promise<boolean> {
     console.log('📋 Copying diagram to clipboard...');
 
     const blob = await toPng(reactFlowElement, {
-      backgroundColor: '#f7f8fa',
+      backgroundColor: '#ffffff',
       cacheBust: true,
       pixelRatio: 2,
       filter: (node) => {
